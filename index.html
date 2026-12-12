@@ -1,1 +1,443 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web2APK Studio - वेबसाइट और HTML को APK में बदलें</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .phone-frame {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
+    <!-- हेडर -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-200">
+                    <i class="fa-brands fa-android text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-tight">Web2APK <span class="text-emerald-600">Studio</span></h1>
+                    <p class="text-xs text-slate-500">आसान वेबसाइट और HTML से Android ऐप बिल्डर</p>
+                </div>
+            </div>
+            <button onclick="showInfoModal()" class="text-sm font-medium text-slate-600 hover:text-emerald-600 bg-slate-100 hover:bg-emerald-50 px-3 py-2 rounded-lg transition">
+                <i class="fa-solid fa-circle-question mr-1"></i> मदद
+            </button>
+        </div>
+    </header>
+
+    <!-- मुख्य कंटेंट -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- टोस्ट नोटिफिकेशन -->
+        <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- बायाँ कॉलम -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                
+                <!-- स्टेप 1 -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center">
+                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 text-sm flex items-center justify-center mr-2 font-bold">1</span>
+                        अपना सोर्स चुनें (Website URL या HTML कोड)
+                    </h2>
+                    <p class="text-sm text-slate-500 mb-4 ml-9">आप लाइव वेबसाइट का लिंक डाल सकते हैं या अपनी HTML फाइल अपलोड कर सकते हैं।</p>
+
+                    <div class="grid grid-cols-2 gap-3 p-1.5 bg-slate-100 rounded-xl mb-5">
+                        <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
+                            <i class="fa-solid fa-globe mr-2"></i> वेबसाइट URL (लिंक)
+                        </button>
+                        <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
+                            <i class="fa-solid fa-file-code mr-2"></i> HTML फाइल / कोड
+                        </button>
+                    </div>
+
+                    <div id="urlInputSection" class="space-y-3">
+                        <label class="block text-sm font-medium text-slate-700">वेबसाइट का पूरा लिंक (URL)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-link"></i>
+                            </span>
+                            <input type="url" id="websiteUrl" value="https://www.wikipedia.org" oninput="updatePreview()" placeholder="https://yourwebsite.com" 
+                                class="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-sm">
+                        </div>
+                    </div>
+
+                    <div id="htmlInputSection" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">अपनी HTML फाइल अपलोड करें (.html)</label>
+                            <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
+                                <div class="flex flex-col items-center justify-center pt-4 pb-4">
+                                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-600 mb-1"></i>
+                                    <p class="text-sm text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनने के लिए क्लिक करें</span> (index.html)</p>
+                                    <p id="uploadedFileName" class="text-xs text-slate-400 mt-1">कोई फाइल नहीं चुनी गई है</p>
+                                </div>
+                                <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
+                            </label>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-sm font-medium text-slate-700">या सीधे HTML कोड पेस्ट/एडिट करें:</label>
+                                <button type="button" onclick="loadSampleHtml()" class="text-xs text-emerald-600 hover:underline font-medium">सैंपल HTML लोड करें</button>
+                            </div>
+                            <textarea id="htmlCodeInput" rows="5" oninput="updatePreview()" placeholder="<h1>नमस्ते दुनिया!</h1>" 
+                                class="w-full p-3 border border-slate-300 rounded-xl font-mono text-xs bg-slate-900 text-emerald-400 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- स्टेप 2 -->
+                <div class="mb-8 pt-6 border-t border-slate-100">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center">
+                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 text-sm flex items-center justify-center mr-2 font-bold">2</span>
+                        ऐप का नाम, पैकेज और थीम कलर
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 mt-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">ऐप का नाम (App Name)</label>
+                            <input type="text" id="appName" value="My Awesome App" oninput="updatePreview()" 
+                                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">पैकेज नाम (Package ID)</label>
+                            <input type="text" id="packageName" value="com.vklohamror.myapp" 
+                                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-mono">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">थीम कलर (Theme Color)</label>
+                            <div class="flex items-center space-x-3">
+                                <input type="color" id="themeColor" value="#059669" oninput="updatePreview()" 
+                                    class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer">
+                                <span id="colorHexText" class="text-sm font-mono text-slate-600 uppercase">#059669</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">ऐप आइकन (प्रीव्यू के लिए)</label>
+                            <input type="file" id="appIconInput" accept="image/*" onchange="handleIconUpload(event)" 
+                                class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- स्टेप 3: क्लाउड बिल्ड -->
+                <div class="mb-6 bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <i class="fa-brands fa-google-play text-emerald-700 text-lg"></i>
+                        <span class="text-sm font-bold text-slate-900">सीधे Play Store-Ready .AAB और .APK बनाएं</span>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-xs text-slate-700">अपना GitHub Token डालें और एक क्लिक में असली <b>Signed .AAB (Play Store)</b> और <b>.APK</b> जनरेट करें:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="ghRepo" value="vklohamror/apk-maker" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
+                            <input type="password" id="ghToken" placeholder="यहाँ ghp_... टोकन पेस्ट करें" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
+                        </div>
+                        <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow transition flex items-center justify-center">
+                            <i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें
+                        </button>
+                        <div id="cloudBuildStatus" class="hidden text-xs p-3 rounded-lg bg-white text-emerald-900 border border-emerald-300 shadow-sm"></div>
+                    </div>
+                </div>
+
+                <!-- ऑफलाइन ZIP डाउनलोड -->
+                <div class="pt-2">
+                    <button type="button" id="buildBtn" onclick="buildApkProject()" 
+                        class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-file-zipper mr-2"></i>
+                        Android Studio प्रोजेक्ट ZIP डाउनलोड करें
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- दायाँ कॉलम: लाइव प्रीव्यू -->
+            <div class="lg:col-span-5 flex flex-col items-center sticky top-24">
+                <div class="mb-4 text-center">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+                        लाइव Android ऐप प्रीव्यू
+                    </span>
+                </div>
+
+                <div class="phone-frame w-[310px] h-[610px] bg-white rounded-[38px] overflow-hidden flex flex-col relative">
+                    <div id="previewStatusBar" class="h-8 bg-emerald-600 text-white px-5 flex items-center justify-between text-[11px] font-medium transition-colors">
+                        <span>12:30</span>
+                        <div class="w-20 h-4 bg-slate-900 rounded-b-xl"></div>
+                        <div class="flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-full"></i>
+                        </div>
+                    </div>
+
+                    <div id="previewAppBar" class="h-12 bg-emerald-600 text-white px-4 flex items-center space-x-3 shadow-sm transition-colors">
+                        <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-7 h-7 rounded-lg object-cover bg-white">
+                        <span id="previewAppName" class="font-semibold text-sm truncate">My Awesome App</span>
+                    </div>
+
+                    <div class="flex-grow bg-slate-50 relative overflow-hidden">
+                        <iframe id="previewIframe" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+                        <div id="iframeNotice" class="hidden absolute bottom-2 left-2 right-2 bg-slate-800/90 text-white text-[10px] p-2 rounded-lg text-center">
+                            नोट: कुछ वेबसाइटें प्रीव्यू में ब्लॉक हो सकती हैं, लेकिन असली APK में पूरी तरह चलेंगी।
+                        </div>
+                    </div>
+
+                    <div class="h-10 bg-slate-900 text-slate-400 flex items-center justify-around text-xs">
+                        <button onclick="previewGoBack()" class="hover:text-white p-2"><i class="fa-solid fa-play fa-rotate-180"></i></button>
+                        <button onclick="updatePreview()" class="hover:text-white p-2"><i class="fa-regular fa-circle"></i></button>
+                        <button class="hover:text-white p-2"><i class="fa-regular fa-square"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- जानकारी मोडल -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">APK और Play Store AAB कैसे बनता है?</h3>
+                <button onclick="closeInfoModal()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                अपना GitHub Token डालकर <b>"क्लाउड पर Play Store APK & AAB बिल्ड करें"</b> दबाएं। 2 मिनट में GitHub Actions से आपको Signed <b>app-release.aab</b> (Play Store के लिए), <b>app-release.apk</b>, और <b>release-key.jks</b> मिल जाएगा।
+            </p>
+            <div class="text-right">
+                <button onclick="closeInfoModal()" class="px-5 py-2.5 bg-emerald-600 text-white font-semibold rounded-xl text-sm">समझ गया</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'url';
+        const defaultSampleHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #f0fdf4; color: #064e3b; }
+        .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        button { background: #059669; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🚀 मेरा पहला HTML ऐप!</h2>
+        <p>यह पेज बिना इंटरनेट के भी आपके Android ऐप में चलेगा।</p>
+        <button onclick="document.getElementById('msg').innerText = 'बटन काम कर रहा है! 🎉'">क्लिक करें</button>
+        <p id="msg" style="font-weight:bold; margin-top:15px;"></p>
+    </div>
+</body>
+</html>`;
+
+        window.onload = function() {
+            document.getElementById('htmlCodeInput').value = defaultSampleHtml;
+            updatePreview();
+        };
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-xl' 
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabUrl = document.getElementById('tabUrl');
+            const tabHtml = document.getElementById('tabHtml');
+            const urlSec = document.getElementById('urlInputSection');
+            const htmlSec = document.getElementById('htmlInputSection');
+
+            if (mode === 'url') {
+                tabUrl.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabHtml.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
+                urlSec.classList.remove('hidden');
+                htmlSec.classList.add('hidden');
+            } else {
+                tabHtml.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabUrl.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
+                htmlSec.classList.remove('hidden');
+                urlSec.classList.add('hidden');
+            }
+            updatePreview();
+        }
+
+        function loadSampleHtml() {
+            document.getElementById('htmlCodeInput').value = defaultSampleHtml;
+            updatePreview();
+            showToast('सैंपल HTML लोड हो गया!');
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            document.getElementById('uploadedFileName').textContent = `चुनी गई फाइल: ${file.name}`;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('htmlCodeInput').value = e.target.result;
+                updatePreview();
+                showToast(`${file.name} लोड हो गई!`);
+            };
+            reader.readAsText(file);
+        }
+
+        function handleIconUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewIcon').src = e.target.result;
+                showToast('ऐप आइकन अपडेट हो गया!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updatePreview() {
+            const appName = document.getElementById('appName').value || 'My App';
+            const themeColor = document.getElementById('themeColor').value;
+            const iframe = document.getElementById('previewIframe');
+            const notice = document.getElementById('iframeNotice');
+
+            document.getElementById('previewAppName').textContent = appName;
+            document.getElementById('colorHexText').textContent = themeColor;
+            document.getElementById('previewStatusBar').style.backgroundColor = themeColor;
+            document.getElementById('previewAppBar').style.backgroundColor = themeColor;
+
+            if (currentMode === 'url') {
+                const url = document.getElementById('websiteUrl').value.trim();
+                iframe.removeAttribute('srcdoc');
+                if (url) {
+                    iframe.src = url;
+                    notice.classList.remove('hidden');
+                }
+            } else {
+                const htmlCode = document.getElementById('htmlCodeInput').value;
+                iframe.removeAttribute('src');
+                iframe.srcdoc = htmlCode;
+                notice.classList.add('hidden');
+            }
+        }
+
+        function previewGoBack() {
+            try { document.getElementById('previewIframe').contentWindow.history.back(); } catch (e) {}
+        }
+
+        function showInfoModal() { document.getElementById('infoModal').classList.remove('hidden'); }
+        function closeInfoModal() { document.getElementById('infoModal').classList.add('hidden'); }
+
+        async function triggerGitHubApkBuild() {
+            const repo = document.getElementById('ghRepo').value.trim();
+            const token = document.getElementById('ghToken').value.trim();
+            const appName = document.getElementById('appName').value.trim() || 'MyWebApp';
+            const packageName = document.getElementById('packageName').value.trim() || 'com.example.webapp';
+            const themeColor = document.getElementById('themeColor').value;
+            const websiteUrl = document.getElementById('websiteUrl').value.trim();
+            const htmlCode = document.getElementById('htmlCodeInput').value;
+            const statusBox = document.getElementById('cloudBuildStatus');
+
+            if (!repo || !token) {
+                showToast('कृपया GitHub Repository और Token दोनों दर्ज करें!', true);
+                return;
+            }
+
+            const btn = document.getElementById('cloudBuildBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> रिक्वेस्ट भेजी जा रही है...';
+
+            try {
+                const htmlBase64 = currentMode === 'html' 
+                    ? btoa(unescape(encodeURIComponent(htmlCode))) 
+                    : '';
+
+                const response = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/build-apk.yml/dispatches`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        ref: 'main',
+                        inputs: {
+                            app_name: appName,
+                            package_name: packageName,
+                            mode: currentMode,
+                            target_url: websiteUrl,
+                            html_base64: htmlBase64,
+                            theme_color: themeColor
+                        }
+                    })
+                });
+
+                if (response.status === 204) {
+                    statusBox.classList.remove('hidden');
+                    statusBox.innerHTML = `
+                        <p class="font-bold mb-1">✅ क्लाउड बिल्ड शुरू हो गया है!</p>
+                        <p>2 मिनट में आपका <b>Play Store .AAB और .APK</b> तैयार हो जाएगा।</p>
+                        <a href="https://github.com/${repo}/actions" target="_blank" class="inline-block mt-2 underline font-semibold text-emerald-900">
+                            👉 GitHub Actions पर लाइव बिल्ड और डाउनलोड देखें
+                        </a>
+                    `;
+                    showToast('GitHub Actions पर बिल्ड शुरू हो गया है!');
+                } else {
+                    const errData = await response.json();
+                    throw new Error(errData.message || 'GitHub API त्रुटि');
+                }
+            } catch (err) {
+                showToast(`त्रुटि: ${err.message}`, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें';
+            }
+        }
+
+        async function buildApkProject() {
+            const appName = document.getElementById('appName').value.trim() || 'MyWebApp';
+            const packageName = document.getElementById('packageName').value.trim() || 'com.example.webapp';
+            const websiteUrl = document.getElementById('websiteUrl').value.trim();
+            const htmlCode = document.getElementById('htmlCodeInput').value;
+
+            const zip = new JSZip();
+            const packagePath = packageName.replace(/\./g, '/');
+            const targetLoadLine = currentMode === 'url'
+                ? `myWebView.loadUrl("${websiteUrl}")`
+                : `myWebView.loadUrl("file:///android_asset/index.html")`;
+
+            zip.file(`app/src/main/java/${packagePath}/MainActivity.kt`, `package ${packageName}\n// WebView Activity for ${appName}\n// Loads: ${targetLoadLine}`);
+            if (currentMode === 'html') {
+                zip.file("app/src/main/assets/index.html", htmlCode);
+            }
+            const content = await zip.generateAsync({ type: "blob" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(content);
+            a.download = `${appName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_project.zip`;
+            a.click();
+            showToast('प्रोजेक्ट ZIP डाउनलोड हो गया!');
+        }
+    </script>
+</body>
+</html>
