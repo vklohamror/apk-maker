@@ -1,1 +1,248 @@
 
+name: Play Store Ready APK & AAB Builder
+​on:
+workflow_dispatch:
+inputs:
+app_name:
+description: 'ऐप का नाम (App Name)'
+required: true
+default: 'MyWebApp'
+package_name:
+description: 'पैकेज नाम (Package Name)'
+required: true
+default: 'com.example.webapp'
+version_code:
+description: 'वर्जन कोड (Version Code)'
+required: false
+default: '1'
+version_name:
+description: 'वर्जन नाम (Version Name)'
+required: false
+default: '1.0.0'
+mode:
+description: 'मोड (url या html)'
+required: true
+default: 'url'
+target_url:
+description: 'वेबसाइट URL'
+required: false
+default: 'https://www.wikipedia.org'
+html_base64:
+description: 'Base64 एन्कोडेड HTML कोड'
+required: false
+default: ''
+theme_color:
+description: 'थीम कलर (Hex)'
+required: false
+default: '#059669'
+​jobs:
+build-release-bundle:
+runs-on: ubuntu-latest
+​steps:
+- name: रिपॉजिटरी चेकआउट करें
+uses: actions/checkout@v4
+​- name: Java JDK 17 सेटअप करें
+uses: actions/setup-java@v4
+with:
+distribution: 'temurin'
+java-version: '17'
+​- name: Gradle सेटअप करें (मोबाइल यूज़र्स के लिए ऑटो-इंस्टॉल)
+uses: gradle/actions/setup-gradle@v3
+with:
+gradle-version: '8.4'
+​- name: Android प्रोजेक्ट और नेटिव WebView कोड जनरेट करें
+run: |
+APP_NAME="{{ github.event.inputs.app_name }}"
+PKG_NAME="{{ github.event.inputs.package_name }}"
+VER_CODE="{{ github.event.inputs.version_code }}"
+VER_NAME="{{ github.event.inputs.version_name }}"
+MODE="{{ github.event.inputs.mode }}"
+TARGET_URL="{{ github.event.inputs.target_url }}"
+HTML_B64="{{ github.event.inputs.html_base64 }}"
+THEME_COLOR="{{ github.event.inputs.theme_color }}"
+PKG_PATH=(echoPKG_NAME | tr '.' '/')
+​mkdir -p "app/src/main/java/$PKG_PATH"
+mkdir -p "app/src/main/assets"
+mkdir -p "app/src/main/res/values"
+​# gradle.properties बनाएं
+cat <<EOF > gradle.properties
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.useAndroidX=true
+kotlin.code.style=official
+EOF
+​# रूट build.gradle बनाएं
+cat <<EOF > build.gradle
+plugins {
+id 'com.android.application' version '8.2.2' apply false
+id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+}
+EOF
+​# colors.xml बनाएं
+cat <<EOF > app/src/main/res/values/colors.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="colorPrimary">$THEME_COLOR</color>
+<color name="colorPrimaryDark">$THEME_COLOR</color>
+<color name="colorAccent">$THEME_COLOR</color>
+</resources>
+EOF
+​# AndroidManifest.xml (Play Store & Target SDK 35 Compatible)
+cat <<EOF > app/src/main/AndroidManifest.xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+​<application
+android:allowBackup="true"
+android:label="$APP_NAME"
+android:usesCleartextTraffic="true"
+android:hardwareAccelerated="true"
+android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+<activity
+android:name=".MainActivity"
+android:exported="true"
+android:configChanges="orientation|screenSize|keyboardHidden">
+<intent-filter>
+<action android:name="android.intent.action.MAIN" />
+<category android:name="android.intent.category.LAUNCHER" />
+</intent-filter>
+</activity>
+</application>
+</manifest>
+EOF
+​# मोड के अनुसार URL या HTML सेट करें
+if [ "$MODE" == "html" ] && [ -n "$HTML_B64" ]; then
+echo "$HTML_B64" | base64 -d > app/src/main/assets/index.html
+LOAD_LINE='myWebView.loadUrl("file:///android_asset/index.html")'
+else
+LOAD_LINE="myWebView.loadUrl("$TARGET_URL")"
+fi
+​# Play Store Compliant MainActivity.kt (Progress Bar + Offline Fallback)
+cat <<EOF > "app/src/main/java/$PKG_PATH/MainActivity.kt"
+package $PKG_NAME
+​import android.graphics.Color
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.webkit.*
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+​class MainActivity : AppCompatActivity() {
+private lateinit var myWebView: WebView
+private lateinit var progressBar: ProgressBar
+private lateinit var offlineLayout: LinearLayout
+​override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+window.statusBarColor = Color.parseColor("$THEME_COLOR")
+​val rootLayout = FrameLayout(this)
+myWebView = WebView(this)
+​progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 10)
+max = 100
+}
+​offlineLayout = LinearLayout(this).apply {
+orientation = LinearLayout.VERTICAL
+gravity = Gravity.CENTER
+setBackgroundColor(Color.WHITE)
+visibility = View.GONE
+setPadding(48, 48, 48, 48)
+​val title = TextView(this@MainActivity).apply {
+text = "इंटरनेट कनेक्शन उपलब्ध नहीं है"
+textSize = 20f
+setTextColor(Color.BLACK)
+gravity = Gravity.CENTER
+}
+val sub = TextView(this@MainActivity).apply {
+text = "कृपया अपना मोबाइल डेटा या Wi-Fi जांचें और पुनः प्रयास करें।"
+textSize = 14f
+setTextColor(Color.DKGRAY)
+gravity = Gravity.CENTER
+setPadding(0, 16, 0, 32)
+}
+val retryBtn = Button(this@MainActivity).apply {
+text = "पुनः प्रयास करें (Retry)"
+setBackgroundColor(Color.parseColor("$THEME_COLOR"))
+setTextColor(Color.WHITE)
+setOnClickListener {
+visibility = View.GONE
+myWebView.visibility = View.VISIBLE
+myWebView.reload()
+}
+}
+addView(title)
+addView(sub)
+addView(retryBtn)
+}
+​rootLayout.addView(myWebView)
+rootLayout.addView(progressBar)
+rootLayout.addView(offlineLayout)
+setContentView(rootLayout)
+​myWebView.settings.apply {
+javaScriptEnabled = true
+domStorageEnabled = true
+allowFileAccess = true
+databaseEnabled = true
+useWideViewPort = true
+loadWithOverviewMode = true
+}
+​myWebView.webChromeClient = object : WebChromeClient() {
+override fun onProgressChanged(view: WebView?, newProgress: Int) {
+progressBar.progress = newProgress
+progressBar.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
+}
+}
+​myWebView.webViewClient = object : WebViewClient() {
+override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+if (request?.isForMainFrame == true) {
+myWebView.visibility = View.GONE
+offlineLayout.visibility = View.VISIBLE
+}
+}
+}
+​$LOAD_LINE
+}
+​override fun onBackPressed() {
+if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
+}
+}
+EOF
+​# app/build.gradle में पैकेज नाम और वर्जन अपडेट करें
+sed -i "s/namespace ./namespace '$PKG_NAME'/g" app/build.gradle
+sed -i "s/applicationId ./applicationId "$PKG_NAME"/g" app/build.gradle
+sed -i "s/versionCode ./versionCode $VER_CODE/g" app/build.gradle
+sed -i "s/versionName ./versionName "$VER_NAME"/g" app/build.gradle
+​- name: यूनिक Release Keystore (.jks) जनरेट करें
+run: |
+keytool -genkey -v -keystore release-key.jks 
+-keyalg RSA -keysize 2048 -validity 10000 
+-alias upload_key 
+-storepass "PlayStore@2026" -keypass "PlayStore@2026" 
+-dname "CN=${{ github.event.inputs.app_name }}, OU=Mobile, O=Web2APK, L=India, S=IN, C=IN"
+​- name: Signed Release APK और Play Store AAB बिल्ड करें
+run: |
+gradle bundleRelease assembleRelease 
+-Pandroid.injected.signing.store.file=$(pwd)/release-key.jks 
+-Pandroid.injected.signing.store.password="PlayStore@2026" 
+-Pandroid.injected.signing.key.alias="upload_key" 
+-Pandroid.injected.signing.key.password="PlayStore@2026"
+​- name: सभी Play Store फाइलें (AAB + APK + Keystore) पैक करें
+run: |
+mkdir -p final_output
+cp app/build/outputs/bundle/release/app-release.aab final_output/app-release.aab
+cp app/build/outputs/apk/release/app-release.apk final_output/app-release.apk
+cp release-key.jks final_output/release-key.jks
+cat <<EOF > final_output/KEYSTORE_DETAILS.txt
+App Name: ${{ github.event.inputs.app_name }}
+Package Name: ${{ github.event.inputs.package_name }}
+Keystore File: release-key.jks
+Keystore Password: PlayStore@2026
+Key Alias: upload_key
+Key Password: PlayStore@2026
+नोट: इस Keystore फाइल को सुरक्षित रखें। भविष्य में Play Store पर अपडेट डालने के लिए इसकी जरूरत होगी।
+EOF
+​- name: तैयार Play Store पैकेज अपलोड करें
+uses: actions/upload-artifact@v4
+with:
+name: ${{ github.event.inputs.app_name }}-PlayStore-Bundle
+path: final_output/
+retention-days: 7
