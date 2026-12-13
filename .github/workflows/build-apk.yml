@@ -69,6 +69,14 @@ jobs:
           mkdir -p "app/src/main/java/$PKG_PATH"
           mkdir -p "app/src/main/assets"
           mkdir -p "app/src/main/res/values"
+          mkdir -p "app/src/main/res/mipmap-xxxhdpi"
+
+          if [ -f "custom_icon.png" ]; then
+            cp custom_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            ICON_ATTR='android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"'
+          else
+            ICON_ATTR=''
+          fi
 
           printf "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nkotlin.code.style=official\n" > gradle.properties
           printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = 'Web2APKBuilder'\ninclude ':app'\n" > settings.gradle
@@ -84,6 +92,7 @@ jobs:
               <application
                   android:allowBackup="true"
                   android:label="__APP_NAME__"
+                  __ICON_ATTR__
                   android:usesCleartextTraffic="true"
                   android:hardwareAccelerated="true"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar">
@@ -100,6 +109,7 @@ jobs:
           </manifest>
           EOF
           sed -i "s|__APP_NAME__|$APP_NAME|g" app/src/main/AndroidManifest.xml
+          sed -i "s|__ICON_ATTR__|$ICON_ATTR|g" app/src/main/AndroidManifest.xml
 
           if [ "$MODE" == "html" ] && [ -n "$HTML_B64" ]; then
             echo "$HTML_B64" | base64 -d > app/src/main/assets/index.html
