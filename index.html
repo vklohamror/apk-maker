@@ -231,37 +231,14 @@
                         <p id="guideSubTitle" class="text-xs sm:text-sm text-slate-500 mt-1">अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं</p>
                     </div>
                     <!-- भाषा चयन बटन (Hindi / English / Hinglish) -->
-                    <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
-                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
-                        <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
-                        <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
-                    </div>
-                </div>
-
-                <!-- गाइड कंटेंट कंटेनर -->
-                <div id="guideContentArea" class="mt-6 space-y-6"></div>
-            </div>
-        </section>
-
-        <!-- ==================== पेज 3: प्रोफ़ाइल (USER PROFILE & CROPPER) ==================== -->
-        <section id="pageProfile" class="hidden max-w-2xl mx-auto">
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-                <!-- कवर बैनर -->
-                <div class="h-28 sm:h-36 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
-                    <button type="button" onclick="toggleProfileEdit()" id="editProfileToggleBtn" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-                        <i class="fa-solid fa-pen-to-square"></i> <span id="editBtnLabel">Edit Profile</span>
-                    </button>
-                </div>
-
-                <div class="px-5 sm:px-8 pb-8">
-                    <!-- गोल प्रोफ़ाइल फोटो + SVG कैमरा बटन -->
+                    <!-- गोल प्रोफ़ाइल फोटो + SVG कैमरा बटन (केवल Edit मोड में दिखेगा) -->
                     <div class="relative -mt-14 sm:-mt-16 mb-4 flex flex-col items-center">
                         <div class="relative group">
                             <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emerald-50 flex items-center justify-center">
                                 <img id="profileAvatarImg" src="https://placehold.co/256x256/059669/ffffff?text=VK" alt="Profile Avatar" class="w-full h-full object-cover">
                             </div>
-                            <!-- SVG कैमरा बटन -->
-                            <label for="profilePhotoInput" title="फोटो या लोगो बदलें" class="absolute bottom-1 right-1 w-9 h-9 sm:w-10 sm:h-10 bg-slate-900 hover:bg-emerald-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
+                            <!-- SVG कैमरा बटन (डिफ़ॉल्ट रूप से hidden) -->
+                            <label id="profileCameraBtn" for="profilePhotoInput" title="फोटो या लोगो बदलें" class="hidden absolute bottom-1 right-1 w-9 h-9 sm:w-10 sm:h-10 bg-slate-900 hover:bg-emerald-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
                                     <circle cx="12" cy="13" r="3"/>
@@ -272,7 +249,7 @@
                     </div>
 
                     <!-- व्यू मोड (प्रोफ़ाइल जानकारी) -->
-                    <div id="profileViewMode" class="text-center space-y-3">
+                    <div id="profileViewMode" class="text-center space-y-4">
                         <div>
                             <h2 id="displayProfileName" class="text-xl sm:text-2xl font-bold text-slate-900">Vinod Kumar</h2>
                             <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full font-medium mt-1">
@@ -286,9 +263,32 @@
                                 Android App Developer & Creator of APK Maker. वेबसाइट और HTML से बिना कोडिंग के Play Store-ready ऐप्स बनाना अब बेहद आसान है।
                             </p>
                         </div>
-                        <div class="pt-3 flex justify-center gap-3">
-                            <a href="apk-maker-privacy-policy.html" target="_blank" class="text-xs font-semibold text-slate-500 hover:text-emerald-600 underline">
-                                <i class="fa-solid fa-shield-halved mr-1"></i> Privacy Policy
+
+                        <!-- Refer & Share बॉक्स -->
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 max-w-lg mx-auto text-left space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gift text-emerald-600"></i> दोस्तों को शेयर करें (Refer & Share)
+                                </span>
+                                <button type="button" onclick="shareAppWithRefer()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-xs flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-share-nodes"></i> Share App
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2">
+                                <input type="text" id="referLinkInput" readonly value="https://vklohamror.github.io/apk-maker/?ref=vinod" class="w-full text-[11px] sm:text-xs font-mono text-slate-600 bg-transparent outline-none">
+                                <button type="button" onclick="copyReferLink()" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 shrink-0 px-2 py-1 bg-emerald-50 rounded-lg">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-center gap-4">
+                            <a href="privacy-policy.html" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 underline flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved text-emerald-600"></i> Privacy Policy
+                            </a>
+                            <span class="text-slate-300">|</span>
+                            <a href="https://vklohamror.github.io/apk-maker/" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 underline flex items-center gap-1">
+                                <i class="fa-solid fa-globe text-emerald-600"></i> Official Website
                             </a>
                         </div>
                     </div>
@@ -526,6 +526,41 @@
                     document.getElementById('profileAvatarImg').src = saved.avatar;
                 }
             }
+            updateReferLink();
+        }
+
+        function updateReferLink() {
+            const nameVal = (document.getElementById('displayProfileName').textContent || 'vinod')
+                .trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            const refCode = nameVal || 'vinod';
+            const referInput = document.getElementById('referLinkInput');
+            if (referInput) {
+                referInput.value = `https://vklohamror.github.io/apk-maker/?ref=${refCode}`;
+            }
+        }
+
+        function copyReferLink() {
+            const referInput = document.getElementById('referLinkInput');
+            referInput.select();
+            referInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('रेफरल लिंक कॉपी हो गया है!');
+        }
+
+        async function shareAppWithRefer() {
+            const referUrl = document.getElementById('referLinkInput').value;
+            const shareText = `🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं: ${referUrl}`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'APK Maker - Website & HTML to App',
+                        text: shareText,
+                        url: referUrl
+                    });
+                } catch (e) {}
+            } else {
+                copyReferLink();
+            }
         }
 
         function toggleProfileEdit(forceState) {
@@ -533,6 +568,7 @@
             const viewEl = document.getElementById('profileViewMode');
             const editEl = document.getElementById('profileEditMode');
             const btnLabel = document.getElementById('editBtnLabel');
+            const camBtn = document.getElementById('profileCameraBtn');
 
             if (isEditingProfile) {
                 document.getElementById('inputProfileName').value = document.getElementById('displayProfileName').textContent;
@@ -540,9 +576,11 @@
                 document.getElementById('inputProfileBio').value = document.getElementById('displayProfileBio').textContent.trim();
                 viewEl.classList.add('hidden');
                 editEl.classList.remove('hidden');
+                camBtn.classList.remove('hidden');
                 btnLabel.textContent = 'Close Edit';
             } else {
                 editEl.classList.add('hidden');
+                camBtn.classList.add('hidden');
                 viewEl.classList.remove('hidden');
                 btnLabel.textContent = 'Edit Profile';
             }
@@ -558,6 +596,7 @@
             document.getElementById('displayProfileName').textContent = name;
             document.getElementById('displayProfileEmail').textContent = email;
             document.getElementById('displayProfileBio').textContent = bio;
+            updateReferLink();
 
             localStorage.setItem('apkMakerUserProfile', JSON.stringify({ name, email, bio, avatar }));
             toggleProfileEdit(false);
