@@ -41,25 +41,25 @@
             <p id="toastMessage" class="text-sm font-medium"></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-12 gap-3 sm:gap-8 items-start">
             
-            <!-- बायाँ कॉलम -->
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <!-- बायाँ कॉलम (सभी विकल्प बाईं तरफ) -->
+            <div class="col-span-7 sm:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-8">
                 
                 <!-- स्टेप 1 -->
-                <div class="mb-8">
+                <div class="mb-6 sm:mb-8">
                     <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center">
                         <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 text-sm flex items-center justify-center mr-2 font-bold">1</span>
                         अपना सोर्स चुनें (Website URL या HTML कोड)
                     </h2>
                     <p class="text-sm text-slate-500 mb-4 ml-9">आप लाइव वेबसाइट का लिंक डाल सकते हैं या अपनी HTML फाइल अपलोड कर सकते हैं।</p>
 
-                    <div class="grid grid-cols-2 gap-3 p-1.5 bg-slate-100 rounded-xl mb-5">
-                        <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
-                            <i class="fa-solid fa-globe mr-2"></i> वेबसाइट URL (लिंक)
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-4">
+                        <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-2 px-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
+                            <i class="fa-solid fa-globe mr-1.5"></i> वेबसाइट URL
                         </button>
-                        <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
-                            <i class="fa-solid fa-file-code mr-2"></i> HTML फाइल / कोड
+                        <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-2 px-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
+                            <i class="fa-solid fa-file-code mr-1.5"></i> HTML कोड
                         </button>
                     </div>
 
@@ -74,131 +74,41 @@
                         </div>
                     </div>
 
-                    <div id="htmlInputSection" class="hidden space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-2">अपनी HTML फाइल अपलोड करें (.html)</label>
-                            <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
-                                <div class="flex flex-col items-center justify-center pt-4 pb-4">
-                                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-600 mb-1"></i>
-                                    <p class="text-sm text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनने के लिए क्लिक करें</span> (index.html)</p>
-                                    <p id="uploadedFileName" class="text-xs text-slate-400 mt-1">कोई फाइल नहीं चुनी गई है</p>
-                                </div>
-                                <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
-                            </label>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between items-center mb-1">
-                                <label class="block text-sm font-medium text-slate-700">या सीधे HTML कोड पेस्ट/एडिट करें:</label>
-                                <button type="button" onclick="loadSampleHtml()" class="text-xs text-emerald-600 hover:underline font-medium">सैंपल HTML लोड करें</button>
-                            </div>
-                            <textarea id="htmlCodeInput" rows="5" oninput="updatePreview()" placeholder="<h1>यहाँ अपना HTML कोड लिखें या पेस्ट करें...</h1>" 
-                                class="w-full p-3 border border-slate-300 rounded-xl font-mono text-xs bg-slate-900 text-emerald-400 focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-500"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- स्टेप 2 -->
-                <div class="mb-8 pt-6 border-t border-slate-100">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center">
-                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 text-sm flex items-center justify-center mr-2 font-bold">2</span>
-                        ऐप का नाम, पैकेज और थीम कलर
-                    </h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 mt-4">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">ऐप का नाम (App Name)</label>
-                            <input type="text" id="appName" oninput="updatePreview()" placeholder="उदा. My Awesome App" 
-                                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm placeholder:text-slate-400">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">पैकेज नाम (Package ID)</label>
-                            <input type="text" id="packageName" placeholder="उदा. com.company.myapp" 
-                                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-mono placeholder:text-slate-400">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">थीम कलर (Theme Color)</label>
-                            <div class="flex items-center space-x-3">
-                                <input type="color" id="themeColor" value="#059669" oninput="updatePreview()" 
-                                    class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer">
-                                <span id="colorHexText" class="text-sm font-mono text-slate-600 uppercase">#059669</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">ऐप आइकन (APK और प्रीव्यू दोनों के लिए)</label>
-                            <input type="file" id="appIconInput" accept="image/*" onchange="handleIconUpload(event)" 
-                                class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- स्टेप 3: क्लाउड बिल्ड -->
-                <div class="mb-6 bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
-                    <div class="flex items-center space-x-2 mb-3">
-                        <i class="fa-brands fa-google-play text-emerald-700 text-lg"></i>
-                        <span class="text-sm font-bold text-slate-900">सीधे Play Store-Ready .AAB और .APK बनाएं</span>
-                    </div>
-                    <div class="space-y-3">
-                        <p class="text-xs text-slate-700">अपना GitHub Token डालें और एक क्लिक में असली <b>Signed .AAB (Play Store)</b> और <b>.APK</b> जनरेट करें:</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input type="text" id="ghRepo" value="vklohamror/apk-maker" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
-                            <input type="password" id="ghToken" placeholder="यहाँ ghp_... टोकन पेस्ट करें" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
-                        </div>
-                        <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow transition flex items-center justify-center">
-                            <i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें
-                        </button>
-                        <div id="cloudBuildStatus" class="hidden text-xs p-3 rounded-lg bg-white text-emerald-900 border border-emerald-300 shadow-sm"></div>
-                    </div>
-                </div>
-
-                <!-- ऑफलाइन ZIP डाउनलोड -->
-                <div class="pt-2">
-                    <button type="button" id="buildBtn" onclick="buildApkProject()" 
-                        class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center text-sm">
-                        <i class="fa-solid fa-file-zipper mr-2"></i>
-                        Android Studio प्रोजेक्ट ZIP डाउनलोड करें
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- दायाँ कॉलम: लाइव प्रीव्यू -->
-            <div class="lg:col-span-5 flex flex-col items-center sticky top-24">
-                <div class="mb-4 text-center">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                        लाइव Android ऐप प्रीव्यू
+            <!-- दायाँ कॉलम: लाइव प्रीव्यू (ऊपर दाईं तरफ) -->
+            <div class="col-span-5 sm:col-span-5 flex flex-col items-center sticky top-20">
+                <div class="mb-3 text-center">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+                        लाइव ऐप प्रीव्यू
                     </span>
                 </div>
 
-                <div class="phone-frame w-[310px] h-[610px] bg-white rounded-[38px] overflow-hidden flex flex-col relative">
-                    <div id="previewStatusBar" class="h-8 bg-emerald-600 text-white px-5 flex items-center justify-between text-[11px] font-medium transition-colors">
+                <div class="phone-frame w-full max-w-[290px] h-[460px] sm:h-[580px] bg-white rounded-[28px] sm:rounded-[38px] overflow-hidden flex flex-col relative">
+                    <div id="previewStatusBar" class="h-7 sm:h-8 bg-emerald-600 text-white px-3 sm:px-5 flex items-center justify-between text-[10px] sm:text-[11px] font-medium transition-colors">
                         <span>12:30</span>
-                        <div class="w-20 h-4 bg-slate-900 rounded-b-xl"></div>
-                        <div class="flex items-center space-x-1.5">
+                        <div class="w-12 sm:w-20 h-3 sm:h-4 bg-slate-900 rounded-b-xl"></div>
+                        <div class="flex items-center space-x-1">
                             <i class="fa-solid fa-wifi"></i>
                             <i class="fa-solid fa-battery-full"></i>
                         </div>
                     </div>
 
-                    <div id="previewAppBar" class="h-12 bg-emerald-600 text-white px-4 flex items-center space-x-3 shadow-sm transition-colors">
-                        <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-7 h-7 rounded-lg object-cover bg-white">
-                        <span id="previewAppName" class="font-semibold text-sm truncate">My Awesome App</span>
+                    <div id="previewAppBar" class="h-10 sm:h-12 bg-emerald-600 text-white px-3 sm:px-4 flex items-center space-x-2 sm:space-x-3 shadow-sm transition-colors">
+                        <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg object-cover bg-white">
+                        <span id="previewAppName" class="font-semibold text-xs sm:text-sm truncate">My Awesome App</span>
                     </div>
 
                     <div class="flex-grow bg-slate-50 relative overflow-hidden">
                         <iframe id="previewIframe" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-                        <div id="iframeNotice" class="hidden absolute bottom-2 left-2 right-2 bg-slate-800/90 text-white text-[10px] p-2 rounded-lg text-center">
+                        <div id="iframeNotice" class="hidden absolute bottom-2 left-2 right-2 bg-slate-800/90 text-white text-[9px] sm:text-[10px] p-1.5 rounded-lg text-center">
                             नोट: कुछ वेबसाइटें प्रीव्यू में ब्लॉक हो सकती हैं, लेकिन असली APK में पूरी तरह चलेंगी।
                         </div>
                     </div>
 
-                    <div class="h-10 bg-slate-900 text-slate-400 flex items-center justify-around text-xs">
-                        <button onclick="previewGoBack()" class="hover:text-white p-2"><i class="fa-solid fa-play fa-rotate-180"></i></button>
-                        <button onclick="updatePreview()" class="hover:text-white p-2"><i class="fa-regular fa-circle"></i></button>
-                        <button class="hover:text-white p-2"><i class="fa-regular fa-square"></i></button>
+                    <div class="h-8 sm:h-10 bg-slate-900 text-slate-400 flex items-center justify-around text-xs">
+                        <button onclick="previewGoBack()" class="hover:text-white p-1.5"><i class="fa-solid fa-play fa-rotate-180"></i></button>
+                        <button onclick="updatePreview()" class="hover:text-white p-1.5"><i class="fa-regular fa-circle"></i></button>
+                        <button class="hover:text-white p-1.5"><i class="fa-regular fa-square"></i></button>
                     </div>
                 </div>
             </div>
@@ -599,7 +509,6 @@ jobs:
           retention-days: 7
 `;
 
-        async function autoSyncWorkflowFile(repo, token) {
         async function uploadBinaryToGitHub(repo, token, filePath, base64Content, commitMessage) {
             const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
             let sha = null;
@@ -677,7 +586,11 @@ jobs:
                         mode: currentMode,
                         target_url: websiteUrl,
                         html_base64: htmlBase64,
-                // पहले सर्वर पर बिल्ड फाइल और कस्टम आइकन अपलोड करें
+                        theme_color: themeColor
+                    }
+                };
+
+                // पहले सर्वर पर कस्टम आइकन और बिल्ड फाइल अपलोड करें
                 if (customIconBase64) {
                     btn.innerHTML = '<i class="fa-solid fa-image fa-spin mr-2"></i> ऐप आइकन अपलोड हो रहा है...';
                     await uploadBinaryToGitHub(repo, token, 'custom_icon.png', customIconBase64, 'Upload custom app icon');
