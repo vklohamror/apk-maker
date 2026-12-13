@@ -168,14 +168,27 @@
 
             <!-- दायाँ कॉलम: लाइव प्रीव्यू (ऊपर दाईं तरफ) -->
             <div class="col-span-5 sm:col-span-5 flex flex-col items-center sticky top-20">
-                <div class="mb-3 text-center">
+                <div class="mb-3 flex flex-wrap items-center justify-center gap-1.5">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
                         लाइव ऐप प्रीव्यू
                     </span>
+                    <button type="button" onclick="triggerSplashPreview()" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
+                        ✨ Splash टेस्ट
+                    </button>
                 </div>
 
                 <div class="phone-frame w-full max-w-[290px] h-[460px] sm:h-[580px] bg-white rounded-[28px] sm:rounded-[38px] overflow-hidden flex flex-col relative">
+                    
+                    <!-- लाइव Splash Screen ओवरले (प्रीव्यू के लिए) -->
+                    <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-emerald-600 text-white flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-3xl p-2 shadow-2xl mb-4 flex items-center justify-center animate-bounce">
+                            <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-2xl object-cover">
+                        </div>
+                        <h3 id="splashPreviewName" class="text-base sm:text-xl font-bold tracking-wide mb-2">My Awesome App</h3>
+                        <div class="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mt-2"></div>
+                    </div>
+
                     <div id="previewStatusBar" class="h-7 sm:h-8 bg-emerald-600 text-white px-3 sm:px-5 flex items-center justify-between text-[10px] sm:text-[11px] font-medium transition-colors">
                         <span>12:30</span>
                         <div class="w-12 sm:w-20 h-3 sm:h-4 bg-slate-900 rounded-b-xl"></div>
@@ -315,12 +328,29 @@
                     ctx.drawImage(img, 0, 0, 512, 512);
                     const resizedDataUrl = canvas.toDataURL('image/png');
                     document.getElementById('previewIcon').src = resizedDataUrl;
+                    document.getElementById('splashPreviewIcon').src = resizedDataUrl;
                     customIconBase64 = resizedDataUrl.split(',')[1];
-                    showToast('ऐप आइकन (512x512) तैयार हो गया!');
+                    showToast('ऐप आइकन (512x512) और Splash लोगो तैयार हो गया!');
+                    triggerSplashPreview();
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        function triggerSplashPreview() {
+            const splash = document.getElementById('previewSplashOverlay');
+            const appName = document.getElementById('appName').value.trim() || 'My Awesome App';
+            const themeColor = document.getElementById('themeColor').value;
+            
+            document.getElementById('splashPreviewName').textContent = appName;
+            splash.style.backgroundColor = themeColor;
+            splash.classList.remove('hidden', 'opacity-0');
+            
+            setTimeout(() => {
+                splash.classList.add('opacity-0');
+                setTimeout(() => splash.classList.add('hidden'), 400);
+            }, 2000);
         }
 
         function updatePreview() {
@@ -488,7 +518,11 @@ jobs:
           package __PKG_NAME__
 
           import android.graphics.Color
+          import android.graphics.Typeface
+          import android.graphics.drawable.GradientDrawable
           import android.os.Bundle
+          import android.os.Handler
+          import android.os.Looper
           import android.view.Gravity
           import android.view.View
           import android.webkit.*
@@ -499,6 +533,7 @@ jobs:
               private lateinit var myWebView: WebView
               private lateinit var progressBar: ProgressBar
               private lateinit var offlineLayout: LinearLayout
+              private lateinit var splashLayout: LinearLayout
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
@@ -509,6 +544,46 @@ jobs:
                   progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
                       layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 10)
                       max = 100
+                  }
+
+                  // नेटिव Splash Screen लेआउट
+                  splashLayout = LinearLayout(this).apply {
+                      orientation = LinearLayout.VERTICAL
+                      gravity = Gravity.CENTER
+                      setBackgroundColor(Color.parseColor("__THEME_COLOR__"))
+                      setPadding(48, 48, 48, 48)
+
+                      val iconCard = FrameLayout(this@MainActivity).apply {
+                          val bg = GradientDrawable().apply {
+                              setColor(Color.WHITE)
+                              cornerRadius = 56f
+                          }
+                          background = bg
+                          elevation = 16f
+                          setPadding(24, 24, 24, 24)
+                          val iconView = ImageView(this@MainActivity).apply {
+                              setImageResource(applicationInfo.icon)
+                              scaleType = ImageView.ScaleType.FIT_CENTER
+                          }
+                          addView(iconView, FrameLayout.LayoutParams(220, 220))
+                      }
+
+                      val appTitle = TextView(this@MainActivity).apply {
+                          text = "__APP_NAME__"
+                          textSize = 24f
+                          typeface = Typeface.DEFAULT_BOLD
+                          setTextColor(Color.WHITE)
+                          gravity = Gravity.CENTER
+                          setPadding(0, 36, 0, 24)
+                      }
+
+                      val spinner = ProgressBar(this@MainActivity).apply {
+                          indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+                      }
+
+                      addView(iconCard)
+                      addView(appTitle)
+                      addView(spinner)
                   }
 
                   offlineLayout = LinearLayout(this).apply {
@@ -540,7 +615,17 @@ jobs:
                   rootLayout.addView(myWebView)
                   rootLayout.addView(progressBar)
                   rootLayout.addView(offlineLayout)
+                  rootLayout.addView(splashLayout)
                   setContentView(rootLayout)
+
+                  // 2.2 सेकंड बाद Splash Screen स्मूथली हटाएं
+                  Handler(Looper.getMainLooper()).postDelayed({
+                      splashLayout.animate()
+                          .alpha(0f)
+                          .setDuration(400)
+                          .withEndAction { splashLayout.visibility = View.GONE }
+                          .start()
+                  }, 2200)
 
                   myWebView.settings.apply {
                       javaScriptEnabled = true
@@ -575,6 +660,7 @@ jobs:
           }
           EOF
           sed -i "s|__PKG_NAME__|\$PKG_NAME|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
+          sed -i "s|__APP_NAME__|\$APP_NAME|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
           sed -i "s|__THEME_COLOR__|\$THEME_COLOR|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
           sed -i "s|__LOAD_LINE__|\$LOAD_LINE|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
 
