@@ -71,7 +71,9 @@ jobs:
           mkdir -p "app/src/main/res/values"
 
           printf "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nkotlin.code.style=official\n" > gradle.properties
+          printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = 'Web2APKBuilder'\ninclude ':app'\n" > settings.gradle
           printf "plugins {\n    id 'com.android.application' version '8.2.2' apply false\n    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false\n}\n" > build.gradle
+          printf "plugins {\n    id 'com.android.application'\n    id 'org.jetbrains.kotlin.android'\n}\nandroid {\n    namespace '$PKG_NAME'\n    compileSdk 35\n    defaultConfig {\n        applicationId '$PKG_NAME'\n        minSdk 23\n        targetSdk 35\n        versionCode $VER_CODE\n        versionName '$VER_NAME'\n    }\n    buildTypes { release { minifyEnabled false } }\n    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = '17' }\n}\ndependencies {\n    implementation 'androidx.core:core-ktx:1.12.0'\n    implementation 'androidx.appcompat:appcompat:1.6.1'\n    implementation 'com.google.android.material:material:1.11.0'\n}\n" > app/build.gradle
           printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <color name=\"colorPrimary\">$THEME_COLOR</color>\n    <color name=\"colorPrimaryDark\">$THEME_COLOR</color>\n    <color name=\"colorAccent\">$THEME_COLOR</color>\n</resources>\n" > app/src/main/res/values/colors.xml
 
           cat << 'EOF' > app/src/main/AndroidManifest.xml
@@ -199,11 +201,6 @@ jobs:
           sed -i "s|__PKG_NAME__|$PKG_NAME|g" "app/src/main/java/$PKG_PATH/MainActivity.kt"
           sed -i "s|__THEME_COLOR__|$THEME_COLOR|g" "app/src/main/java/$PKG_PATH/MainActivity.kt"
           sed -i "s|__LOAD_LINE__|$LOAD_LINE|g" "app/src/main/java/$PKG_PATH/MainActivity.kt"
-
-          sed -i "s/namespace .*/namespace '$PKG_NAME'/g" app/build.gradle
-          sed -i "s/applicationId .*/applicationId \"$PKG_NAME\"/g" app/build.gradle
-          sed -i "s/versionCode .*/versionCode $VER_CODE/g" app/build.gradle
-          sed -i "s/versionName .*/versionName \"$VER_NAME\"/g" app/build.gradle
 
       - name: Generate Keystore
         run: |
