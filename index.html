@@ -117,7 +117,7 @@
                                 <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
                                     <div class="flex flex-col items-center justify-center p-2 text-center">
                                         <i class="fa-solid fa-cloud-arrow-up text-xl text-emerald-600 mb-1"></i>
-                                        <p class="text-xs text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनें</span> (index.html)</p>
+                                        <p class="text-xs text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनने के लिए क्लिक करें</span> (index.html)</p>
                                         <p id="uploadedFileName" class="text-[11px] text-slate-400 mt-0.5">कोई फाइल नहीं चुनी गई</p>
                                     </div>
                                     <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
@@ -126,7 +126,7 @@
 
                             <div>
                                 <div class="flex justify-between items-center mb-1">
-                                    <label class="block text-xs sm:text-sm font-medium text-slate-700">या HTML कोड पेस्ट करें:</label>
+                                    <label class="block text-xs sm:text-sm font-medium text-slate-700">या सीधे HTML कोड पेस्ट करें:</label>
                                     <button type="button" onclick="loadSampleHtml()" class="text-[11px] text-emerald-600 hover:underline font-medium">सैंपल लोड करें</button>
                                 </div>
                                 <textarea id="htmlCodeInput" rows="4" oninput="updatePreview()" placeholder="<h1>नमस्ते दुनिया!</h1>" 
@@ -281,29 +281,30 @@
             </div>
         </section>
 
-        <!-- ==================== पेज 2: गाइड (STEP-BY-STEP GUIDE) ==================== -->
-        <section id="pageGuide" class="hidden max-w-4xl mx-auto">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
+        <!-- ==================== पेज 2: गाइड (STEP-BY-STEP GUIDE - FULL PAGE) ==================== -->
+        <section id="pageGuide" class="hidden max-w-4xl mx-auto space-y-5">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
                     <div>
-                        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
+                        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
                             <span id="guideMainTitle">APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड</span>
                         </h2>
                         <p id="guideSubTitle" class="text-xs sm:text-sm text-slate-500 mt-1">अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं</p>
                     </div>
                     <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start sm:self-auto shrink-0">
-                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
-                        <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
-                        <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
+                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
+                        <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
+                        <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
                     </div>
                 </div>
                 <div id="guideContentArea" class="space-y-5"></div>
             </div>
         </section>
 
-        <!-- ==================== पेज 3: प्रोफ़ाइल (PROFILE) ==================== -->
-        <section id="pageProfile" class="hidden max-w-2xl mx-auto">
+        <!-- ==================== पेज 3: प्रोफ़ाइल (PROFILE - FULL PAGE) ==================== -->
+        <section id="pageProfile" class="hidden max-w-2xl mx-auto space-y-4">
+            <!-- मुख्य प्रोफ़ाइल कार्ड -->
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
                 <!-- टॉप कवर बैनर -->
                 <div class="h-28 sm:h-32 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
@@ -312,7 +313,7 @@
                     </button>
                 </div>
 
-                <div class="px-5 sm:px-8 pb-8">
+                <div class="px-5 sm:px-8 pb-7">
                     <!-- गोल प्रोफ़ाइल फोटो + SVG कैमरा बटन (केवल Edit मोड में दिखेगा) -->
                     <div class="relative -mt-14 sm:-mt-16 mb-4 flex flex-col items-center">
                         <div class="relative">
@@ -352,18 +353,9 @@
                                 Edit Profile पर क्लिक करके अपना नाम, Gmail, मोबाइल नंबर, फोटो और Bio सेट करें।
                             </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-center gap-4">
-                            <button type="button" onclick="openPrivacyModal()" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 underline flex items-center gap-1">
-                                <i class="fa-solid fa-shield-halved text-emerald-600"></i> Privacy Policy
-                            </button>
-                            <span class="text-slate-300">|</span>
-                            <a href="https://vklohamror.github.io/apk-maker/" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 underline flex items-center gap-1">
-                                <i class="fa-solid fa-globe text-emerald-600"></i> Official Website
-                            </a>
-                        </div>
                     </div>
 
-                    <!-- एडिट मोड (Edit Profile फॉर्म - डमी Placeholder के साथ ताकि टाइप करते ही गायब हो जाए) -->
+                    <!-- एडिट मोड (Edit Profile फॉर्म) -->
                     <form id="profileEditMode" onsubmit="saveProfileChanges(event)" class="hidden space-y-3.5 max-w-lg mx-auto mt-2">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -398,6 +390,78 @@
                         </div>
                     </form>
                 </div>
+            </div>
+
+            <!-- डेवलपर डैशबोर्ड बैज कार्ड्स -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
+                    <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1.5">
+                        <i class="fa-brands fa-android text-lg"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-extrabold text-slate-900">SDK 35</p>
+                    <p class="text-[11px] text-slate-500">Latest Android</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
+                    <div class="w-9 h-9 mx-auto rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5">
+                        <i class="fa-solid fa-box-archive text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-extrabold text-slate-900">APK + AAB</p>
+                    <p class="text-[11px] text-slate-500">Play Store Ready</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
+                    <div class="w-9 h-9 mx-auto rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5">
+                        <i class="fa-solid fa-shield-check text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-extrabold text-slate-900">100% Free</p>
+                    <p class="text-[11px] text-slate-500">Signed Keystore</p>
+                </div>
+            </div>
+
+            <!-- त्वरित विकल्प और ऐप जानकारी मेनू -->
+            <div class="bg-white border border-slate-200 rounded-3xl divide-y divide-slate-100 overflow-hidden shadow-xs">
+                <button type="button" onclick="switchBottomTab('home')" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-hammer"></i></span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900">नया Android App बनाएं</p>
+                            <p class="text-[11px] text-slate-500">Website URL या HTML से तुरंत APK & AAB जनरेट करें</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </button>
+
+                <button type="button" onclick="switchBottomTab('guide')" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900">स्टेप-बाय-स्टेप गाइड और FAQ</p>
+                            <p class="text-[11px] text-slate-500">Play Store व Indus Appstore पर पब्लिश करने की पूरी जानकारी</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </button>
+
+                <button type="button" onclick="openPrivacyModal()" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900">Privacy Policy & Terms</p>
+                            <p class="text-[11px] text-slate-500">डेटा सुरक्षा और गोपनीयता नीति पढ़ें</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </button>
+
+                <a href="https://vklohamror.github.io/apk-maker/" target="_blank" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-globe"></i></span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900">Official Website (APK Maker v2.0)</p>
+                            <p class="text-[11px] text-slate-500">vklohamror.github.io/apk-maker</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                </a>
             </div>
         </section>
 
@@ -946,7 +1010,7 @@ jobs:
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== बहुभाषी गाइड (HINDI / ENGLISH / HINGLISH) ====================
+        // ==================== बहुभाषी गाइड (HINDI / ENGLISH / HINGLISH - FULL CONTENT) ====================
         const guideTranslations = {
             hi: {
                 title: 'APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड',
@@ -966,6 +1030,22 @@ jobs:
                     '<b>स्टेप 3 (लाइव प्रीव्यू देखें):</b> दाईं तरफ बने मोबाइल फ्रेम में तुरंत चेक करें कि आपका HTML ऐप मोबाइल स्क्रीन पर सही काम कर रहा है या नहीं।',
                     '<b>स्टेप 4 (ऐप नाम और आइकन):</b> ऐप का नाम, Package ID और आइकन सेट करें।',
                     '<b>स्टेप 5 (बिल्ड और इंस्टॉल):</b> क्लाउड बिल्ड बटन दबाएं। तैयार APK पूरी तरह <b>ऑफलाइन (बिना इंटरनेट)</b> भी आपके फ़ोन में काम करेगा!'
+                ],
+                tokenTitle: 'भाग 3: फ्री GitHub Token (ghp_...) कैसे बनाएं?',
+                tokenSteps: [
+                    '<b>स्टेप 1:</b> अपने GitHub अकाउंट में लॉगिन करें और <b>Settings > Developer settings > Personal access tokens > Tokens (classic)</b> पर जाएं।',
+                    '<b>स्टेप 2:</b> <b>Generate new token (classic)</b> पर क्लिक करें, नाम लिखें और <b>repo</b> तथा <b>workflow</b> दोनों बॉक्स पर टिक (✓) लगाएं।',
+                    '<b>स्टेप 3:</b> नीचे <b>Generate token</b> दबाएं और मिले हुए <code>ghp_...</code> कोड को कॉपी करके होम पेज पर पेस्ट करें।'
+                ],
+                storeTitle: 'भाग 4: Google Play Store और Indus Appstore पर पब्लिश कैसे करें?',
+                storeSteps: [
+                    '<b>Play Store के लिए:</b> Google Play Console में नया ऐप बनाएं, ऐप आइकन, स्क्रीनशॉट, Privacy Policy लिंक डालें और <b>app-release.aab</b> फाइल अपलोड करें।',
+                    '<b>Indus Appstore (मुफ़्त):</b> Indus Developer Console पर साइन अप करें, ऐप विवरण भरें और <b>app-release.aab</b> या <b>app-release.apk</b> अपलोड करके पब्लिश करें।'
+                ],
+                faqTitle: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
+                faqs: [
+                    { q: 'फ़ोन में APK इंस्टॉल करते समय "Play Protect" चेतावनी क्यों आती है?', a: 'क्योंकि यह ऐप अभी Play Store पर पब्लिश नहीं हुआ है। पॉप-अप में <b>More details > Install anyway</b> दबाकर आप इसे सुरक्षित रूप से इंस्टॉल कर सकते हैं।' },
+                    { q: 'release-key.jks फाइल क्या है?', a: 'यह आपके ऐप की डिजिटल साइनिंग चाबी है। इसे संभाल कर रखें—भविष्य में Play Store पर ऐप का नया अपडेट डालने के लिए इसकी आवश्यकता होगी।' }
                 ]
             },
             en: {
@@ -986,6 +1066,22 @@ jobs:
                     '<b>Step 3 (Live Mobile Preview):</b> Check the interactive phone preview on the right to verify layout and button actions.',
                     '<b>Step 4 (Configure Details):</b> Set your App Name, Package ID, Theme Color, and Icon.',
                     '<b>Step 5 (Generate App):</b> Click the Cloud Build button. Your generated APK will run natively and <b>100% offline</b> on Android devices!'
+                ],
+                tokenTitle: 'Part 3: How to Create a Free GitHub Token (ghp_...)?',
+                tokenSteps: [
+                    '<b>Step 1:</b> Log in to GitHub and navigate to <b>Settings > Developer settings > Personal access tokens > Tokens (classic)</b>.',
+                    '<b>Step 2:</b> Click <b>Generate new token (classic)</b>, add a note, and check both <b>repo</b> and <b>workflow</b> scopes.',
+                    '<b>Step 3:</b> Click <b>Generate token</b>, copy the <code>ghp_...</code> token, and paste it into the APK Maker Home tab.'
+                ],
+                storeTitle: 'Part 4: How to Publish on Google Play Store & Indus Appstore?',
+                storeSteps: [
+                    '<b>For Google Play Store:</b> Create an app in Play Console, add your icon, screenshots, Privacy Policy URL, and upload <b>app-release.aab</b>.',
+                    '<b>For Indus Appstore (Free):</b> Register on Indus Developer Console, fill in app details, and upload <b>app-release.aab</b> or <b>app-release.apk</b>.'
+                ],
+                faqTitle: 'Frequently Asked Questions (FAQ)',
+                faqs: [
+                    { q: 'Why does Google Play Protect show a warning when installing APK?', a: 'Self-signed APKs installed outside Play Store show this standard prompt. Tap <b>More details > Install anyway</b> to install safely.' },
+                    { q: 'What is the release-key.jks file?', a: 'It is your private signing keystore. Keep it safe so you can publish future app updates under the same package name.' }
                 ]
             },
             hg: {
@@ -1006,6 +1102,22 @@ jobs:
                     '<b>Step 3 (Live Preview):</b> Right side ke mobile frame mein check karein ki aapka HTML app sahi chal raha hai ya nahi.',
                     '<b>Step 4 (Branding Set Karein):</b> App Name, Package ID aur Icon select karein.',
                     '<b>Step 5 (Build Karein):</b> Cloud build button dabayein. Aapka APK bina internet ke bhi mobile mein smoothly chalega!'
+                ],
+                tokenTitle: 'Part 3: Free GitHub Token (ghp_...) kaise banayein?',
+                tokenSteps: [
+                    '<b>Step 1:</b> GitHub account mein login karke <b>Settings > Developer settings > Personal access tokens > Tokens (classic)</b> kholein.',
+                    '<b>Step 2:</b> <b>Generate new token (classic)</b> dabayein aur <b>repo</b> aur <b>workflow</b> dono options par tick karein.',
+                    '<b>Step 3:</b> Token generate karke <code>ghp_...</code> code copy karein aur Home page par paste kar dein.'
+                ],
+                storeTitle: 'Part 4: Google Play Store aur Indus Appstore par Publish kaise karein?',
+                storeSteps: [
+                    '<b>Google Play Store:</b> Play Console mein app banayein, icon, screenshots, Privacy Policy link daalein aur <b>app-release.aab</b> upload karein.',
+                    '<b>Indus Appstore (Free):</b> Indus Developer Console par account banayein aur <b>app-release.aab</b> ya <b>app-release.apk</b> upload karke publish karein.'
+                ],
+                faqTitle: 'Aksar Puche Jane Wale Sawal (FAQ)',
+                faqs: [
+                    { q: 'APK install karte samay Play Protect warning kyun aati hai?', a: 'Play Store ke bahar se self-signed APK install karne par yeh normal prompt aata hai. <b>More details > Install anyway</b> dabakar install karein.' },
+                    { q: 'release-key.jks file kya hoti hai?', a: 'Yeh aapke app ki digital signing key hai. Ise safe rakhein taaki future mein aap app ka update daal sakein.' }
                 ]
             }
         };
@@ -1014,8 +1126,8 @@ jobs:
             ['hi', 'en', 'hg'].forEach(l => {
                 const btn = document.getElementById('langBtn' + l.charAt(0).toUpperCase() + l.slice(1));
                 btn.className = l === lang
-                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
-                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
+                    : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
             });
             renderGuideContent(lang);
         }
@@ -1028,7 +1140,7 @@ jobs:
             const area = document.getElementById('guideContentArea');
             area.innerHTML = `
                 <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 sm:p-6">
-                    <h3 class="text-base sm:text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                    <h3 class="text-sm sm:text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-globe text-emerald-600"></i> ${data.webTitle}
                     </h3>
                     <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
@@ -1037,12 +1149,46 @@ jobs:
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-file-code text-emerald-600"></i> ${data.htmlTitle}
                     </h3>
                     <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
                         ${data.htmlSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
                     </ol>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-amber-900 mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-key text-amber-600"></i> ${data.tokenTitle}
+                        </h3>
+                        <ol class="space-y-2 text-xs text-slate-700">
+                            ${data.tokenSteps.map((s, i) => `<li class="flex items-start gap-2"><span class="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
+                        </ol>
+                    </div>
+
+                    <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-sky-900 mb-2.5 flex items-center gap-2">
+                            <i class="fa-brands fa-google-play text-sky-600"></i> ${data.storeTitle}
+                        </h3>
+                        <ol class="space-y-2 text-xs text-slate-700">
+                            ${data.storeSteps.map((s, i) => `<li class="flex items-start gap-2"><span class="w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-emerald-600"></i> ${data.faqTitle}
+                    </h3>
+                    <div class="space-y-2.5">
+                        ${data.faqs.map(f => `
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Q: ${f.q}</p>
+                                <p class="text-xs text-slate-600 mt-1">${f.a}</p>
+                            </div>
+                        `).join('')}
+                    </div>
                 </div>
             `;
         }
@@ -1109,7 +1255,6 @@ jobs:
 
             if (isEditingProfile) {
                 const saved = JSON.parse(localStorage.getItem('apkMakerUserProfile') || 'null');
-                // यदि यूज़र ने पहले से अपनी जानकारी सेव की है तो वही दिखेगी, वरना इनपुट खाली रहेगा ताकि डमी placeholder अपने आप गायब हो जाए
                 document.getElementById('inputProfileName').value = saved && saved.name ? saved.name : '';
                 document.getElementById('inputProfileUsername').value = saved && saved.username ? saved.username : '';
                 document.getElementById('inputProfileEmail').value = saved && saved.email ? saved.email : '';
