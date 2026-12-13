@@ -3,23 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APK Maker - वेबसाइट और HTML को APK में बदलें</title>
+    <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- JSZip Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; background-color: #f8fafc; padding-bottom: 76px; }
-        .phone-frame { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 10px #1e293b, 0 0 0 12px #334155; }
-        .crop-circle-mask { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.72); }
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            padding-bottom: 5.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .phone-frame {
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25), 0 0 0 8px #1e293b, 0 0 0 10px #334155;
+        }
+        .crop-circle-mask {
+            box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.65);
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- साफ़ और सुंदर सेंटर हेडर -->
+    <!-- साफ़ और सुंदर सेंटर हेडर + Share आइकन बटन -->
     <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-center relative">
-            <div class="flex items-center space-x-3 text-center">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
+            <div class="w-10"></div>
+            <div class="flex items-center space-x-2.5 text-center">
                 <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-xl flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
                     <i class="fa-brands fa-android text-2xl"></i>
                 </div>
@@ -28,216 +52,274 @@
                     <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Website & HTML से Play Store App बिल्डर</p>
                 </div>
             </div>
+            <!-- हेडर Share आइकन बटन -->
+            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-10 h-10 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center transition active:scale-95 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+            </button>
         </div>
     </header>
 
     <!-- मुख्य कंटेंट -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-6">
         
+        <!-- टोस्ट नोटिफिकेशन -->
         <div id="toastBox" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 z-50 max-w-sm mx-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
             <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
             <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
         </div>
 
         <!-- ==================== पेज 1: होम (APK BUILDER) ==================== -->
-        <section id="pageHome" class="grid grid-cols-12 gap-2.5 sm:gap-8 items-start">
-            
-            <!-- बायाँ कॉलम (सभी विकल्प बाईं तरफ) -->
-            <div class="col-span-7 sm:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-8 space-y-6">
+        <section id="pageHome" class="space-y-6">
+            <div class="grid grid-cols-12 gap-2.5 sm:gap-8 items-start">
                 
-                <!-- स्टेप 1 -->
-                <div>
-                    <h2 class="text-sm sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
-                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm flex items-center justify-center mr-2 font-bold shrink-0">1</span>
-                        सोर्स चुनें (URL या HTML)
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-3 ml-8">वेबसाइट का लिंक डालें या HTML फाइल/कोड चुनें।</p>
-
-                    <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl mb-4">
-                        <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
-                            <i class="fa-solid fa-globe mr-1.5"></i> वेबसाइट URL
-                        </button>
-                        <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
-                            <i class="fa-solid fa-file-code mr-1.5"></i> HTML कोड
-                        </button>
-                    </div>
-
-                    <!-- URL इनपुट -->
-                    <div id="urlInputSection" class="space-y-2">
-                        <label class="block text-xs sm:text-sm font-medium text-slate-700">वेबसाइट का पूरा लिंक (URL)</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
-                                <i class="fa-solid fa-link text-xs"></i>
-                            </span>
-                            <input type="url" id="websiteUrl" oninput="updatePreview()" placeholder="उदा. https://yourwebsite.com" 
-                                class="w-full pl-8 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-xs sm:text-sm placeholder:text-slate-400">
-                        </div>
-                    </div>
-
-                    <!-- HTML इनपुट -->
-                    <div id="htmlInputSection" class="hidden space-y-3">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">HTML फाइल अपलोड करें (.html)</label>
-                            <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
-                                <div class="flex flex-col items-center justify-center p-2 text-center">
-                                    <i class="fa-solid fa-cloud-arrow-up text-xl text-emerald-600 mb-1"></i>
-                                    <p class="text-xs text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनें</span> (index.html)</p>
-                                    <p id="uploadedFileName" class="text-[11px] text-slate-400 mt-0.5">कोई फाइल नहीं चुनी गई</p>
-                                </div>
-                                <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
-                            </label>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between items-center mb-1">
-                                <label class="block text-xs sm:text-sm font-medium text-slate-700">या HTML कोड पेस्ट करें:</label>
-                                <button type="button" onclick="loadSampleHtml()" class="text-[11px] text-emerald-600 hover:underline font-medium">सैंपल लोड करें</button>
-                            </div>
-                            <textarea id="htmlCodeInput" rows="4" oninput="updatePreview()" placeholder="<h1>नमस्ते दुनिया!</h1>" 
-                                class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-xs bg-slate-900 text-emerald-400 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- स्टेप 2: ऐप का नाम, पैकेज और लोगो -->
-                <div class="pt-5 border-t border-slate-100">
-                    <h2 class="text-sm sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
-                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm flex items-center justify-center mr-2 font-bold shrink-0">2</span>
-                        ऐप का नाम, पैकेज और आइकन
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-3 ml-8">यह जानकारी Play Store और मोबाइल स्क्रीन पर दिखेगी।</p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">ऐप का नाम (App Name)</label>
-                            <input type="text" id="appName" oninput="updatePreview()" placeholder="उदा. Chat With Me" 
-                                class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm placeholder:text-slate-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">पैकेज नाम (Package ID)</label>
-                            <input type="text" id="packageName" placeholder="उदा. com.vklohamror.myapp" 
-                                class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm font-mono placeholder:text-slate-400">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">थीम कलर (Theme Color)</label>
-                            <div class="flex items-center space-x-2">
-                                <input type="color" id="themeColor" value="#059669" oninput="updatePreview()" 
-                                    class="h-9 w-12 rounded-lg border border-slate-300 cursor-pointer">
-                                <span id="colorHexText" class="text-xs font-mono text-slate-600 uppercase">#059669</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">ऐप आइकन (APK और प्रीव्यू के लिए)</label>
-                            <input type="file" id="appIconInput" accept="image/*" onchange="handleIconUpload(event)" 
-                                class="w-full text-[11px] text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- स्टेप 3: Play Store .AAB और .APK क्लाउड बिल्डर -->
-                <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 sm:p-4 space-y-3">
-                    <div class="flex items-center space-x-2">
-                        <i class="fa-brands fa-google-play text-emerald-700 text-base"></i>
-                        <span class="text-xs sm:text-sm font-bold text-slate-900">सीधे Play Store-Ready .AAB और .APK बनाएं</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-slate-600">अपना GitHub Token डालें और एक क्लिक में असली <b>Signed .AAB</b> और <b>.APK</b> जनरेट करें:</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="ghRepo" value="vklohamror/apk-maker" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
-                        <input type="password" id="ghToken" placeholder="यहाँ ghp_... टोकन पेस्ट करें" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
-                    </div>
-                    <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-2.5 sm:py-3 px-3 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow transition flex items-center justify-center">
-                        <i class="fa-solid fa-cloud-bolt mr-1.5 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें
-                    </button>
-                    <div id="cloudBuildStatus" class="hidden text-xs p-3 rounded-lg bg-white text-emerald-900 border border-emerald-300 shadow-sm"></div>
-                </div>
-
-                <!-- ऑफलाइन प्रोजेक्ट ZIP बटन -->
-                <div>
-                    <button type="button" id="buildBtn" onclick="buildApkProject()" 
-                        class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-emerald-200 transition flex items-center justify-center text-xs sm:text-sm">
-                        <i class="fa-solid fa-file-zipper mr-2"></i>
-                        Android Studio प्रोजेक्ट ZIP डाउनलोड करें
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- दायाँ कॉलम: लाइव प्रीव्यू (ऊपर दाईं तरफ) -->
-            <div class="col-span-5 sm:col-span-5 flex flex-col items-center sticky top-20">
-                <div class="mb-3 flex flex-wrap items-center justify-center gap-1.5">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
-                        लाइव ऐप प्रीव्यू
-                    </span>
-                    <button type="button" onclick="triggerSplashPreview()" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
-                        ✨ Splash टेस्ट
-                    </button>
-                </div>
-
-                <div class="phone-frame w-full max-w-[290px] h-[460px] sm:h-[580px] bg-white rounded-[28px] sm:rounded-[38px] overflow-hidden flex flex-col relative">
+                <!-- बायाँ कॉलम (सभी विकल्प बाईं तरफ) -->
+                <div class="col-span-7 sm:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-8 space-y-6">
                     
-                    <!-- लाइव Splash Screen ओवरले (प्रीव्यू के लिए) -->
-                    <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-emerald-600 text-white flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-3xl p-2 shadow-2xl mb-4 flex items-center justify-center animate-bounce">
-                            <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-2xl object-cover">
+                    <!-- स्टेप 1 -->
+                    <div>
+                        <h2 class="text-sm sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
+                            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm flex items-center justify-center mr-2 font-bold shrink-0">1</span>
+                            सोर्स चुनें (URL या HTML)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-3 ml-8">वेबसाइट का लिंक डालें या HTML फाइल/कोड चुनें।</p>
+
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl mb-4">
+                            <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
+                                <i class="fa-solid fa-globe mr-1.5"></i> वेबसाइट URL
+                            </button>
+                            <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
+                                <i class="fa-solid fa-file-code mr-1.5"></i> HTML कोड
+                            </button>
                         </div>
-                        <h3 id="splashPreviewName" class="text-base sm:text-xl font-bold tracking-wide mb-2">My Awesome App</h3>
-                        <div class="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mt-2"></div>
-                    </div>
 
-                    <div id="previewStatusBar" class="h-7 sm:h-8 bg-emerald-600 text-white px-3 sm:px-5 flex items-center justify-between text-[10px] sm:text-[11px] font-medium transition-colors">
-                        <span>12:30</span>
-                        <div class="w-12 sm:w-20 h-3 sm:h-4 bg-slate-900 rounded-b-xl"></div>
-                        <div class="flex items-center space-x-1">
-                            <i class="fa-solid fa-wifi"></i>
-                            <i class="fa-solid fa-battery-full"></i>
+                        <!-- URL इनपुट -->
+                        <div id="urlInputSection" class="space-y-2">
+                            <label class="block text-xs sm:text-sm font-medium text-slate-700">वेबसाइट का पूरा लिंक (URL)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-link text-xs"></i>
+                                </span>
+                                <input type="url" id="websiteUrl" oninput="updatePreview()" placeholder="उदा. https://yourwebsite.com" 
+                                    class="w-full pl-8 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-xs sm:text-sm placeholder:text-slate-400">
+                            </div>
+                        </div>
+
+                        <!-- HTML इनपुट -->
+                        <div id="htmlInputSection" class="hidden space-y-3">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">HTML फाइल अपलोड करें (.html)</label>
+                                <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
+                                    <div class="flex flex-col items-center justify-center p-2 text-center">
+                                        <i class="fa-solid fa-cloud-arrow-up text-xl text-emerald-600 mb-1"></i>
+                                        <p class="text-xs text-slate-600"><span class="font-semibold text-emerald-600">फाइल चुनें</span> (index.html)</p>
+                                        <p id="uploadedFileName" class="text-[11px] text-slate-400 mt-0.5">कोई फाइल नहीं चुनी गई</p>
+                                    </div>
+                                    <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
+                                </label>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="block text-xs sm:text-sm font-medium text-slate-700">या HTML कोड पेस्ट करें:</label>
+                                    <button type="button" onclick="loadSampleHtml()" class="text-[11px] text-emerald-600 hover:underline font-medium">सैंपल लोड करें</button>
+                                </div>
+                                <textarea id="htmlCodeInput" rows="4" oninput="updatePreview()" placeholder="<h1>नमस्ते दुनिया!</h1>" 
+                                    class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-xs bg-slate-900 text-emerald-400 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="previewAppBar" class="h-10 sm:h-12 bg-emerald-600 text-white px-3 sm:px-4 flex items-center space-x-2 sm:space-x-3 shadow-sm transition-colors">
-                        <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg object-cover bg-white">
-                        <span id="previewAppName" class="font-semibold text-xs sm:text-sm truncate">My Awesome App</span>
-                    </div>
+                    <!-- स्टेप 2: ऐप का नाम, पैकेज और लोगो -->
+                    <div class="pt-5 border-t border-slate-100">
+                        <h2 class="text-sm sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
+                            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm flex items-center justify-center mr-2 font-bold shrink-0">2</span>
+                            ऐप का नाम, पैकेज और आइकन
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-3 ml-8">यह जानकारी Play Store और मोबाइल स्क्रीन पर दिखेगी।</p>
 
-                    <div class="flex-grow bg-slate-50 relative overflow-hidden">
-                        <iframe id="previewIframe" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-                        <div id="iframeNotice" class="hidden absolute bottom-2 left-2 right-2 bg-slate-800/90 text-white text-[9px] sm:text-[10px] p-1.5 rounded-lg text-center">
-                            नोट: कुछ वेबसाइटें प्रीव्यू में ब्लॉक हो सकती हैं, लेकिन असली APK में पूरी तरह चलेंगी।
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">ऐप का नाम (App Name)</label>
+                                <input type="text" id="appName" oninput="updatePreview()" placeholder="उदा. Chat With Me" 
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm placeholder:text-slate-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">पैकेज नाम (Package ID)</label>
+                                <input type="text" id="packageName" placeholder="उदा. com.vklohamror.myapp" 
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm font-mono placeholder:text-slate-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">थीम कलर (Theme Color)</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" id="themeColor" value="#059669" oninput="updatePreview()" 
+                                        class="h-9 w-12 rounded-lg border border-slate-300 cursor-pointer">
+                                    <span id="colorHexText" class="text-xs font-mono text-slate-600 uppercase">#059669</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">ऐप आइकन (APK और प्रीव्यू के लिए)</label>
+                                <input type="file" id="appIconInput" accept="image/*" onchange="handleIconUpload(event)" 
+                                    class="w-full text-[11px] text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="h-8 sm:h-10 bg-slate-900 text-slate-400 flex items-center justify-around text-xs">
-                        <button onclick="previewGoBack()" class="hover:text-white p-1.5"><i class="fa-solid fa-play fa-rotate-180"></i></button>
-                        <button onclick="updatePreview()" class="hover:text-white p-1.5"><i class="fa-regular fa-circle"></i></button>
-                        <button class="hover:text-white p-1.5"><i class="fa-regular fa-square"></i></button>
+                    <!-- स्टेप 3: Play Store .AAB और .APK क्लाउड बिल्डर -->
+                    <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 sm:p-4 space-y-3">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-brands fa-google-play text-emerald-700 text-base"></i>
+                            <span class="text-xs sm:text-sm font-bold text-slate-900">सीधे Play Store-Ready .AAB और .APK बनाएं</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-600">अपना GitHub Token डालें और एक क्लिक में असली <b>Signed .AAB</b> और <b>.APK</b> जनरेट करें:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="ghRepo" value="vklohamror/apk-maker" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
+                            <input type="password" id="ghToken" placeholder="यहाँ ghp_... टोकन पेस्ट करें" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono bg-white">
+                        </div>
+                        <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-2.5 sm:py-3 px-3 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow transition flex items-center justify-center">
+                            <i class="fa-solid fa-cloud-bolt mr-1.5 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें
+                        </button>
+                        <div id="cloudBuildStatus" class="hidden text-xs p-3 rounded-lg bg-white text-emerald-900 border border-emerald-300 shadow-sm"></div>
+                    </div>
+
+                    <!-- ऑफलाइन प्रोजेक्ट ZIP बटन -->
+                    <div>
+                        <button type="button" id="buildBtn" onclick="buildApkProject()" 
+                            class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-emerald-200 transition flex items-center justify-center text-xs sm:text-sm">
+                            <i class="fa-solid fa-file-zipper mr-2"></i>
+                            Android Studio प्रोजेक्ट ZIP डाउनलोड करें
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- दायाँ कॉलम: लाइव प्रीव्यू (ऊपर दाईं तरफ) -->
+                <div class="col-span-5 sm:col-span-5 flex flex-col items-center sticky top-20">
+                    <div class="mb-3 flex flex-wrap items-center justify-center gap-1.5">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+                            लाइव ऐप प्रीव्यू
+                        </span>
+                        <button type="button" onclick="triggerSplashPreview()" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
+                            ✨ Splash टेस्ट
+                        </button>
+                    </div>
+
+                    <div class="phone-frame w-full max-w-[290px] h-[460px] sm:h-[580px] bg-white rounded-[28px] sm:rounded-[38px] overflow-hidden flex flex-col relative">
+                        
+                        <!-- लाइव Splash Screen ओवरले -->
+                        <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-emerald-600 text-white flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-3xl p-2 shadow-2xl mb-4 flex items-center justify-center animate-bounce">
+                                <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-2xl object-cover">
+                            </div>
+                            <h3 id="splashPreviewName" class="text-base sm:text-xl font-bold tracking-wide mb-2">My Awesome App</h3>
+                            <div class="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mt-2"></div>
+                        </div>
+
+                        <div id="previewStatusBar" class="h-7 sm:h-8 bg-emerald-600 text-white px-3 sm:px-5 flex items-center justify-between text-[10px] sm:text-[11px] font-medium transition-colors">
+                            <span>12:30</span>
+                            <div class="w-12 sm:w-20 h-3 sm:h-4 bg-slate-900 rounded-b-xl"></div>
+                            <div class="flex items-center space-x-1">
+                                <i class="fa-solid fa-wifi"></i>
+                                <i class="fa-solid fa-battery-full"></i>
+                            </div>
+                        </div>
+
+                        <div id="previewAppBar" class="h-10 sm:h-12 bg-emerald-600 text-white px-3 sm:px-4 flex items-center space-x-2 sm:space-x-3 shadow-sm transition-colors">
+                            <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg object-cover bg-white">
+                            <span id="previewAppName" class="font-semibold text-xs sm:text-sm truncate">My Awesome App</span>
+                        </div>
+
+                        <div class="flex-grow bg-slate-50 relative overflow-hidden">
+                            <iframe id="previewIframe" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+                            <div id="iframeNotice" class="hidden absolute bottom-2 left-2 right-2 bg-slate-800/90 text-white text-[9px] sm:text-[10px] p-1.5 rounded-lg text-center">
+                                नोट: कुछ वेबसाइटें प्रीव्यू में ब्लॉक हो सकती हैं, लेकिन असली APK में पूरी तरह चलेंगी।
+                            </div>
+                        </div>
+
+                        <div class="h-8 sm:h-10 bg-slate-900 text-slate-400 flex items-center justify-around text-xs">
+                            <button onclick="previewGoBack()" class="hover:text-white p-1.5"><i class="fa-solid fa-play fa-rotate-180"></i></button>
+                            <button onclick="updatePreview()" class="hover:text-white p-1.5"><i class="fa-regular fa-circle"></i></button>
+                            <button class="hover:text-white p-1.5"><i class="fa-regular fa-square"></i></button>
+                        </div>
                     </div>
                 </div>
+
             </div>
 
+            <!-- होम पेज के नीचे फीचर कार्ड्स -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-5 pt-2">
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-brands fa-google-play text-base"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Play Store Ready .AAB</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Target SDK 35 और डिजिटल Keystore के साथ सीधे Google Play पर अपलोड योग्य पैकेज।</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Auto Splash Screen</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 mt-1">आपके कस्टम लोगो और थीम कलर के साथ प्रोफेशनल वेलकम स्क्रीन अपने आप जुड़ती है।</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-wifi text-base"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Offline HTML & Retry</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 mt-1">HTML ऐप्स बिना इंटरनेट चलते हैं और वेबसाइट ऐप्स में स्मार्ट ऑफलाइन Retry स्क्रीन मिलती है।</p>
+                </div>
+            </div>
         </section>
 
         <!-- ==================== पेज 2: गाइड (STEP-BY-STEP GUIDE) ==================== -->
-        <section id="pageGuide" class="hidden max-w-4xl mx-auto space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+        <section id="pageGuide" class="hidden max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+                        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
                             <span id="guideMainTitle">APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड</span>
                         </h2>
                         <p id="guideSubTitle" class="text-xs sm:text-sm text-slate-500 mt-1">अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं</p>
                     </div>
-                    <!-- भाषा चयन बटन (Hindi / English / Hinglish) -->
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start sm:self-auto shrink-0">
+                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
+                        <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
+                        <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
+                    </div>
+                </div>
+                <div id="guideContentArea" class="space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== पेज 3: प्रोफ़ाइल (PROFILE) ==================== -->
+        <section id="pageProfile" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- टॉप कवर बैनर -->
+                <div class="h-28 sm:h-32 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
+                    <button type="button" id="toggleEditProfileBtn" onclick="toggleProfileEdit()" class="absolute top-3 right-3 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-pen-to-square"></i> <span id="editBtnLabel">Edit Profile</span>
+                    </button>
+                </div>
+
+                <div class="px-5 sm:px-8 pb-8">
                     <!-- गोल प्रोफ़ाइल फोटो + SVG कैमरा बटन (केवल Edit मोड में दिखेगा) -->
                     <div class="relative -mt-14 sm:-mt-16 mb-4 flex flex-col items-center">
-                        <div class="relative group">
-                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emerald-50 flex items-center justify-center">
+                        <div class="relative">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emerald-600 flex items-center justify-center">
                                 <img id="profileAvatarImg" src="https://placehold.co/256x256/059669/ffffff?text=VK" alt="Profile Avatar" class="w-full h-full object-cover">
                             </div>
-                            <!-- SVG कैमरा बटन (डिफ़ॉल्ट रूप से hidden) -->
+                            <!-- SVG कैमरा बटन (डिफ़ॉल्ट रूप से hidden, केवल Edit Profile क्लिक करने पर दिखेगा) -->
                             <label id="profileCameraBtn" for="profilePhotoInput" title="फोटो या लोगो बदलें" class="hidden absolute bottom-1 right-1 w-9 h-9 sm:w-10 sm:h-10 bg-slate-900 hover:bg-emerald-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
@@ -263,25 +345,6 @@
                                 Android App Developer & Creator of APK Maker. वेबसाइट और HTML से बिना कोडिंग के Play Store-ready ऐप्स बनाना अब बेहद आसान है।
                             </p>
                         </div>
-
-                        <!-- Refer & Share बॉक्स -->
-                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 max-w-lg mx-auto text-left space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-gift text-emerald-600"></i> दोस्तों को शेयर करें (Refer & Share)
-                                </span>
-                                <button type="button" onclick="shareAppWithRefer()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-xs flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-share-nodes"></i> Share App
-                                </button>
-                            </div>
-                            <div class="flex items-center gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2">
-                                <input type="text" id="referLinkInput" readonly value="https://vklohamror.github.io/apk-maker/?ref=vinod" class="w-full text-[11px] sm:text-xs font-mono text-slate-600 bg-transparent outline-none">
-                                <button type="button" onclick="copyReferLink()" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 shrink-0 px-2 py-1 bg-emerald-50 rounded-lg">
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-
                         <div class="pt-2 flex items-center justify-center gap-4">
                             <a href="privacy-policy.html" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 underline flex items-center gap-1">
                                 <i class="fa-solid fa-shield-halved text-emerald-600"></i> Privacy Policy
@@ -329,16 +392,13 @@
             </div>
             <p class="text-xs text-slate-500">फोटो को उंगली/माउस से खिसकाएं और नीचे स्लाइडर से ज़ूम सेट करें:</p>
             
-            <!-- क्रॉप कैनवास व्यूपोर्ट -->
             <div id="cropViewport" class="relative w-64 h-64 mx-auto rounded-2xl overflow-hidden bg-slate-900 touch-none cursor-grab active:cursor-grabbing select-none">
                 <canvas id="cropCanvas" width="256" height="256" class="w-full h-full block"></canvas>
-                <!-- गोल गाइड रिंग -->
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
                     <div class="w-56 h-56 rounded-full border-2 border-white crop-circle-mask"></div>
                 </div>
             </div>
 
-            <!-- ज़ूम स्लाइडर -->
             <div class="flex items-center gap-3 px-2">
                 <i class="fa-solid fa-magnifying-glass-minus text-slate-400 text-xs"></i>
                 <input type="range" id="cropZoomSlider" min="0.5" max="3" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-emerald-600 cursor-pointer">
@@ -373,12 +433,445 @@
     </nav>
 
     <script>
-// ... existing code ... -->
+        let currentMode = 'url';
+        let customIconBase64 = null;
+        let optimizedIconBase64Raw = null;
+
+        const defaultSampleHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #f0fdf4; color: #064e3b; }
+        .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        button { background: #059669; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; margin-top: 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🚀 मेरा पहला HTML ऐप!</h2>
+        <p>यह पेज बिना इंटरनेट के भी आपके Android ऐप में चलेगा।</p>
+        <button onclick="document.getElementById('msg').innerText = 'बटन सफलतापूर्वक काम कर रहा है! 🎉'">क्लिक करें</button>
+        <p id="msg" style="font-weight:bold; margin-top:15px;"></p>
+    </div>
+</body>
+</html>`;
+
+        // ऑटो-सिंक YAML वर्कफ़्लो (Splash Screen + Custom Logo + SDK 35)
+        const PERFECT_WORKFLOW_YAML = `name: Play Store Ready APK & AAB Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: 'App Name'
+        required: true
+        default: 'MyWebApp'
+      package_name:
+        description: 'Package Name'
+        required: true
+        default: 'com.example.webapp'
+      version_code:
+        description: 'Version Code'
+        required: false
+        default: '1'
+      version_name:
+        description: 'Version Name'
+        required: false
+        default: '1.0.0'
+      mode:
+        description: 'Mode (url or html)'
+        required: true
+        default: 'url'
+      target_url:
+        description: 'Website URL'
+        required: false
+        default: 'https://www.wikipedia.org'
+      html_base64:
+        description: 'Base64 HTML'
+        required: false
+        default: ''
+      theme_color:
+        description: 'Theme Color'
+        required: false
+        default: '#059669'
+      has_custom_icon:
+        description: 'Has Custom Icon'
+        required: false
+        default: 'false'
+
+jobs:
+  build-release-bundle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      - name: Generate Android Project
+        run: |
+          APP_NAME="\${{ github.event.inputs.app_name }}"
+          PKG_NAME="\${{ github.event.inputs.package_name }}"
+          VER_CODE="\${{ github.event.inputs.version_code }}"
+          VER_NAME="\${{ github.event.inputs.version_name }}"
+          MODE="\${{ github.event.inputs.mode }}"
+          TARGET_URL="\${{ github.event.inputs.target_url }}"
+          HTML_B64="\${{ github.event.inputs.html_base64 }}"
+          THEME_COLOR="\${{ github.event.inputs.theme_color }}"
+          HAS_ICON="\${{ github.event.inputs.has_custom_icon }}"
+          PKG_PATH=\$(echo \$PKG_NAME | tr '.' '/')
+
+          rm -rf app/src
+          mkdir -p "app/src/main/java/\$PKG_PATH"
+          mkdir -p "app/src/main/assets"
+          mkdir -p "app/src/main/res/values"
+          mkdir -p "app/src/main/res/drawable"
+
+          if [ "\$HAS_ICON" == "true" ] && [ -f "custom_app_icon.png" ]; then
+            cp custom_app_icon.png app/src/main/res/drawable/app_logo.png
+            ICON_ATTR='android:icon="@drawable/app_logo" android:roundIcon="@drawable/app_logo"'
+          else
+            ICON_ATTR='android:icon="@android:drawable/sym_def_app_icon"'
+          fi
+
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "Web2APKBuilder"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          kotlin.code.style=official
+          EOF
+
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+              id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+          }
+          EOF
+
+          cat << EOF > app/build.gradle
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+
+          android {
+              namespace '\$PKG_NAME'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId "\$PKG_NAME"
+                  minSdk 23
+                  targetSdk 35
+                  versionCode \$VER_CODE
+                  versionName "\$VER_NAME"
+              }
+
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+
+          dependencies {
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'com.google.android.material:material:1.11.0'
+          }
+          EOF
+
+          cat << EOF > app/src/main/res/values/colors.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="colorPrimary">\$THEME_COLOR</color>
+              <color name="colorPrimaryDark">\$THEME_COLOR</color>
+              <color name="colorAccent">\$THEME_COLOR</color>
+          </resources>
+          EOF
+
+          cat << EOF > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+              <application
+                  android:allowBackup="true"
+                  android:label="\$APP_NAME"
+                  \$ICON_ATTR
+                  android:usesCleartextTraffic="true"
+                  android:hardwareAccelerated="true"
+                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          if [ "\$MODE" == "html" ] && [ -n "\$HTML_B64" ]; then
+            echo "\$HTML_B64" | base64 -d > app/src/main/assets/index.html
+            LOAD_LINE='myWebView.loadUrl("file:///android_asset/index.html")'
+          else
+            LOAD_LINE="myWebView.loadUrl(\\"\$TARGET_URL\\")"
+          fi
+
+          cat << EOF > "app/src/main/java/\$PKG_PATH/MainActivity.kt"
+          package \$PKG_NAME
+
+          import android.graphics.Color
+          import android.graphics.Typeface
+          import android.graphics.drawable.GradientDrawable
+          import android.os.Bundle
+          import android.os.Handler
+          import android.os.Looper
+          import android.view.Gravity
+          import android.view.View
+          import android.webkit.*
+          import android.widget.*
+          import androidx.appcompat.app.AppCompatActivity
+
+          class MainActivity : AppCompatActivity() {
+              private lateinit var myWebView: WebView
+              private lateinit var progressBar: ProgressBar
+              private lateinit var offlineLayout: LinearLayout
+              private lateinit var splashLayout: LinearLayout
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  window.statusBarColor = Color.parseColor("\$THEME_COLOR")
+
+                  val rootLayout = FrameLayout(this)
+                  myWebView = WebView(this)
+                  
+                  progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                      layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 10)
+                      max = 100
+                  }
+
+                  splashLayout = LinearLayout(this).apply {
+                      orientation = LinearLayout.VERTICAL
+                      gravity = Gravity.CENTER
+                      setBackgroundColor(Color.parseColor("\$THEME_COLOR"))
+                      setPadding(64, 64, 64, 64)
+
+                      val logoCard = FrameLayout(this@MainActivity).apply {
+                          val bg = GradientDrawable().apply {
+                              setColor(Color.WHITE)
+                              cornerRadius = 64f
+                          }
+                          background = bg
+                          setPadding(24, 24, 24, 24)
+                          val params = LinearLayout.LayoutParams(260, 260)
+                          params.bottomMargin = 48
+                          layoutParams = params
+
+                          val logoView = ImageView(this@MainActivity).apply {
+                              setImageDrawable(applicationInfo.loadIcon(packageManager))
+                              scaleType = ImageView.ScaleType.FIT_CENTER
+                          }
+                          addView(logoView)
+                      }
+
+                      val appTitle = TextView(this@MainActivity).apply {
+                          text = "\$APP_NAME"
+                          textSize = 26f
+                          setTypeface(null, Typeface.BOLD)
+                          setTextColor(Color.WHITE)
+                          gravity = Gravity.CENTER
+                      }
+
+                      val spinner = ProgressBar(this@MainActivity).apply {
+                          indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+                          val params = LinearLayout.LayoutParams(80, 80)
+                          params.topMargin = 56
+                          layoutParams = params
+                      }
+
+                      addView(logoCard)
+                      addView(appTitle)
+                      addView(spinner)
+                  }
+
+                  offlineLayout = LinearLayout(this).apply {
+                      orientation = LinearLayout.VERTICAL
+                      gravity = Gravity.CENTER
+                      setBackgroundColor(Color.WHITE)
+                      visibility = View.GONE
+                      setPadding(48, 48, 48, 48)
+
+                      val title = TextView(this@MainActivity).apply {
+                          text = "इंटरनेट कनेक्शन उपलब्ध नहीं है"
+                          textSize = 20f
+                          setTextColor(Color.BLACK)
+                          gravity = Gravity.CENTER
+                      }
+                      val sub = TextView(this@MainActivity).apply {
+                          text = "कृपया अपना मोबाइल डेटा या Wi-Fi जांचें और पुनः प्रयास करें।"
+                          textSize = 14f
+                          setTextColor(Color.DKGRAY)
+                          gravity = Gravity.CENTER
+                          setPadding(0, 16, 0, 32)
+                      }
+                      val retryBtn = Button(this@MainActivity).apply {
+                          text = "पुनः प्रयास करें (Retry)"
+                          setBackgroundColor(Color.parseColor("\$THEME_COLOR"))
+                          setTextColor(Color.WHITE)
+                          setOnClickListener {
+                              visibility = View.GONE
+                              myWebView.visibility = View.VISIBLE
+                              myWebView.reload()
+                          }
+                      }
+                      addView(title)
+                      addView(sub)
+                      addView(retryBtn)
+                  }
+
+                  rootLayout.addView(myWebView)
+                  rootLayout.addView(progressBar)
+                  rootLayout.addView(offlineLayout)
+                  rootLayout.addView(splashLayout)
+                  setContentView(rootLayout)
+
+                  Handler(Looper.getMainLooper()).postDelayed({
+                      splashLayout.animate()
+                          .alpha(0f)
+                          .setDuration(400)
+                          .withEndAction { splashLayout.visibility = View.GONE }
+                          .start()
+                  }, 2000)
+
+                  myWebView.settings.apply {
+                      javaScriptEnabled = true
+                      domStorageEnabled = true
+                      allowFileAccess = true
+                      databaseEnabled = true
+                      useWideViewPort = true
+                      loadWithOverviewMode = true
+                  }
+
+                  myWebView.webChromeClient = object : WebChromeClient() {
+                      override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                          progressBar.progress = newProgress
+                          progressBar.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
+                      }
+                  }
+
+                  myWebView.webViewClient = object : WebViewClient() {
+                      override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                          if (request?.isForMainFrame == true) {
+                              myWebView.visibility = View.GONE
+                              offlineLayout.visibility = View.VISIBLE
+                          }
+                      }
+                  }
+
+                  \$LOAD_LINE
+              }
+
+              override fun onBackPressed() {
+                  if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
+              }
+          }
+          EOF
+
+      - name: Generate Keystore
+        run: |
+          keytool -genkey -v -keystore release-key.jks \\
+            -keyalg RSA -keysize 2048 -validity 10000 \\
+            -alias upload_key \\
+            -storepass "PlayStore@2026" -keypass "PlayStore@2026" \\
+            -dname "CN=\${{ github.event.inputs.app_name }}, OU=Mobile, O=APKMaker, L=India, S=IN, C=IN"
+
+      - name: Build Signed APK & AAB
+        run: |
+          gradle bundleRelease assembleRelease \\
+            -Pandroid.injected.signing.store.file=\$(pwd)/release-key.jks \\
+            -Pandroid.injected.signing.store.password="PlayStore@2026" \\
+            -Pandroid.injected.signing.key.alias="upload_key" \\
+            -Pandroid.injected.signing.key.password="PlayStore@2026"
+
+      - name: Pack Artifacts
+        run: |
+          mkdir -p final_output
+          cp app/build/outputs/bundle/release/app-release.aab final_output/app-release.aab
+          cp app/build/outputs/apk/release/app-release.apk final_output/app-release.apk
+          cp release-key.jks final_output/release-key.jks
+
+      - name: Upload Play Store Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: \${{ github.event.inputs.app_name }}-PlayStore-Bundle
+          path: final_output/
+          retention-days: 7
+`;
+
         window.onload = function() {
             updatePreview();
             loadSavedProfile();
             renderGuideContent('hi');
         };
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0' 
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl shrink-0';
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
 
         // ==================== बॉटम नेविगेशन स्विचर ====================
         function switchBottomTab(tab) {
@@ -526,62 +1019,48 @@
                     document.getElementById('profileAvatarImg').src = saved.avatar;
                 }
             }
-            updateReferLink();
         }
 
-        function updateReferLink() {
-            const nameVal = (document.getElementById('displayProfileName').textContent || 'vinod')
-                .trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-            const refCode = nameVal || 'vinod';
-            const referInput = document.getElementById('referLinkInput');
-            if (referInput) {
-                referInput.value = `https://vklohamror.github.io/apk-maker/?ref=${refCode}`;
-            }
-        }
-
-        function copyReferLink() {
-            const referInput = document.getElementById('referLinkInput');
-            referInput.select();
-            referInput.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast('रेफरल लिंक कॉपी हो गया है!');
-        }
-
-        async function shareAppWithRefer() {
-            const referUrl = document.getElementById('referLinkInput').value;
-            const shareText = `🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं: ${referUrl}`;
+        async function shareAppLink() {
+            const appUrl = 'https://vklohamror.github.io/apk-maker/';
+            const shareText = '🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं:';
             if (navigator.share) {
                 try {
                     await navigator.share({
                         title: 'APK Maker - Website & HTML to App',
                         text: shareText,
-                        url: referUrl
+                        url: appUrl
                     });
                 } catch (e) {}
             } else {
-                copyReferLink();
+                try {
+                    await navigator.clipboard.writeText(`${shareText} ${appUrl}`);
+                    showToast('ऐप का लिंक कॉपी हो गया है!');
+                } catch (e) {
+                    showToast(appUrl);
+                }
             }
         }
 
-        function toggleProfileEdit(forceState) {
-            isEditingProfile = typeof forceState === 'boolean' ? forceState : !isEditingProfile;
-            const viewEl = document.getElementById('profileViewMode');
-            const editEl = document.getElementById('profileEditMode');
+        function toggleProfileEdit(forceState = null) {
+            isEditingProfile = forceState !== null ? forceState : !isEditingProfile;
+            const viewMode = document.getElementById('profileViewMode');
+            const editMode = document.getElementById('profileEditMode');
             const btnLabel = document.getElementById('editBtnLabel');
             const camBtn = document.getElementById('profileCameraBtn');
 
             if (isEditingProfile) {
                 document.getElementById('inputProfileName').value = document.getElementById('displayProfileName').textContent;
                 document.getElementById('inputProfileEmail').value = document.getElementById('displayProfileEmail').textContent;
-                document.getElementById('inputProfileBio').value = document.getElementById('displayProfileBio').textContent.trim();
-                viewEl.classList.add('hidden');
-                editEl.classList.remove('hidden');
+                document.getElementById('inputProfileBio').value = document.getElementById('displayProfileBio').textContent;
+                viewMode.classList.add('hidden');
+                editMode.classList.remove('hidden');
                 camBtn.classList.remove('hidden');
-                btnLabel.textContent = 'Close Edit';
+                btnLabel.textContent = 'View Profile';
             } else {
-                editEl.classList.add('hidden');
+                viewMode.classList.remove('hidden');
+                editMode.classList.add('hidden');
                 camBtn.classList.add('hidden');
-                viewEl.classList.remove('hidden');
                 btnLabel.textContent = 'Edit Profile';
             }
         }
@@ -596,7 +1075,6 @@
             document.getElementById('displayProfileName').textContent = name;
             document.getElementById('displayProfileEmail').textContent = email;
             document.getElementById('displayProfileBio').textContent = bio;
-            updateReferLink();
 
             localStorage.setItem('apkMakerUserProfile', JSON.stringify({ name, email, bio, avatar }));
             toggleProfileEdit(false);
@@ -606,6 +1084,7 @@
         function openCropModal(event) {
             const file = event.target.files[0];
             if (!file) return;
+
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -613,12 +1092,14 @@
                     cropImgObj = img;
                     const minDim = Math.min(img.width, img.height);
                     cropScale = 256 / minDim;
-                    cropOffsetX = 128;
-                    cropOffsetY = 128;
+                    cropOffsetX = 0;
+                    cropOffsetY = 0;
                     const slider = document.getElementById('cropZoomSlider');
-                    slider.min = (cropScale * 0.6).toFixed(2);
-                    slider.max = (cropScale * 3.5).toFixed(2);
-                    slider.value = cropScale.toFixed(2);
+                    slider.min = (cropScale * 0.5).toFixed(2);
+                    slider.max = (cropScale * 3).toFixed(2);
+                    slider.step = (cropScale * 0.05).toFixed(3);
+                    slider.value = cropScale;
+
                     document.getElementById('cropModal').classList.remove('hidden');
                     drawCropCanvas();
                 };
@@ -641,63 +1122,81 @@
             if (!cropImgObj) return;
             const canvas = document.getElementById('cropCanvas');
             const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, 256, 256);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
             const drawW = cropImgObj.width * cropScale;
             const drawH = cropImgObj.height * cropScale;
-            ctx.drawImage(cropImgObj, cropOffsetX - drawW / 2, cropOffsetY - drawH / 2, drawW, drawH);
+            const drawX = (canvas.width - drawW) / 2 + cropOffsetX;
+            const drawY = (canvas.height - drawH) / 2 + cropOffsetY;
+
+            ctx.drawImage(cropImgObj, drawX, drawY, drawW, drawH);
         }
 
-        // टच और माउस से फोटो ड्रैग करने के लिए इवेंट
-        (function setupCropDrag() {
-            const vp = document.getElementById('cropViewport');
-            if (!vp) return;
-            vp.addEventListener('pointerdown', e => {
+        (function initCropDrag() {
+            const viewport = document.getElementById('cropViewport');
+            if (!viewport) return;
+
+            const startDrag = (clientX, clientY) => {
                 isDraggingCrop = true;
-                dragStartX = e.clientX - cropOffsetX;
-                dragStartY = e.clientY - cropOffsetY;
-                vp.setPointerCapture(e.pointerId);
-            });
-            vp.addEventListener('pointermove', e => {
+                dragStartX = clientX - cropOffsetX;
+                dragStartY = clientY - cropOffsetY;
+            };
+            const moveDrag = (clientX, clientY) => {
                 if (!isDraggingCrop) return;
-                cropOffsetX = e.clientX - dragStartX;
-                cropOffsetY = e.clientY - dragStartY;
+                cropOffsetX = clientX - dragStartX;
+                cropOffsetY = clientY - dragStartY;
                 drawCropCanvas();
-            });
-            vp.addEventListener('pointerup', () => { isDraggingCrop = false; });
-            vp.addEventListener('pointercancel', () => { isDraggingCrop = false; });
+            };
+            const endDrag = () => { isDraggingCrop = false; };
+
+            viewport.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+            window.addEventListener('mouseup', endDrag);
+
+            viewport.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            viewport.addEventListener('touchmove', e => {
+                if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            viewport.addEventListener('touchend', endDrag);
         })();
 
         function applyCroppedImage() {
             if (!cropImgObj) return;
-            // 256x256 गोल PNG आउटपुट तैयार करें
             const outCanvas = document.createElement('canvas');
-            outCanvas.width = 256;
-            outCanvas.height = 256;
+            outCanvas.width = 400;
+            outCanvas.height = 400;
             const ctx = outCanvas.getContext('2d');
+
             ctx.beginPath();
-            ctx.arc(128, 128, 128, 0, Math.PI * 2);
+            ctx.arc(200, 200, 200, 0, Math.PI * 2);
             ctx.closePath();
             ctx.clip();
 
-            const drawW = cropImgObj.width * cropScale;
-            const drawH = cropImgObj.height * cropScale;
-            ctx.drawImage(cropImgObj, cropOffsetX - drawW / 2, cropOffsetY - drawH / 2, drawW, drawH);
+            const factor = 400 / 224;
+            const drawW = cropImgObj.width * cropScale * factor;
+            const drawH = cropImgObj.height * cropScale * factor;
+            const drawX = (400 - drawW) / 2 + cropOffsetX * factor;
+            const drawY = (400 - drawH) / 2 + cropOffsetY * factor;
+
+            ctx.drawImage(cropImgObj, drawX, drawY, drawW, drawH);
 
             const croppedDataUrl = outCanvas.toDataURL('image/png');
             document.getElementById('profileAvatarImg').src = croppedDataUrl;
 
-            // लोकल स्टोरेज में सेव करें
-            const existing = JSON.parse(localStorage.getItem('apkMakerUserProfile') || '{}');
-            existing.name = document.getElementById('displayProfileName').textContent;
-            existing.email = document.getElementById('displayProfileEmail').textContent;
-            existing.bio = document.getElementById('displayProfileBio').textContent.trim();
-            existing.avatar = croppedDataUrl;
-            localStorage.setItem('apkMakerUserProfile', JSON.stringify(existing));
+            const saved = JSON.parse(localStorage.getItem('apkMakerUserProfile') || '{}');
+            saved.name = saved.name || document.getElementById('displayProfileName').textContent;
+            saved.email = saved.email || document.getElementById('displayProfileEmail').textContent;
+            saved.bio = saved.bio || document.getElementById('displayProfileBio').textContent;
+            saved.avatar = croppedDataUrl;
+            localStorage.setItem('apkMakerUserProfile', JSON.stringify(saved));
 
             closeCropModal();
             showToast('गोल प्रोफ़ाइल फोटो सेव हो गई!');
         }
 
+        // ==================== होम पेज (APK BUILDER) फंक्शन्स ====================
         function switchMode(mode) {
             currentMode = mode;
             const tabUrl = document.getElementById('tabUrl');
@@ -706,13 +1205,13 @@
             const htmlSec = document.getElementById('htmlInputSection');
 
             if (mode === 'url') {
-                tabUrl.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
-                tabHtml.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
+                tabUrl.className = 'py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabHtml.className = 'py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
                 urlSec.classList.remove('hidden');
                 htmlSec.classList.add('hidden');
             } else {
-                tabHtml.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
-                tabUrl.className = 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
+                tabHtml.className = 'py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabUrl.className = 'py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
                 htmlSec.classList.remove('hidden');
                 urlSec.classList.add('hidden');
             }
@@ -722,18 +1221,19 @@
         function loadSampleHtml() {
             document.getElementById('htmlCodeInput').value = defaultSampleHtml;
             updatePreview();
-            showToast('सैंपल HTML लोड हो गया!');
+            showToast('सैंपल HTML कोड लोड हो गया है!');
         }
 
         function handleFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
+
             document.getElementById('uploadedFileName').textContent = `चुनी गई फाइल: ${file.name}`;
             const reader = new FileReader();
             reader.onload = function(e) {
                 document.getElementById('htmlCodeInput').value = e.target.result;
                 updatePreview();
-                showToast(`${file.name} लोड हो गई!`);
+                showToast(`${file.name} सफलतापूर्वक लोड हो गई!`);
             };
             reader.readAsText(file);
         }
@@ -741,6 +1241,7 @@
         function handleIconUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
+
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -750,12 +1251,12 @@
                     canvas.height = 512;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, 512, 512);
-                    const resizedDataUrl = canvas.toDataURL('image/png');
-                    document.getElementById('previewIcon').src = resizedDataUrl;
-                    document.getElementById('splashPreviewIcon').src = resizedDataUrl;
-                    customIconBase64 = resizedDataUrl.split(',')[1];
-                    showToast('ऐप आइकन (512x512) और Splash लोगो तैयार हो गया!');
-                    triggerSplashPreview();
+
+                    customIconBase64 = canvas.toDataURL('image/png');
+                    optimizedIconBase64Raw = customIconBase64.split(',')[1];
+                    document.getElementById('previewIcon').src = customIconBase64;
+                    document.getElementById('splashPreviewIcon').src = customIconBase64;
+                    showToast('ऐप आइकन सेट हो गया है (APK में भी यही लगेगा)!');
                 };
                 img.src = e.target.result;
             };
@@ -764,16 +1265,18 @@
 
         function triggerSplashPreview() {
             const splash = document.getElementById('previewSplashOverlay');
-            const appName = document.getElementById('appName').value.trim() || 'My Awesome App';
             const themeColor = document.getElementById('themeColor').value;
-            
-            document.getElementById('splashPreviewName').textContent = appName;
+            const appName = document.getElementById('appName').value.trim() || 'My Awesome App';
+
             splash.style.backgroundColor = themeColor;
+            document.getElementById('splashPreviewName').textContent = appName;
             splash.classList.remove('hidden', 'opacity-0');
-            
+
             setTimeout(() => {
                 splash.classList.add('opacity-0');
-                setTimeout(() => splash.classList.add('hidden'), 400);
+                setTimeout(() => {
+                    splash.classList.add('hidden');
+                }, 400);
             }, 2000);
         }
 
@@ -784,9 +1287,11 @@
             const notice = document.getElementById('iframeNotice');
 
             document.getElementById('previewAppName').textContent = appName;
+            document.getElementById('splashPreviewName').textContent = appName;
             document.getElementById('colorHexText').textContent = themeColor;
             document.getElementById('previewStatusBar').style.backgroundColor = themeColor;
             document.getElementById('previewAppBar').style.backgroundColor = themeColor;
+            document.getElementById('previewSplashOverlay').style.backgroundColor = themeColor;
 
             if (currentMode === 'url') {
                 const url = document.getElementById('websiteUrl').value.trim();
@@ -796,413 +1301,95 @@
                     notice.classList.remove('hidden');
                 } else {
                     iframe.removeAttribute('src');
-                    iframe.srcdoc = `<div style="font-family:sans-serif;text-align:center;padding:60px 20px;color:#64748b;">
-                        <p style="font-size:32px;margin-bottom:10px;">🌐</p>
-                        <p style="font-size:14px;font-weight:600;">ऊपर अपनी वेबसाइट का लिंक डालें</p>
-                        <p style="font-size:12px;margin-top:4px;">आपका ऐप यहाँ लाइव दिखेगा</p>
-                    </div>`;
                     notice.classList.add('hidden');
                 }
             } else {
-                const htmlCode = document.getElementById('htmlCodeInput').value;
+                const htmlCode = document.getElementById('htmlCodeInput').value || defaultSampleHtml;
                 iframe.removeAttribute('src');
-                iframe.srcdoc = htmlCode.trim() ? htmlCode : defaultSampleHtml;
+                iframe.srcdoc = htmlCode;
                 notice.classList.add('hidden');
             }
         }
 
         function previewGoBack() {
-            try { document.getElementById('previewIframe').contentWindow.history.back(); } catch (e) {}
+            try {
+                document.getElementById('previewIframe').contentWindow.history.back();
+            } catch (e) {
+                showToast('प्रीव्यू में पीछे जाने के लिए कोई पेज नहीं है।', true);
+            }
         }
 
-        function showInfoModal() { document.getElementById('infoModal').classList.remove('hidden'); }
-        function closeInfoModal() { document.getElementById('infoModal').classList.add('hidden'); }
-
-        const PERFECT_WORKFLOW_YAML = `name: Play Store Ready APK & AAB Builder
-
-on:
-  workflow_dispatch:
-    inputs:
-      app_name:
-        description: 'App Name'
-        required: true
-        default: 'MyWebApp'
-      package_name:
-        description: 'Package Name'
-        required: true
-        default: 'com.example.webapp'
-      version_code:
-        description: 'Version Code'
-        required: false
-        default: '1'
-      version_name:
-        description: 'Version Name'
-        required: false
-        default: '1.0.0'
-      mode:
-        description: 'Mode'
-        required: true
-        default: 'url'
-      target_url:
-        description: 'Target URL'
-        required: false
-        default: 'https://www.wikipedia.org'
-      html_base64:
-        description: 'Base64 HTML'
-        required: false
-        default: ''
-      theme_color:
-        description: 'Theme Color'
-        required: false
-        default: '#059669'
-
-jobs:
-  build-release-bundle:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.4'
-
-      - name: Generate Android Project
-        run: |
-          APP_NAME="\${{ github.event.inputs.app_name }}"
-          PKG_NAME="\${{ github.event.inputs.package_name }}"
-          VER_CODE="\${{ github.event.inputs.version_code }}"
-          VER_NAME="\${{ github.event.inputs.version_name }}"
-          MODE="\${{ github.event.inputs.mode }}"
-          TARGET_URL="\${{ github.event.inputs.target_url }}"
-          HTML_B64="\${{ github.event.inputs.html_base64 }}"
-          THEME_COLOR="\${{ github.event.inputs.theme_color }}"
-          PKG_PATH=\$(echo \$PKG_NAME | tr '.' '/')
-
-          mkdir -p "app/src/main/java/\$PKG_PATH"
-          mkdir -p "app/src/main/assets"
-          mkdir -p "app/src/main/res/values"
-          mkdir -p "app/src/main/res/mipmap-xxxhdpi"
-
-          if [ -f "custom_icon.png" ]; then
-            cp custom_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            ICON_ATTR='android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"'
-          else
-            ICON_ATTR=''
-          fi
-
-          printf "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\\nandroid.useAndroidX=true\\nkotlin.code.style=official\\n" > gradle.properties
-          printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\\nrootProject.name = 'Web2APKBuilder'\\ninclude ':app'\\n" > settings.gradle
-          printf "plugins {\\n    id 'com.android.application' version '8.2.2' apply false\\n    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false\\n}\\n" > build.gradle
-          printf "plugins {\\n    id 'com.android.application'\\n    id 'org.jetbrains.kotlin.android'\\n}\\nandroid {\\n    namespace '\$PKG_NAME'\\n    compileSdk 35\\n    defaultConfig {\\n        applicationId '\$PKG_NAME'\\n        minSdk 23\\n        targetSdk 35\\n        versionCode \$VER_CODE\\n        versionName '\$VER_NAME'\\n    }\\n    buildTypes { release { minifyEnabled false } }\\n    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }\\n    kotlinOptions { jvmTarget = '17' }\\n}\\ndependencies {\\n    implementation 'androidx.core:core-ktx:1.12.0'\\n    implementation 'androidx.appcompat:appcompat:1.6.1'\\n    implementation 'com.google.android.material:material:1.11.0'\\n}\\n" > app/build.gradle
-          printf "<?xml version=\\"1.0\\" encoding=\\"utf-8\\"?>\\n<resources>\\n    <color name=\\"colorPrimary\\">\$THEME_COLOR</color>\\n    <color name=\\"colorPrimaryDark\\">\$THEME_COLOR</color>\\n    <color name=\\"colorAccent\\">\$THEME_COLOR</color>\\n</resources>\\n" > app/src/main/res/values/colors.xml
-
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-              <application
-                  android:allowBackup="true"
-                  android:label="__APP_NAME__"
-                  __ICON_ATTR__
-                  android:usesCleartextTraffic="true"
-                  android:hardwareAccelerated="true"
-                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-          sed -i "s|__APP_NAME__|\$APP_NAME|g" app/src/main/AndroidManifest.xml
-          sed -i "s|__ICON_ATTR__|\$ICON_ATTR|g" app/src/main/AndroidManifest.xml
-
-          if [ "\$MODE" == "html" ] && [ -n "\$HTML_B64" ]; then
-            echo "\$HTML_B64" | base64 -d > app/src/main/assets/index.html
-            LOAD_LINE='myWebView.loadUrl("file:///android_asset/index.html")'
-          else
-            LOAD_LINE="myWebView.loadUrl(\\"\$TARGET_URL\\")"
-          fi
-
-          cat << 'EOF' > "app/src/main/java/\$PKG_PATH/MainActivity.kt"
-          package __PKG_NAME__
-
-          import android.graphics.Color
-          import android.graphics.Typeface
-          import android.graphics.drawable.GradientDrawable
-          import android.os.Bundle
-          import android.os.Handler
-          import android.os.Looper
-          import android.view.Gravity
-          import android.view.View
-          import android.webkit.*
-          import android.widget.*
-          import androidx.appcompat.app.AppCompatActivity
-
-          class MainActivity : AppCompatActivity() {
-              private lateinit var myWebView: WebView
-              private lateinit var progressBar: ProgressBar
-              private lateinit var offlineLayout: LinearLayout
-              private lateinit var splashLayout: LinearLayout
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  window.statusBarColor = Color.parseColor("__THEME_COLOR__")
-
-                  val rootLayout = FrameLayout(this)
-                  myWebView = WebView(this)
-                  progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-                      layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 10)
-                      max = 100
-                  }
-
-                  // नेटिव Splash Screen लेआउट
-                  splashLayout = LinearLayout(this).apply {
-                      orientation = LinearLayout.VERTICAL
-                      gravity = Gravity.CENTER
-                      setBackgroundColor(Color.parseColor("__THEME_COLOR__"))
-                      setPadding(48, 48, 48, 48)
-
-                      val iconCard = FrameLayout(this@MainActivity).apply {
-                          val bg = GradientDrawable().apply {
-                              setColor(Color.WHITE)
-                              cornerRadius = 56f
-                          }
-                          background = bg
-                          elevation = 16f
-                          setPadding(24, 24, 24, 24)
-                          val iconView = ImageView(this@MainActivity).apply {
-                              setImageResource(applicationInfo.icon)
-                              scaleType = ImageView.ScaleType.FIT_CENTER
-                          }
-                          addView(iconView, FrameLayout.LayoutParams(220, 220))
-                      }
-
-                      val appTitle = TextView(this@MainActivity).apply {
-                          text = "__APP_NAME__"
-                          textSize = 24f
-                          typeface = Typeface.DEFAULT_BOLD
-                          setTextColor(Color.WHITE)
-                          gravity = Gravity.CENTER
-                          setPadding(0, 36, 0, 24)
-                      }
-
-                      val spinner = ProgressBar(this@MainActivity).apply {
-                          indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
-                      }
-
-                      addView(iconCard)
-                      addView(appTitle)
-                      addView(spinner)
-                  }
-
-                  offlineLayout = LinearLayout(this).apply {
-                      orientation = LinearLayout.VERTICAL
-                      gravity = Gravity.CENTER
-                      setBackgroundColor(Color.WHITE)
-                      visibility = View.GONE
-                      setPadding(48, 48, 48, 48)
-                      val title = TextView(this@MainActivity).apply {
-                          text = "No Internet Connection"
-                          textSize = 20f
-                          setTextColor(Color.BLACK)
-                          gravity = Gravity.CENTER
-                      }
-                      val retryBtn = Button(this@MainActivity).apply {
-                          text = "Retry"
-                          setBackgroundColor(Color.parseColor("__THEME_COLOR__"))
-                          setTextColor(Color.WHITE)
-                          setOnClickListener {
-                              visibility = View.GONE
-                              myWebView.visibility = View.VISIBLE
-                              myWebView.reload()
-                          }
-                      }
-                      addView(title)
-                      addView(retryBtn)
-                  }
-
-                  rootLayout.addView(myWebView)
-                  rootLayout.addView(progressBar)
-                  rootLayout.addView(offlineLayout)
-                  rootLayout.addView(splashLayout)
-                  setContentView(rootLayout)
-
-                  // 2.2 सेकंड बाद Splash Screen स्मूथली हटाएं
-                  Handler(Looper.getMainLooper()).postDelayed({
-                      splashLayout.animate()
-                          .alpha(0f)
-                          .setDuration(400)
-                          .withEndAction { splashLayout.visibility = View.GONE }
-                          .start()
-                  }, 2200)
-
-                  myWebView.settings.apply {
-                      javaScriptEnabled = true
-                      domStorageEnabled = true
-                      allowFileAccess = true
-                      databaseEnabled = true
-                      useWideViewPort = true
-                      loadWithOverviewMode = true
-                  }
-
-                  myWebView.webChromeClient = object : WebChromeClient() {
-                      override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                          progressBar.progress = newProgress
-                          progressBar.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
-                      }
-                  }
-
-                  myWebView.webViewClient = object : WebViewClient() {
-                      override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                          if (request?.isForMainFrame == true) {
-                              myWebView.visibility = View.GONE
-                              offlineLayout.visibility = View.VISIBLE
-                          }
-                      }
-                  }
-                  __LOAD_LINE__
-              }
-
-              override fun onBackPressed() {
-                  if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
-              }
-          }
-          EOF
-          sed -i "s|__PKG_NAME__|\$PKG_NAME|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
-          sed -i "s|__APP_NAME__|\$APP_NAME|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
-          sed -i "s|__THEME_COLOR__|\$THEME_COLOR|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
-          sed -i "s|__LOAD_LINE__|\$LOAD_LINE|g" "app/src/main/java/\$PKG_PATH/MainActivity.kt"
-
-      - name: Generate Keystore
-        run: |
-          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload_key -storepass "PlayStore@2026" -keypass "PlayStore@2026" -dname "CN=\${{ github.event.inputs.app_name }}, OU=Mobile, O=APKMaker, L=India, S=IN, C=IN"
-
-      - name: Build Signed APK & AAB
-        run: |
-          gradle bundleRelease assembleRelease -Pandroid.injected.signing.store.file=\$(pwd)/release-key.jks -Pandroid.injected.signing.store.password="PlayStore@2026" -Pandroid.injected.signing.key.alias="upload_key" -Pandroid.injected.signing.key.password="PlayStore@2026"
-
-      - name: Pack Artifacts
-        run: |
-          mkdir -p final_output
-          cp app/build/outputs/bundle/release/app-release.aab final_output/app-release.aab
-          cp app/build/outputs/apk/release/app-release.apk final_output/app-release.apk
-          cp release-key.jks final_output/release-key.jks
-
-      - name: Upload Play Store Bundle
-        uses: actions/upload-artifact@v4
-        with:
-          name: \${{ github.event.inputs.app_name }}-PlayStore-Bundle
-          path: final_output/
-          retention-days: 7
-`;
-
-        async function uploadBinaryToGitHub(repo, token, filePath, base64Content, commitMessage) {
+        async function uploadFileToGitHub(repo, token, filePath, base64Content, commitMsg) {
             const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
-            let sha = null;
-            try {
-                const getRes = await fetch(apiUrl, {
-                    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
-                });
-                if (getRes.ok) {
-                    const data = await getRes.json();
-                    sha = data.sha;
+            let existingSha = null;
+            const checkRes = await fetch(apiUrl, {
+                headers: {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`
                 }
-            } catch (e) {}
-
-            const body = { message: commitMessage, content: base64Content, branch: 'main' };
-            if (sha) body.sha = sha;
+            });
+            if (checkRes.ok) {
+                const fileData = await checkRes.json();
+                existingSha = fileData.sha;
+            }
+            const putBody = { message: commitMsg, content: base64Content, branch: 'main' };
+            if (existingSha) putBody.sha = existingSha;
 
             const putRes = await fetch(apiUrl, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(body)
+                body: JSON.stringify(putBody)
             });
-            return putRes.ok;
-        }
-
-        async function autoSyncWorkflowFile(repo, token) {
-            const contentB64 = btoa(unescape(encodeURIComponent(PERFECT_WORKFLOW_YAML)));
-            return await uploadBinaryToGitHub(repo, token, '.github/workflows/build-apk.yml', contentB64, 'Auto-sync workflow YAML');
+            if (!putRes.ok) {
+                const err = await putRes.json();
+                throw new Error(err.message || `${filePath} अपलोड करने में विफल`);
+            }
         }
 
         async function triggerGitHubApkBuild() {
             const repo = document.getElementById('ghRepo').value.trim();
             const token = document.getElementById('ghToken').value.trim();
-            const appName = document.getElementById('appName').value.trim();
-            const packageName = document.getElementById('packageName').value.trim();
+            const appName = document.getElementById('appName').value.trim() || 'MyWebApp';
+            const packageName = document.getElementById('packageName').value.trim() || 'com.vklohamror.webapp';
             const themeColor = document.getElementById('themeColor').value;
             const websiteUrl = document.getElementById('websiteUrl').value.trim();
-            const htmlCode = document.getElementById('htmlCodeInput').value;
+            const htmlCode = document.getElementById('htmlCodeInput').value || defaultSampleHtml;
             const statusBox = document.getElementById('cloudBuildStatus');
 
-            if (currentMode === 'url' && !websiteUrl) {
-                showToast('कृपया अपनी वेबसाइट का लिंक (URL) दर्ज करें!', true);
-                return;
-            }
-            if (currentMode === 'html' && !htmlCode.trim()) {
-                showToast('कृपया HTML कोड डालें या फाइल अपलोड करें!', true);
-                return;
-            }
-            if (!appName || !packageName) {
-                showToast('कृपया ऐप का नाम और Package ID दर्ज करें!', true);
-                return;
-            }
             if (!repo || !token) {
                 showToast('कृपया GitHub Repository और Token दोनों दर्ज करें!', true);
+                return;
+            }
+            if (currentMode === 'url' && !websiteUrl.startsWith('http')) {
+                showToast('कृपया http:// या https:// के साथ सही वेबसाइट लिंक डालें!', true);
                 return;
             }
 
             const btn = document.getElementById('cloudBuildBtn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles fa-spin mr-2"></i> सर्वर इंजन तैयार किया जा रहा है...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> सर्वर व लोगो तैयार हो रहा है...';
 
             try {
+                const yamlBase64 = btoa(unescape(encodeURIComponent(PERFECT_WORKFLOW_YAML)));
+                await uploadFileToGitHub(repo, token, '.github/workflows/build-apk.yml', yamlBase64, 'Sync workflow with Splash Screen & Icon');
+
+                let hasCustomIcon = 'false';
+                if (optimizedIconBase64Raw) {
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> कस्टम ऐप लोगो अपलोड हो रहा है...';
+                    await uploadFileToGitHub(repo, token, 'custom_app_icon.png', optimizedIconBase64Raw, 'Upload custom app icon');
+                    hasCustomIcon = 'true';
+                }
+
+                await new Promise(r => setTimeout(r, 2000));
+
                 const htmlBase64 = currentMode === 'html' 
                     ? btoa(unescape(encodeURIComponent(htmlCode))) 
                     : '';
 
-                const payload = {
-                    ref: 'main',
-                    inputs: {
-                        app_name: appName,
-                        package_name: packageName,
-                        mode: currentMode,
-                        target_url: websiteUrl,
-                        html_base64: htmlBase64,
-                        theme_color: themeColor
-                    }
-                };
-
-                // पहले सर्वर पर कस्टम आइकन और बिल्ड फाइल अपलोड करें
-                if (customIconBase64) {
-                    btn.innerHTML = '<i class="fa-solid fa-image fa-spin mr-2"></i> ऐप आइकन अपलोड हो रहा है...';
-                    await uploadBinaryToGitHub(repo, token, 'custom_icon.png', customIconBase64, 'Upload custom app icon');
-                }
-                const synced = await autoSyncWorkflowFile(repo, token);
-                if (synced) {
-                    await new Promise(r => setTimeout(r, 2500));
-                }
-
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> क्लाउड बिल्ड शुरू हो रहा है...';
                 const response = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/build-apk.yml/dispatches`, {
                     method: 'POST',
                     headers: {
@@ -1210,19 +1397,32 @@ jobs:
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        ref: 'main',
+                        inputs: {
+                            app_name: appName,
+                            package_name: packageName,
+                            version_code: '1',
+                            version_name: '1.0.0',
+                            mode: currentMode,
+                            target_url: websiteUrl || 'https://www.wikipedia.org',
+                            html_base64: htmlBase64,
+                            theme_color: themeColor,
+                            has_custom_icon: hasCustomIcon
+                        }
+                    })
                 });
 
                 if (response.status === 204) {
                     statusBox.classList.remove('hidden');
                     statusBox.innerHTML = `
-                        <p class="font-bold mb-1">✅ नया क्लाउड बिल्ड शुरू हो गया है!</p>
-                        <p>2 मिनट में आपका <b>Play Store .AAB और .APK</b> तैयार हो जाएगा।</p>
+                        <p class="font-bold mb-1">✅ क्लाउड बिल्ड शुरू हो गया है!</p>
+                        <p>2 मिनट में आपका <b>Splash Screen व कस्टम लोगो</b> वाला Play Store <b>.AAB</b> और <b>.APK</b> तैयार हो जाएगा।</p>
                         <a href="https://github.com/${repo}/actions" target="_blank" class="inline-block mt-2 underline font-semibold text-emerald-900">
-                            👉 GitHub Actions पर सबसे ऊपर वाला नया बिल्ड देखें
+                            👉 GitHub Actions पर लाइव बिल्ड और डाउनलोड देखें
                         </a>
                     `;
-                    showToast('GitHub Actions पर नया बिल्ड शुरू हो गया है!');
+                    showToast('बिल्ड सफलतापूर्वक शुरू हो गया है!');
                 } else {
                     const errData = await response.json();
                     throw new Error(errData.message || 'GitHub API त्रुटि');
@@ -1231,32 +1431,103 @@ jobs:
                 showToast(`त्रुटि: ${err.message}`, true);
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें';
+                btn.innerHTML = '<i class="fa-solid fa-cloud-bolt mr-1.5 text-amber-400"></i> क्लाउड पर Play Store APK & AAB बिल्ड करें';
             }
         }
 
         async function buildApkProject() {
             const appName = document.getElementById('appName').value.trim() || 'MyWebApp';
-            const packageName = document.getElementById('packageName').value.trim() || 'com.example.webapp';
-            const websiteUrl = document.getElementById('websiteUrl').value.trim() || 'https://yourwebsite.com';
+            const packageName = document.getElementById('packageName').value.trim() || 'com.vklohamror.webapp';
+            const themeColor = document.getElementById('themeColor').value;
+            const websiteUrl = document.getElementById('websiteUrl').value.trim();
             const htmlCode = document.getElementById('htmlCodeInput').value || defaultSampleHtml;
 
-            const zip = new JSZip();
-            const packagePath = packageName.replace(/\./g, '/');
-            const targetLoadLine = currentMode === 'url'
-                ? `myWebView.loadUrl("${websiteUrl}")`
-                : `myWebView.loadUrl("file:///android_asset/index.html")`;
-
-            zip.file(`app/src/main/java/${packagePath}/MainActivity.kt`, `package ${packageName}\n// WebView Activity for ${appName}\n// Loads: ${targetLoadLine}`);
-            if (currentMode === 'html') {
-                zip.file("app/src/main/assets/index.html", htmlCode);
+            if (currentMode === 'url' && !websiteUrl.startsWith('http')) {
+                showToast('कृपया http:// या https:// के साथ सही वेबसाइट URL डालें!', true);
+                return;
             }
-            const content = await zip.generateAsync({ type: "blob" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(content);
-            a.download = `${appName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_project.zip`;
-            a.click();
-            showToast('प्रोजेक्ट ZIP डाउनलोड हो गया!');
+
+            const btn = document.getElementById('buildBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> प्रोजेक्ट पैक हो रहा है...';
+            btn.disabled = true;
+
+            try {
+                const zip = new JSZip();
+                const packagePath = packageName.replace(/\./g, '/');
+
+                if (optimizedIconBase64Raw) {
+                    zip.file("app/src/main/res/drawable/app_logo.png", optimizedIconBase64Raw, { base64: true });
+                }
+
+                const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application
+        android:allowBackup="true"
+        android:label="${appName}"
+        ${optimizedIconBase64Raw ? 'android:icon="@drawable/app_logo"' : ''}
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`;
+                zip.file("app/src/main/AndroidManifest.xml", manifestXml);
+
+                const targetLoadLine = currentMode === 'url'
+                    ? `myWebView.loadUrl("${websiteUrl}")`
+                    : `myWebView.loadUrl("file:///android_asset/index.html")`;
+
+                const mainActivityKt = `package ${packageName}
+
+import android.os.Bundle
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    private lateinit var myWebView: WebView
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        myWebView = WebView(this)
+        setContentView(myWebView)
+        myWebView.webViewClient = WebViewClient()
+        myWebView.settings.javaScriptEnabled = true
+        myWebView.settings.domStorageEnabled = true
+        ${targetLoadLine}
+    }
+    override fun onBackPressed() {
+        if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
+    }
+}`;
+                zip.file(`app/src/main/java/${packagePath}/MainActivity.kt`, mainActivityKt);
+
+                if (currentMode === 'html') {
+                    zip.file("app/src/main/assets/index.html", htmlCode);
+                }
+
+                const content = await zip.generateAsync({ type: "blob" });
+                const downloadLink = document.createElement("a");
+                const safeFileName = appName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                downloadLink.href = URL.createObjectURL(content);
+                downloadLink.download = `${safeFileName}_android_project.zip`;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+
+                showToast('सफलता! Android प्रोजेक्ट ZIP डाउनलोड हो गया है।');
+            } catch (error) {
+                showToast('प्रोजेक्ट बनाने में त्रुटि आई।', true);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
