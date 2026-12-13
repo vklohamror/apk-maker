@@ -9,39 +9,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; background-color: #f8fafc; }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; background-color: #f8fafc; padding-bottom: 76px; }
         .phone-frame { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 10px #1e293b, 0 0 0 12px #334155; }
+        .crop-circle-mask { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.72); }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- हेडर -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-200">
+    <!-- साफ़ और सुंदर सेंटर हेडर -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-center relative">
+            <div class="flex items-center space-x-3 text-center">
+                <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-xl flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
                     <i class="fa-brands fa-android text-2xl"></i>
                 </div>
-                <div>
-                    <h1 class="text-xl font-bold text-slate-900 leading-tight">APK <span class="text-emerald-600">Maker</span></h1>
-                    <p class="text-xs text-slate-500">आसान वेबसाइट और HTML से Android ऐप बिल्डर</p>
+                <div class="text-left">
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight tracking-tight">APK <span class="text-emerald-600">Maker</span></h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Website & HTML से Play Store App बिल्डर</p>
                 </div>
             </div>
-            <button onclick="showInfoModal()" class="text-sm font-medium text-slate-600 hover:text-emerald-600 bg-slate-100 hover:bg-emerald-50 px-3 py-2 rounded-lg transition">
-                <i class="fa-solid fa-circle-question mr-1"></i> मदद
-            </button>
         </div>
     </header>
 
     <!-- मुख्य कंटेंट -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-6">
         
-        <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
-            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
-            <p id="toastMessage" class="text-sm font-medium"></p>
+        <div id="toastBox" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 z-50 max-w-sm mx-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
+            <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
         </div>
 
-        <div class="grid grid-cols-12 gap-2.5 sm:gap-8 items-start">
+        <!-- ==================== पेज 1: होम (APK BUILDER) ==================== -->
+        <section id="pageHome" class="grid grid-cols-12 gap-2.5 sm:gap-8 items-start">
             
             <!-- बायाँ कॉलम (सभी विकल्प बाईं तरफ) -->
             <div class="col-span-7 sm:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-8 space-y-6">
@@ -218,60 +217,446 @@
                 </div>
             </div>
 
-        </div>
+        </section>
+
+        <!-- ==================== पेज 2: गाइड (STEP-BY-STEP GUIDE) ==================== -->
+        <section id="pageGuide" class="hidden max-w-4xl mx-auto space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+                            <span id="guideMainTitle">APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड</span>
+                        </h2>
+                        <p id="guideSubTitle" class="text-xs sm:text-sm text-slate-500 mt-1">अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं</p>
+                    </div>
+                    <!-- भाषा चयन बटन (Hindi / English / Hinglish) -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
+                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
+                        <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
+                        <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
+                    </div>
+                </div>
+
+                <!-- गाइड कंटेंट कंटेनर -->
+                <div id="guideContentArea" class="mt-6 space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== पेज 3: प्रोफ़ाइल (USER PROFILE & CROPPER) ==================== -->
+        <section id="pageProfile" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- कवर बैनर -->
+                <div class="h-28 sm:h-36 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
+                    <button type="button" onclick="toggleProfileEdit()" id="editProfileToggleBtn" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-pen-to-square"></i> <span id="editBtnLabel">Edit Profile</span>
+                    </button>
+                </div>
+
+                <div class="px-5 sm:px-8 pb-8">
+                    <!-- गोल प्रोफ़ाइल फोटो + SVG कैमरा बटन -->
+                    <div class="relative -mt-14 sm:-mt-16 mb-4 flex flex-col items-center">
+                        <div class="relative group">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emerald-50 flex items-center justify-center">
+                                <img id="profileAvatarImg" src="https://placehold.co/256x256/059669/ffffff?text=VK" alt="Profile Avatar" class="w-full h-full object-cover">
+                            </div>
+                            <!-- SVG कैमरा बटन -->
+                            <label for="profilePhotoInput" title="फोटो या लोगो बदलें" class="absolute bottom-1 right-1 w-9 h-9 sm:w-10 sm:h-10 bg-slate-900 hover:bg-emerald-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </label>
+                            <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="openCropModal(event)">
+                        </div>
+                    </div>
+
+                    <!-- व्यू मोड (प्रोफ़ाइल जानकारी) -->
+                    <div id="profileViewMode" class="text-center space-y-3">
+                        <div>
+                            <h2 id="displayProfileName" class="text-xl sm:text-2xl font-bold text-slate-900">Vinod Kumar</h2>
+                            <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full font-medium mt-1">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span id="displayProfileEmail">vklohamror@gmail.com</span>
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-left max-w-lg mx-auto">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Bio / परिचय</span>
+                            <p id="displayProfileBio" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Android App Developer & Creator of APK Maker. वेबसाइट और HTML से बिना कोडिंग के Play Store-ready ऐप्स बनाना अब बेहद आसान है।
+                            </p>
+                        </div>
+                        <div class="pt-3 flex justify-center gap-3">
+                            <a href="apk-maker-privacy-policy.html" target="_blank" class="text-xs font-semibold text-slate-500 hover:text-emerald-600 underline">
+                                <i class="fa-solid fa-shield-halved mr-1"></i> Privacy Policy
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- एडिट मोड (Edit Profile फॉर्म) -->
+                    <form id="profileEditMode" onsubmit="saveProfileChanges(event)" class="hidden space-y-4 max-w-lg mx-auto mt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">आपका नाम / डेवलपर नाम</label>
+                            <input type="text" id="inputProfileName" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Gmail पता</label>
+                            <input type="email" id="inputProfileEmail" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Bio (अपने या अपने ऐप्स के बारे में लिखें)</label>
+                            <textarea id="inputProfileBio" rows="3" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                        </div>
+                        <div class="flex gap-3 pt-2">
+                            <button type="button" onclick="toggleProfileEdit(false)" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">रद्द करें</button>
+                            <button type="submit" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md shadow-emerald-200 transition">सेव करें (Save)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- जानकारी मोडल -->
-    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-slate-900">APK और Play Store AAB कैसे बनता है?</h3>
-                <button onclick="closeInfoModal()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+    <!-- इमेज क्रॉप मोडल (Circular Photo Cropper) -->
+    <div id="cropModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-crop-simple text-emerald-600"></i> गोल फोटो / लोगो क्रॉप करें
+                </h3>
+                <button type="button" onclick="closeCropModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                अपना GitHub Token डालकर <b>"क्लाउड पर Play Store APK & AAB बिल्ड करें"</b> दबाएं। 2 मिनट में GitHub Actions से आपको Signed <b>app-release.aab</b> (Play Store के लिए), <b>app-release.apk</b>, और <b>release-key.jks</b> मिल जाएगा।
-            </p>
-            <div class="text-right">
-                <button onclick="closeInfoModal()" class="px-5 py-2.5 bg-emerald-600 text-white font-semibold rounded-xl text-sm">समझ गया</button>
+            <p class="text-xs text-slate-500">फोटो को उंगली/माउस से खिसकाएं और नीचे स्लाइडर से ज़ूम सेट करें:</p>
+            
+            <!-- क्रॉप कैनवास व्यूपोर्ट -->
+            <div id="cropViewport" class="relative w-64 h-64 mx-auto rounded-2xl overflow-hidden bg-slate-900 touch-none cursor-grab active:cursor-grabbing select-none">
+                <canvas id="cropCanvas" width="256" height="256" class="w-full h-full block"></canvas>
+                <!-- गोल गाइड रिंग -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div class="w-56 h-56 rounded-full border-2 border-white crop-circle-mask"></div>
+                </div>
+            </div>
+
+            <!-- ज़ूम स्लाइडर -->
+            <div class="flex items-center gap-3 px-2">
+                <i class="fa-solid fa-magnifying-glass-minus text-slate-400 text-xs"></i>
+                <input type="range" id="cropZoomSlider" min="0.5" max="3" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-emerald-600 cursor-pointer">
+                <i class="fa-solid fa-magnifying-glass-plus text-slate-600 text-xs"></i>
+            </div>
+
+            <div class="flex gap-2.5 pt-1">
+                <button type="button" onclick="closeCropModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+                <button type="button" onclick="applyCroppedImage()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow">
+                    <i class="fa-solid fa-check mr-1"></i> क्रॉप और सेव करें
+                </button>
             </div>
         </div>
     </div>
 
-    <script>
-        let currentMode = 'url';
-        let customIconBase64 = null;
-        const defaultSampleHtml = `<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #f0fdf4; color: #064e3b; }
-        .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        button { background: #059669; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; margin-top: 15px; }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h2>🚀 मेरा पहला HTML ऐप!</h2>
-        <p>यह पेज बिना इंटरनेट के भी आपके Android ऐप में चलेगा।</p>
-        <button onclick="document.getElementById('msg').innerText = 'बटन काम कर रहा है! 🎉'">क्लिक करें</button>
-        <p id="msg" style="font-weight:bold; margin-top:15px;"></p>
-    </div>
-</body>
-</html>`;
+    <!-- बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+        <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[11px]">होम (Home)</span>
+            </button>
+            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition">
+                <i class="fa-solid fa-book-open text-lg"></i>
+                <span class="text-[11px]">गाइड (Guide)</span>
+            </button>
+            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition">
+                <i class="fa-solid fa-circle-user text-lg"></i>
+                <span class="text-[11px]">प्रोफ़ाइल (Profile)</span>
+            </button>
+        </div>
+    </nav>
 
+    <script>
+// ... existing code ... -->
         window.onload = function() {
             updatePreview();
+            loadSavedProfile();
+            renderGuideContent('hi');
         };
 
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('toastBox');
-            document.getElementById('toastMessage').textContent = message;
-            document.getElementById('toastIcon').className = isError 
-                ? 'fa-solid fa-circle-exclamation text-rose-400 text-xl' 
-                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 5000);
+        // ==================== बॉटम नेविगेशन स्विचर ====================
+        function switchBottomTab(tab) {
+            const pages = {
+                home: document.getElementById('pageHome'),
+                guide: document.getElementById('pageGuide'),
+                profile: document.getElementById('pageProfile')
+            };
+            const btns = {
+                home: document.getElementById('navBtnHome'),
+                guide: document.getElementById('navBtnGuide'),
+                profile: document.getElementById('navBtnProfile')
+            };
+
+            Object.keys(pages).forEach(key => {
+                if (key === tab) {
+                    pages[key].classList.remove('hidden');
+                    btns[key].className = 'flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold transition';
+                } else {
+                    pages[key].classList.add('hidden');
+                    btns[key].className = 'flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== बहुभाषी गाइड (HINDI / ENGLISH / HINGLISH) ====================
+        const guideTranslations = {
+            hi: {
+                title: 'APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड',
+                sub: 'अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं',
+                webTitle: 'भाग 1: वेबसाइट (Website URL) से APK और Play Store AAB कैसे बनाएं?',
+                webSteps: [
+                    '<b>स्टेप 1 (सोर्स चुनें):</b> होम पेज पर <b>"वेबसाइट URL"</b> टैब चुनें और अपनी लाइव वेबसाइट का पूरा लिंक डालें (जैसे: <code>https://yourwebsite.com</code>)।',
+                    '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और 512x512 का ऐप आइकन चुनें।',
+                    '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
+                    '<b>स्टेप 4 (क्लाउड बिल्ड):</b> अपना GitHub Repository नाम और GitHub Token (<code>ghp_...</code>) डालें और <b>"क्लाउड पर Play Store APK & AAB बिल्ड करें"</b> दबाएं।',
+                    '<b>स्टेप 5 (डाउनलोड):</b> 2 मिनट बाद GitHub Actions लिंक पर जाकर <b>app-release.apk</b> (फ़ोन में चलाने के लिए) और <b>app-release.aab</b> (Play Store के लिए) डाउनलोड करें।'
+                ],
+                htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
+                htmlSteps: [
+                    '<b>स्टेप 1 (HTML टैब चुनें):</b> होम पेज पर <b>"HTML कोड"</b> टैब पर क्लिक करें।',
+                    '<b>स्टेप 2 (फाइल अपलोड या कोड पेस्ट करें):</b> अपनी <code>index.html</code> फाइल अपलोड करें या सीधे बॉक्स में अपना HTML, CSS और JavaScript कोड पेस्ट करें।',
+                    '<b>स्टेप 3 (लाइव प्रीव्यू देखें):</b> दाईं तरफ बने मोबाइल फ्रेम में तुरंत चेक करें कि आपका HTML ऐप मोबाइल स्क्रीन पर सही काम कर रहा है या नहीं।',
+                    '<b>स्टेप 4 (ऐप नाम और आइकन):</b> ऐप का नाम, Package ID और आइकन सेट करें।',
+                    '<b>स्टेप 5 (बिल्ड और इंस्टॉल):</b> क्लाउड बिल्ड बटन दबाएं। तैयार APK पूरी तरह <b>ऑफलाइन (बिना इंटरनेट)</b> भी आपके फ़ोन में काम करेगा!'
+                ]
+            },
+            en: {
+                title: 'Complete Step-by-Step Guide to Create APK & AAB',
+                sub: 'Choose your preferred language and convert any Website or HTML into an Android App',
+                webTitle: 'Part 1: How to Convert a Website (URL) into APK & Play Store AAB?',
+                webSteps: [
+                    '<b>Step 1 (Select Source):</b> On the Home tab, select <b>"Website URL"</b> and enter your live website link (e.g., <code>https://yourwebsite.com</code>).',
+                    '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
+                    '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
+                    '<b>Step 4 (Cloud Build):</b> Enter your GitHub Repository and Personal Access Token (<code>ghp_...</code>), then click <b>"Build Play Store APK & AAB"</b>.',
+                    '<b>Step 5 (Download):</b> Within 2 minutes, open the GitHub Actions link and download your signed <b>app-release.apk</b> and <b>app-release.aab</b>.'
+                ],
+                htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
+                htmlSteps: [
+                    '<b>Step 1 (Switch to HTML):</b> On the Home tab, click on the <b>"HTML Code"</b> tab.',
+                    '<b>Step 2 (Upload or Paste Code):</b> Upload your <code>.html</code> file or paste your complete HTML/CSS/JS code directly into the editor.',
+                    '<b>Step 3 (Live Mobile Preview):</b> Check the interactive phone preview on the right to verify layout and button actions.',
+                    '<b>Step 4 (Configure Details):</b> Set your App Name, Package ID, Theme Color, and Icon.',
+                    '<b>Step 5 (Generate App):</b> Click the Cloud Build button. Your generated APK will run natively and <b>100% offline</b> on Android devices!'
+                ]
+            },
+            hg: {
+                title: 'Website aur HTML se APK Banane ki Step-by-Step Guide',
+                sub: 'Apni bhasha chunein aur bina coding ke Play Store ready Android App banayein',
+                webTitle: 'Part 1: Website URL se APK aur Play Store AAB kaise banayein?',
+                webSteps: [
+                    '<b>Step 1 (Source Chunein):</b> Home page par <b>"Website URL"</b> tab chunein aur apni website ka link daalein (jaise <code>https://yourwebsite.com</code>).',
+                    '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
+                    '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega.',
+                    '<b>Step 4 (Cloud Build):</b> Apna GitHub Repo aur Token (<code>ghp_...</code>) daalkar <b>"Play Store APK & AAB Build Karein"</b> button dabayein.',
+                    '<b>Step 5 (Download):</b> 2 minute baad GitHub Actions link se apni <b>app-release.apk</b> aur <b>app-release.aab</b> files download kar lein.'
+                ],
+                htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
+                htmlSteps: [
+                    '<b>Step 1 (HTML Tab):</b> Home page par <b>"HTML Code"</b> tab par click karein.',
+                    '<b>Step 2 (File Upload ya Code):</b> Apni <code>index.html</code> file upload karein ya box mein apna HTML/CSS/JS code paste karein.',
+                    '<b>Step 3 (Live Preview):</b> Right side ke mobile frame mein check karein ki aapka HTML app sahi chal raha hai ya nahi.',
+                    '<b>Step 4 (Branding Set Karein):</b> App Name, Package ID aur Icon select karein.',
+                    '<b>Step 5 (Build Karein):</b> Cloud build button dabayein. Aapka APK bina internet ke bhi mobile mein smoothly chalega!'
+                ]
+            }
+        };
+
+        function setGuideLang(lang) {
+            ['hi', 'en', 'hg'].forEach(l => {
+                const btn = document.getElementById('langBtn' + l.charAt(0).toUpperCase() + l.slice(1));
+                btn.className = l === lang
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            });
+            renderGuideContent(lang);
+        }
+
+        function renderGuideContent(lang) {
+            const data = guideTranslations[lang];
+            document.getElementById('guideMainTitle').textContent = data.title;
+            document.getElementById('guideSubTitle').textContent = data.sub;
+
+            const area = document.getElementById('guideContentArea');
+            area.innerHTML = `
+                <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 sm:p-6">
+                    <h3 class="text-base sm:text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-emerald-600"></i> ${data.webTitle}
+                    </h3>
+                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                        ${data.webSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
+                    </ol>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-file-code text-emerald-600"></i> ${data.htmlTitle}
+                    </h3>
+                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                        ${data.htmlSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
+                    </ol>
+                </div>
+            `;
+        }
+
+        // ==================== प्रोफ़ाइल और गोल इमेज क्रॉपर ====================
+        let isEditingProfile = false;
+        let cropImgObj = null;
+        let cropScale = 1;
+        let cropOffsetX = 0;
+        let cropOffsetY = 0;
+        let isDraggingCrop = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function loadSavedProfile() {
+            const saved = JSON.parse(localStorage.getItem('apkMakerUserProfile') || 'null');
+            if (saved) {
+                document.getElementById('displayProfileName').textContent = saved.name || 'Vinod Kumar';
+                document.getElementById('displayProfileEmail').textContent = saved.email || 'vklohamror@gmail.com';
+                document.getElementById('displayProfileBio').textContent = saved.bio || '';
+                if (saved.avatar) {
+                    document.getElementById('profileAvatarImg').src = saved.avatar;
+                }
+            }
+        }
+
+        function toggleProfileEdit(forceState) {
+            isEditingProfile = typeof forceState === 'boolean' ? forceState : !isEditingProfile;
+            const viewEl = document.getElementById('profileViewMode');
+            const editEl = document.getElementById('profileEditMode');
+            const btnLabel = document.getElementById('editBtnLabel');
+
+            if (isEditingProfile) {
+                document.getElementById('inputProfileName').value = document.getElementById('displayProfileName').textContent;
+                document.getElementById('inputProfileEmail').value = document.getElementById('displayProfileEmail').textContent;
+                document.getElementById('inputProfileBio').value = document.getElementById('displayProfileBio').textContent.trim();
+                viewEl.classList.add('hidden');
+                editEl.classList.remove('hidden');
+                btnLabel.textContent = 'Close Edit';
+            } else {
+                editEl.classList.add('hidden');
+                viewEl.classList.remove('hidden');
+                btnLabel.textContent = 'Edit Profile';
+            }
+        }
+
+        function saveProfileChanges(e) {
+            e.preventDefault();
+            const name = document.getElementById('inputProfileName').value.trim();
+            const email = document.getElementById('inputProfileEmail').value.trim();
+            const bio = document.getElementById('inputProfileBio').value.trim();
+            const avatar = document.getElementById('profileAvatarImg').src;
+
+            document.getElementById('displayProfileName').textContent = name;
+            document.getElementById('displayProfileEmail').textContent = email;
+            document.getElementById('displayProfileBio').textContent = bio;
+
+            localStorage.setItem('apkMakerUserProfile', JSON.stringify({ name, email, bio, avatar }));
+            toggleProfileEdit(false);
+            showToast('प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई!');
+        }
+
+        function openCropModal(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    cropImgObj = img;
+                    const minDim = Math.min(img.width, img.height);
+                    cropScale = 256 / minDim;
+                    cropOffsetX = 128;
+                    cropOffsetY = 128;
+                    const slider = document.getElementById('cropZoomSlider');
+                    slider.min = (cropScale * 0.6).toFixed(2);
+                    slider.max = (cropScale * 3.5).toFixed(2);
+                    slider.value = cropScale.toFixed(2);
+                    document.getElementById('cropModal').classList.remove('hidden');
+                    drawCropCanvas();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function closeCropModal() {
+            document.getElementById('cropModal').classList.add('hidden');
+        }
+
+        function updateCropZoom(val) {
+            cropScale = parseFloat(val);
+            drawCropCanvas();
+        }
+
+        function drawCropCanvas() {
+            if (!cropImgObj) return;
+            const canvas = document.getElementById('cropCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, 256, 256);
+            const drawW = cropImgObj.width * cropScale;
+            const drawH = cropImgObj.height * cropScale;
+            ctx.drawImage(cropImgObj, cropOffsetX - drawW / 2, cropOffsetY - drawH / 2, drawW, drawH);
+        }
+
+        // टच और माउस से फोटो ड्रैग करने के लिए इवेंट
+        (function setupCropDrag() {
+            const vp = document.getElementById('cropViewport');
+            if (!vp) return;
+            vp.addEventListener('pointerdown', e => {
+                isDraggingCrop = true;
+                dragStartX = e.clientX - cropOffsetX;
+                dragStartY = e.clientY - cropOffsetY;
+                vp.setPointerCapture(e.pointerId);
+            });
+            vp.addEventListener('pointermove', e => {
+                if (!isDraggingCrop) return;
+                cropOffsetX = e.clientX - dragStartX;
+                cropOffsetY = e.clientY - dragStartY;
+                drawCropCanvas();
+            });
+            vp.addEventListener('pointerup', () => { isDraggingCrop = false; });
+            vp.addEventListener('pointercancel', () => { isDraggingCrop = false; });
+        })();
+
+        function applyCroppedImage() {
+            if (!cropImgObj) return;
+            // 256x256 गोल PNG आउटपुट तैयार करें
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = 256;
+            outCanvas.height = 256;
+            const ctx = outCanvas.getContext('2d');
+            ctx.beginPath();
+            ctx.arc(128, 128, 128, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+
+            const drawW = cropImgObj.width * cropScale;
+            const drawH = cropImgObj.height * cropScale;
+            ctx.drawImage(cropImgObj, cropOffsetX - drawW / 2, cropOffsetY - drawH / 2, drawW, drawH);
+
+            const croppedDataUrl = outCanvas.toDataURL('image/png');
+            document.getElementById('profileAvatarImg').src = croppedDataUrl;
+
+            // लोकल स्टोरेज में सेव करें
+            const existing = JSON.parse(localStorage.getItem('apkMakerUserProfile') || '{}');
+            existing.name = document.getElementById('displayProfileName').textContent;
+            existing.email = document.getElementById('displayProfileEmail').textContent;
+            existing.bio = document.getElementById('displayProfileBio').textContent.trim();
+            existing.avatar = croppedDataUrl;
+            localStorage.setItem('apkMakerUserProfile', JSON.stringify(existing));
+
+            closeCropModal();
+            showToast('गोल प्रोफ़ाइल फोटो सेव हो गई!');
         }
 
         function switchMode(mode) {
