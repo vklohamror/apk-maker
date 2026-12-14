@@ -214,6 +214,8 @@ jobs:
           import android.webkit.*
           import android.widget.*
           import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.view.ViewCompat
+          import androidx.core.view.WindowInsetsCompat
 
           class MainActivity : AppCompatActivity() {
               private lateinit var myWebView: WebView
@@ -224,8 +226,17 @@ jobs:
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
                   window.statusBarColor = Color.parseColor("$THEME_COLOR")
+                  window.navigationBarColor = Color.WHITE
 
                   val rootLayout = FrameLayout(this)
+                  rootLayout.setBackgroundColor(Color.parseColor("$THEME_COLOR"))
+
+                  ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
+                      val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+                      view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+                      windowInsets
+                  }
+
                   myWebView = WebView(this)
                   
                   progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
