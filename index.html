@@ -52,22 +52,22 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- बड़ा, साफ़ और सुंदर सेंटर हेडर + Share आइकन बटन -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm header-safe">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <div class="w-10 sm:w-12 shrink-0"></div>
-            <div class="flex items-center justify-center space-x-2.5 sm:space-x-3.5 min-w-0">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-2xl flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
-                    <i class="fa-brands fa-android text-xl sm:text-2xl"></i>
+    <!-- मस्त सॉलिड हरे रंग का बड़ा हेडर + बड़े अक्षर + Share आइकन बटन -->
+    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-lg header-safe">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-2">
+            <div class="w-11 sm:w-12 shrink-0"></div>
+            <div class="flex items-center justify-center space-x-3 sm:space-x-4 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl flex items-center justify-center text-emerald-600 shadow-md shrink-0">
+                    <i class="fa-brands fa-android text-2xl sm:text-3xl"></i>
                 </div>
                 <div class="text-left min-w-0">
-                    <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight tracking-tight truncate">APK <span class="text-emerald-600">Maker</span></h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 font-semibold truncate">Website & HTML से App बिल्डर</p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
+                    <p class="text-xs sm:text-sm text-emerald-50 font-semibold truncate">Website & HTML से App बिल्डर</p>
                 </div>
             </div>
             <!-- हेडर Share आइकन बटन -->
-            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center transition active:scale-95 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-500/40 flex items-center justify-center shadow-sm transition active:scale-95 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
                     <circle cx="6" cy="12" r="3"/>
                     <circle cx="18" cy="19" r="3"/>
@@ -542,20 +542,20 @@
         </div>
     </div>
 
-    <!-- बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] bottom-nav-safe">
-        <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
-            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold transition">
+    <!-- सॉलिड हरे रंग का बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-emerald-600 border-t border-emerald-700 shadow-[0_-4px_20px_rgba(5,150,105,0.25)] bottom-nav-safe">
+        <div class="max-w-lg mx-auto grid grid-cols-3 h-16 sm:h-18 px-2 py-1 gap-1.5">
+            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 bg-white text-emerald-700 rounded-xl font-extrabold shadow-xs transition">
                 <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-[11px]">होम (Home)</span>
+                <span class="text-xs">होम (Home)</span>
             </button>
-            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition">
+            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition">
                 <i class="fa-solid fa-book-open text-lg"></i>
-                <span class="text-[11px]">गाइड (Guide)</span>
+                <span class="text-xs">गाइड (Guide)</span>
             </button>
-            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition">
+            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition">
                 <i class="fa-solid fa-circle-user text-lg"></i>
-                <span class="text-[11px]">प्रोफ़ाइल (Profile)</span>
+                <span class="text-xs">प्रोफ़ाइल (Profile)</span>
             </button>
         </div>
     </nav>
@@ -1027,10 +1027,10 @@ jobs:
             Object.keys(pages).forEach(key => {
                 if (key === tab) {
                     pages[key].classList.remove('hidden');
-                    btns[key].className = 'flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold transition';
+                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 bg-white text-emerald-700 rounded-xl font-extrabold shadow-xs transition';
                 } else {
                     pages[key].classList.add('hidden');
-                    btns[key].className = 'flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-emerald-600 font-medium transition';
+                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition';
                 }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
