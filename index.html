@@ -18,7 +18,7 @@
             background-color: #f8fafc;
             overflow-x: hidden;
             max-width: 100vw;
-            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 16px));
+            padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -42,32 +42,41 @@
         .crop-circle-mask {
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.68);
         }
+        /* WebView और ब्राउज़र दोनों में एक समान स्लीक ऊँचाई */
+        html, body {
+            padding-bottom: 3.75rem !important;
+        }
         .header-safe {
-            padding-top: env(safe-area-inset-top, 0px);
+            padding-top: 0px !important;
         }
         .bottom-nav-safe {
-            padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+            padding-bottom: 0px !important;
         }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- मस्त सॉलिड हरे रंग का बड़ा हेडर + बड़े अक्षर + Share आइकन बटन -->
-    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-lg header-safe">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-2">
-            <div class="w-11 sm:w-12 shrink-0"></div>
-            <div class="flex items-center justify-center space-x-3 sm:space-x-4 min-w-0">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl flex items-center justify-center text-emerald-600 shadow-md shrink-0">
-                    <i class="fa-brands fa-android text-2xl sm:text-3xl"></i>
+    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर -->
+    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-md header-safe">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 54px;">
+            <!-- भाषा स्विचर (हिंदी / EN / Hinglish) -->
+            <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
+                <option value="hi">हिंदी</option>
+                <option value="en">English</option>
+                <option value="hg">Hinglish</option>
+            </select>
+            <div class="flex items-center justify-center space-x-2 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
+                    <i class="fa-brands fa-android text-lg sm:text-xl"></i>
                 </div>
                 <div class="text-left min-w-0">
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
-                    <p class="text-xs sm:text-sm text-emerald-50 font-semibold truncate">Website & HTML से App बिल्डर</p>
+                    <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
+                    <p id="headerSubTitle" class="text-[10px] sm:text-xs text-emerald-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
                 </div>
             </div>
             <!-- हेडर Share आइकन बटन -->
-            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-500/40 flex items-center justify-center shadow-sm transition active:scale-95 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700/80 hover:bg-emerald-800 text-white border border-emerald-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
                     <circle cx="6" cy="12" r="3"/>
                     <circle cx="18" cy="19" r="3"/>
@@ -542,26 +551,34 @@
         </div>
     </div>
 
-    <!-- सॉलिड हरे रंग का बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-emerald-600 border-t border-emerald-700 shadow-[0_-4px_20px_rgba(5,150,105,0.25)] bottom-nav-safe">
-        <div class="max-w-lg mx-auto grid grid-cols-3 h-16 sm:h-18 px-2 py-1 gap-1.5">
-            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 bg-white text-emerald-700 rounded-xl font-extrabold shadow-xs transition">
-                <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-xs">होम (Home)</span>
+    <!-- स्लीक प्रोफेशनल बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-emerald-600 border-t border-emerald-700 shadow-[0_-2px_10px_rgba(5,150,105,0.2)] bottom-nav-safe">
+        <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
+            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
+                <span id="navPillHome" class="px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-house text-xs sm:text-sm"></i>
+                </span>
+                <span id="navLabelHome" class="text-[11px] leading-none">होम</span>
             </button>
-            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition">
-                <i class="fa-solid fa-book-open text-lg"></i>
-                <span class="text-xs">गाइड (Guide)</span>
+            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                <span id="navPillGuide" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-book-open text-xs sm:text-sm"></i>
+                </span>
+                <span id="navLabelGuide" class="text-[11px] leading-none">गाइड</span>
             </button>
-            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition">
-                <i class="fa-solid fa-circle-user text-lg"></i>
-                <span class="text-xs">प्रोफ़ाइल (Profile)</span>
+            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                <span id="navPillProfile" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-circle-user text-xs sm:text-sm"></i>
+                </span>
+                <span id="navLabelProfile" class="text-[11px] leading-none">प्रोफ़ाइल</span>
             </button>
         </div>
     </nav>
 
     <script>
         let currentMode = 'url';
+        let currentLang = localStorage.getItem('apkMakerLang') || 'hi';
+        let activeBottomTab = 'home';
         let customIconBase64 = null;
         let optimizedIconBase64Raw = null;
 
@@ -664,10 +681,22 @@ jobs:
           mkdir -p "app/src/main/assets"
           mkdir -p "app/src/main/res/values"
           mkdir -p "app/src/main/res/drawable"
+          mkdir -p "app/src/main/res/mipmap-xxxhdpi"
+          mkdir -p "app/src/main/res/mipmap-anydpi-v26"
 
           if [ "\$HAS_ICON" == "true" ] && [ -f "custom_app_icon.png" ]; then
             cp custom_app_icon.png app/src/main/res/drawable/app_logo.png
-            ICON_ATTR='android:icon="@drawable/app_logo" android:roundIcon="@drawable/app_logo"'
+            cp custom_app_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            cp custom_app_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            cat << 'ICONXML' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/colorPrimary"/>
+              <foreground android:drawable="@drawable/app_logo"/>
+          </adaptive-icon>
+          ICONXML
+            cp app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+            ICON_ATTR='android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"'
           else
             ICON_ATTR='android:icon="@android:drawable/sym_def_app_icon"'
           fi
@@ -813,10 +842,10 @@ jobs:
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
                   window.statusBarColor = Color.parseColor("\$THEME_COLOR")
-                  window.navigationBarColor = Color.WHITE
+                  window.navigationBarColor = Color.parseColor("\$THEME_COLOR")
 
                   val rootLayout = FrameLayout(this)
-                  rootLayout.setBackgroundColor(Color.parseColor("\$THEME_COLOR"))
+                  rootLayout.setBackgroundColor(Color.WHITE)
 
                   ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
                       val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -992,27 +1021,48 @@ jobs:
         window.onload = function() {
             updatePreview();
             loadSavedProfile();
-            renderGuideContent('hi');
+            changeAppLanguage(currentLang);
         };
 
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('toastBox');
-            const toastMsg = document.getElementById('toastMessage');
-            const toastIcon = document.getElementById('toastIcon');
+        const uiNavLabels = {
+            hi: {
+                home: 'होम',
+                guide: 'गाइड',
+                profile: 'प्रोफ़ाइल',
+                headerSub: 'Website & HTML से ऐप बनाएं'
+            },
+            en: {
+                home: 'Home',
+                guide: 'Guide',
+                profile: 'Profile',
+                headerSub: 'Website & HTML App Builder'
+            },
+            hg: {
+                home: 'Home',
+                guide: 'Guide',
+                profile: 'Profile',
+                headerSub: 'Website & HTML se App Banayein'
+            }
+        };
 
-            toastMsg.textContent = message;
-            toastIcon.className = isError 
-                ? 'fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0' 
-                : 'fa-solid fa-circle-check text-emerald-400 text-xl shrink-0';
+        function changeAppLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('apkMakerLang', lang);
+            const sel = document.getElementById('globalLangSelect');
+            if (sel) sel.value = lang;
 
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 4500);
+            const labels = uiNavLabels[lang] || uiNavLabels.hi;
+            document.getElementById('navLabelHome').textContent = labels.home;
+            document.getElementById('navLabelGuide').textContent = labels.guide;
+            document.getElementById('navLabelProfile').textContent = labels.profile;
+            document.getElementById('headerSubTitle').textContent = labels.headerSub;
+
+            setGuideLang(lang);
         }
 
         // ==================== बॉटम नेविगेशन स्विचर ====================
         function switchBottomTab(tab) {
+            activeBottomTab = tab;
             const pages = {
                 home: document.getElementById('pageHome'),
                 guide: document.getElementById('pageGuide'),
@@ -1023,14 +1073,21 @@ jobs:
                 guide: document.getElementById('navBtnGuide'),
                 profile: document.getElementById('navBtnProfile')
             };
+            const pills = {
+                home: document.getElementById('navPillHome'),
+                guide: document.getElementById('navPillGuide'),
+                profile: document.getElementById('navPillProfile')
+            };
 
             Object.keys(pages).forEach(key => {
                 if (key === tab) {
                     pages[key].classList.remove('hidden');
-                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 bg-white text-emerald-700 rounded-xl font-extrabold shadow-xs transition';
+                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-white font-bold transition';
+                    pills[key].className = 'px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition';
                 } else {
                     pages[key].classList.add('hidden');
-                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-50 hover:bg-emerald-700/70 hover:text-white rounded-xl font-semibold transition';
+                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition';
+                    pills[key].className = 'px-3.5 py-0.5 rounded-full flex items-center justify-center transition';
                 }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1149,6 +1206,16 @@ jobs:
         };
 
         function setGuideLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('apkMakerLang', lang);
+            const sel = document.getElementById('globalLangSelect');
+            if (sel) sel.value = lang;
+            const labels = uiNavLabels[lang] || uiNavLabels.hi;
+            document.getElementById('navLabelHome').textContent = labels.home;
+            document.getElementById('navLabelGuide').textContent = labels.guide;
+            document.getElementById('navLabelProfile').textContent = labels.profile;
+            document.getElementById('headerSubTitle').textContent = labels.headerSub;
+
             ['hi', 'en', 'hg'].forEach(l => {
                 const btn = document.getElementById('langBtn' + l.charAt(0).toUpperCase() + l.slice(1));
                 btn.className = l === lang
