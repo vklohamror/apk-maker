@@ -88,7 +88,9 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@color/colorPrimary"/>
-              <foreground android:drawable="@drawable/app_logo"/>
+              <foreground>
+                  <inset android:drawable="@drawable/app_logo" android:inset="22%" />
+              </foreground>
           </adaptive-icon>
           ICONXML
             cp app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
@@ -218,6 +220,7 @@ jobs:
           import android.graphics.Color
           import android.graphics.Typeface
           import android.graphics.drawable.GradientDrawable
+          import android.net.Uri
           import android.os.Bundle
           import android.os.Handler
           import android.os.Looper
@@ -225,8 +228,10 @@ jobs:
           import android.view.View
           import android.webkit.*
           import android.widget.*
+          import androidx.activity.result.contract.ActivityResultContracts
           import androidx.appcompat.app.AppCompatActivity
           import androidx.core.view.ViewCompat
+          import androidx.core.view.WindowCompat
           import androidx.core.view.WindowInsetsCompat
 
           class MainActivity : AppCompatActivity() {
@@ -234,14 +239,27 @@ jobs:
               private lateinit var progressBar: ProgressBar
               private lateinit var offlineLayout: LinearLayout
               private lateinit var splashLayout: LinearLayout
+              private var filePathCallback: ValueCallback<Array<Uri>>? = null
+
+              private val fileChooserLauncher = registerForActivityResult(
+                  ActivityResultContracts.StartActivityForResult()
+              ) { result ->
+                  val results = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
+                  filePathCallback?.onReceiveValue(results)
+                  filePathCallback = null
+              }
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  window.statusBarColor = Color.parseColor("$THEME_COLOR")
-                  window.navigationBarColor = Color.parseColor("$THEME_COLOR")
+                  window.statusBarColor = Color.parseColor("#A7F3D0")
+                  window.navigationBarColor = Color.parseColor("#A7F3D0")
+                  WindowCompat.getInsetsController(window, window.decorView)?.apply {
+                      isAppearanceLightStatusBars = true
+                      isAppearanceLightNavigationBars = true
+                  }
 
                   val rootLayout = FrameLayout(this)
-                  rootLayout.setBackgroundColor(Color.WHITE)
+                  rootLayout.setBackgroundColor(Color.parseColor("#A7F3D0"))
 
                   ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
                       val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -363,13 +381,25 @@ jobs:
                           progressBar.progress = newProgress
                           progressBar.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
                       }
-                  }
 
-                  myWebView.webViewClient = object : WebViewClient() {
-                      override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                          if (request?.isForMainFrame == true) {
-                              myWebView.visibility = View.GONE
-                              offlineLayout.visibility = View.VISIBLE
+                      override fun onShowFileChooser(
+                          webView: WebView?,
+                          filePathCallback: ValueCallback<Array<Uri>>?,
+                          fileChooserParams: FileChooserParams?
+                      ): Boolean {
+                          this@MainActivity.filePathCallback?.onReceiveValue(null)
+                          this@MainActivity.filePathCallback = filePathCallback
+                          return try {
+                              val intent = fileChooserParams?.createIntent()
+                              if (intent != null) {
+                                  fileChooserLauncher.launch(intent)
+                                  true
+                              } else {
+                                  false
+                              }
+                          } catch (e: Exception) {
+                              this@MainActivity.filePathCallback = null
+                              false
                           }
                       }
                   }
