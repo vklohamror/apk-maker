@@ -251,15 +251,15 @@ jobs:
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  window.statusBarColor = Color.parseColor("#A7F3D0")
-                  window.navigationBarColor = Color.parseColor("#A7F3D0")
+                  window.statusBarColor = Color.parseColor("#047857")
+                  window.navigationBarColor = Color.parseColor("#059669")
                   WindowCompat.getInsetsController(window, window.decorView)?.apply {
-                      isAppearanceLightStatusBars = true
-                      isAppearanceLightNavigationBars = true
+                      isAppearanceLightStatusBars = false
+                      isAppearanceLightNavigationBars = false
                   }
 
                   val rootLayout = FrameLayout(this)
-                  rootLayout.setBackgroundColor(Color.parseColor("#A7F3D0"))
+                  rootLayout.setBackgroundColor(Color.parseColor("#047857"))
 
                   ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
                       val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
