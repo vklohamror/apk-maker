@@ -77,10 +77,22 @@ jobs:
           mkdir -p "app/src/main/assets"
           mkdir -p "app/src/main/res/values"
           mkdir -p "app/src/main/res/drawable"
+          mkdir -p "app/src/main/res/mipmap-xxxhdpi"
+          mkdir -p "app/src/main/res/mipmap-anydpi-v26"
 
           if [ "$HAS_ICON" == "true" ] && [ -f "custom_app_icon.png" ]; then
             cp custom_app_icon.png app/src/main/res/drawable/app_logo.png
-            ICON_ATTR='android:icon="@drawable/app_logo" android:roundIcon="@drawable/app_logo"'
+            cp custom_app_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            cp custom_app_icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            cat << 'ICONXML' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/colorPrimary"/>
+              <foreground android:drawable="@drawable/app_logo"/>
+          </adaptive-icon>
+          ICONXML
+            cp app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+            ICON_ATTR='android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"'
           else
             ICON_ATTR='android:icon="@android:drawable/sym_def_app_icon"'
           fi
@@ -226,10 +238,10 @@ jobs:
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
                   window.statusBarColor = Color.parseColor("$THEME_COLOR")
-                  window.navigationBarColor = Color.WHITE
+                  window.navigationBarColor = Color.parseColor("$THEME_COLOR")
 
                   val rootLayout = FrameLayout(this)
-                  rootLayout.setBackgroundColor(Color.parseColor("$THEME_COLOR"))
+                  rootLayout.setBackgroundColor(Color.WHITE)
 
                   ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
                       val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
