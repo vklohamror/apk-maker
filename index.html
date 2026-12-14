@@ -60,13 +60,12 @@
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
-        }
-    </style>
-</head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- हेडर के ऊपर हल्की हरी पट्टी (नेविगेशन बार कलर से मैच) -->
+    <div class="w-full h-1.5 bg-emerald-200 sticky top-0 z-40"></div>
 
     <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर -->
-    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-md header-safe">
+    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-1.5 z-30 shadow-md header-safe">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 54px;">
             <!-- भाषा स्विचर (हिंदी / EN / Hinglish) -->
             <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
@@ -442,7 +441,7 @@
                 </div>
                 <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
                     <div class="w-9 h-9 mx-auto rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5">
-                        <i class="fa-solid fa-shield-check text-base"></i>
+                        <i class="fa-solid fa-shield-halved text-base"></i>
                     </div>
                     <p class="text-sm sm:text-base font-extrabold text-slate-900">100% Free</p>
                     <p class="text-[11px] text-slate-500">Signed Keystore</p>
