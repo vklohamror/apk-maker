@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#a7f3d0">
+    <meta name="theme-color" content="#047857">
     <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -61,12 +61,9 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- हेडर के ऊपर हल्की हरी पट्टी (नेविगेशन बार कलर से मैच) -->
-    <div class="w-full h-1.5 bg-emerald-200 sticky top-0 z-40"></div>
-
-    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर -->
-    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-1.5 z-30 shadow-md header-safe">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 54px;">
+    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर (Status Bar के साथ एकसार) -->
+    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-md header-safe">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 56px;">
             <!-- भाषा स्विचर (हिंदी / EN / Hinglish) -->
             <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
                 <option value="hi">हिंदी</option>
@@ -862,15 +859,15 @@ jobs:
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  window.statusBarColor = Color.parseColor("#A7F3D0")
-                  window.navigationBarColor = Color.parseColor("#A7F3D0")
+                  window.statusBarColor = Color.parseColor("#047857")
+                  window.navigationBarColor = Color.parseColor("#059669")
                   WindowCompat.getInsetsController(window, window.decorView)?.apply {
-                      isAppearanceLightStatusBars = true
-                      isAppearanceLightNavigationBars = true
+                      isAppearanceLightStatusBars = false
+                      isAppearanceLightNavigationBars = false
                   }
 
                   val rootLayout = FrameLayout(this)
-                  rootLayout.setBackgroundColor(Color.parseColor("#A7F3D0"))
+                  rootLayout.setBackgroundColor(Color.parseColor("#047857"))
 
                   ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
                       val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -1725,7 +1722,7 @@ jobs:
 
             try {
                 const yamlBase64 = btoa(unescape(encodeURIComponent(PERFECT_WORKFLOW_YAML)));
-                await uploadFileToGitHub(repo, token, '.github/workflows/build-apk.yml', yamlBase64, 'Sync workflow with SafeArea Insets & Splash Screen');
+                await uploadFileToGitHub(repo, token, '.github/workflows/build-apk.yml', yamlBase64, 'Sync workflow with Professional Seamless Status & Navigation Bars');
 
                 let hasCustomIcon = 'false';
                 if (optimizedIconBase64Raw) {
@@ -1771,7 +1768,7 @@ jobs:
                             👉 GitHub Actions पर डाउनलोड देखें
                         </a>
                     `;
-                    showToast('बिल्ड सफलतापूर्वक शुरू हो हो गया है!');
+                    showToast('बिल्ड सफलतापूर्वक शुरू हो गया है!');
                 } else {
                     const errData = await response.json();
                     throw new Error(errData.message || 'GitHub API त्रुटि');
