@@ -720,10 +720,10 @@ jobs:
               repositories {
                   google()
                   mavenCentral()
-                  override fun onBackPressed() {
-                      if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
-                  }
               }
+          }
+          rootProject.name = "Web2APKBuilder"
+          include ':app'
           EOF
 
           cat << 'EOF' > gradle.properties
@@ -1161,9 +1161,6 @@ jobs:
         // शुरुआती होम स्टेट हिस्ट्री में सेट करें
         if (window.history && window.history.replaceState) {
             window.history.replaceState({ tab: 'home' }, '', '#home');
-        }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ==================== बहुभाषी गाइड ====================
