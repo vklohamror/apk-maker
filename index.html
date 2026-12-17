@@ -274,10 +274,11 @@
                     <div id="cloudBuildStatus" class="hidden text-xs p-3 rounded-xl bg-white text-emerald-900 border border-emerald-300 shadow-sm"></div>
                 </div>
 
-                <button type="button" id="buildBtn" onclick="buildApkProject()" 
-                    class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-emerald-200 transition flex items-center justify-center text-xs sm:text-sm">
-                    <i class="fa-solid fa-file-zipper mr-2"></i>
-                    <span>प्रोजेक्ट ZIP डाउनलोड</span>
+                <!-- सीधे ऐप के अंदर से तैयार APK & AAB डाउनलोड बटन (प्रोजेक्ट ZIP डाउनलोड की जगह) -->
+                <button type="button" id="buildBtn" onclick="downloadLatestPlayStoreBundle()" 
+                    class="w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer">
+                    <i class="fa-solid fa-download mr-2"></i>
+                    <span id="downloadBtnText">तैयार APK & AAB डाउनलोड करें</span>
                 </button>
             </div>
 
@@ -1173,8 +1174,8 @@ jobs:
                     '<b>स्टेप 1 (सोर्स चुनें):</b> होम पेज पर <b>"वेबसाइट URL"</b> टैब चुनें और अपनी लाइव वेबसाइट का पूरा लिंक डालें (जैसे: <code>https://yourwebsite.com</code>)।',
                     '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और 512x512 का ऐप आइकन चुनें।',
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
-                    '<b>स्टेप 4 (क्लाउड बिल्ड):</b> अपना GitHub Repository नाम और GitHub Token (<code>ghp_...</code>) डालें और <b>"क्लाउड पर Play Store APK & AAB बिल्ड करें"</b> दबाएं।',
-                    '<b>स्टेप 5 (डाउनलोड):</b> 2 मिनट बाद GitHub Actions लिंक पर जाकर <b>app-release.apk</b> (फ़ोन में चलाने के लिए) और <b>app-release.aab</b> (Play Store के लिए) डाउनलोड करें।'
+                    '<b>स्टेप 4 (क्लाउड बिल्ड):</b> अपना GitHub Repository नाम और GitHub Token (<code>ghp_...</code>) डालें और <b>"APK & AAB बिल्ड करें"</b> दबाएं।',
+                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> GitHub Actions पर जाने की ज़रूरत नहीं है—बिल्ड के दौरान नीचे वाला बटन <b>Please Wait...</b> दिखाएगा। जैसे ही फाइल तैयार होगी, वह बटन गहरे हरे रंग का होकर <b>"Click to download"</b> बन जाएगा। उस पर क्लिक करते ही आपकी तीनों फाइलें (<b>app-release.aab</b>, <b>app-release.apk</b>, और <b>release-key.jks</b>) सीधे डाउनलोड हो जाएंगी!'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -1210,7 +1211,7 @@ jobs:
                     '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
                     '<b>Step 4 (Cloud Build):</b> Enter your GitHub Repository and Personal Access Token (<code>ghp_...</code>), then click <b>"Build Play Store APK & AAB"</b>.',
-                    '<b>Step 5 (Download):</b> Within 2 minutes, open the GitHub Actions link and download your signed <b>app-release.apk</b> and <b>app-release.aab</b>.'
+                    '<b>Step 5 (Direct In-App Download):</b> No need to visit GitHub Actions! While building, the button below shows <b>Please Wait...</b>. Once ready, it turns dark green with <b>"Click to download"</b>—tapping it directly downloads all three files: <b>app-release.aab</b>, <b>app-release.apk</b>, and <b>release-key.jks</b>!'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -1245,8 +1246,8 @@ jobs:
                     '<b>Step 1 (Source Chunein):</b> Home page par <b>"Website URL"</b> tab chunein aur apni website ka link daalein (jaise <code>https://yourwebsite.com</code>).',
                     '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
                     '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega.',
-                    '<b>Step 4 (Cloud Build):</b> Apna GitHub Repo aur Token (<code>ghp_...</code>) daalkar <b>"Play Store APK & AAB Build Karein"</b> button dabayein.',
-                    '<b>Step 5 (Download):</b> 2 minute baad GitHub Actions link se apni <b>app-release.apk</b> aur <b>app-release.aab</b> files download kar lein.'
+                    '<b>Step 4 (Cloud Build):</b> Apna GitHub Repo aur Token (<code>ghp_...</code>) daalkar <b>"APK & AAB Build Karein"</b> button dabayein.',
+                    '<b>Step 5 (Direct App se Download):</b> GitHub Actions par jaane ki zaroorat nahi hai—build ke dauran niche wala button <b>Please Wait...</b> dikhayega. Tayar hote hi woh dark green hokar <b>"Click to download"</b> ban jayega, jispar click karte hi teeno files (<b>app-release.aab</b>, <b>app-release.apk</b>, aur <b>release-key.jks</b>) seedhe download ho jayengi!'
                 ],
                 htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
                 htmlSteps: [
@@ -1798,13 +1799,11 @@ jobs:
                 if (response.status === 204) {
                     statusBox.classList.remove('hidden');
                     statusBox.innerHTML = `
-                        <p class="font-bold mb-1">✅ क्लाउड बिल्ड शुरू हो गया है!</p>
-                        <p>2 मिनट में आपका <b>.AAB</b> और <b>.APK</b> तैयार हो जाएगा।</p>
-                        <a href="https://github.com/${repo}/actions" target="_blank" class="inline-block mt-1.5 underline font-semibold text-emerald-900">
-                            👉 GitHub Actions पर डाउनलोड देखें
-                        </a>
+                        <p class="font-bold mb-1">⏳ क्लाउड बिल्ड शुरू हो गया है!</p>
+                        <p>GitHub पर जाने की ज़रूरत नहीं है—लगभग 1–2 मिनट में नीचे वाला हरा <b>"तैयार APK & AAB डाउनलोड करें"</b> बटन अपने आप सक्रिय होकर फाइल डाउनलोड कर देगा।</p>
                     `;
-                    showToast('बिल्ड सफलतापूर्वक शुरू हो गया है!');
+                    showToast('बिल्ड शुरू हो गया है! तैयार होते ही नीचे से डाउनलोड करें।');
+                    pollAndEnableDirectDownload(repo, token, appName);
                 } else {
                     const errData = await response.json();
                     throw new Error(errData.message || 'GitHub API त्रुटि');
@@ -1817,106 +1816,167 @@ jobs:
             }
         }
 
-        async function buildApkProject() {
-            const appName = document.getElementById('appName').value.trim() || 'MyWebApp';
-            const packageName = document.getElementById('packageName').value.trim() || 'com.vklohamror.webapp';
-            const themeColor = document.getElementById('themeColor').value;
-            const websiteUrl = document.getElementById('websiteUrl').value.trim();
-            const htmlCode = document.getElementById('htmlCodeInput').value || defaultSampleHtml;
+        // इन-ऐप बिल्ड स्टेटस चेकर और डायरेक्ट APK/AAB डाउनलोडर
+        let buildPollTimer = null;
+        let latestArtifactDownloadUrl = null;
+        let latestArtifactName = 'app-release-bundle.zip';
 
-            if (currentMode === 'url' && !websiteUrl.startsWith('http')) {
-                showToast('कृपया http:// या https:// के साथ सही वेबसाइट URL डालें!', true);
+        async function pollAndEnableDirectDownload(repo, token, appName) {
+            if (buildPollTimer) clearInterval(buildPollTimer);
+            const statusBox = document.getElementById('cloudBuildStatus');
+            const dlBtn = document.getElementById('buildBtn');
+            const dlText = document.getElementById('downloadBtnText');
+
+            dlBtn.disabled = true;
+            dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
+            dlText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Please Wait...';
+
+            let attempts = 0;
+            buildPollTimer = setInterval(async () => {
+                attempts++;
+                if (attempts > 40) {
+                    clearInterval(buildPollTimer);
+                    dlBtn.disabled = false;
+                    dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                    dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
+                    return;
+                }
+                try {
+                    const runsRes = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/build-apk.yml/runs?per_page=1`, {
+                        headers: {
+                            'Accept': 'application/vnd.github+json',
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    if (!runsRes.ok) return;
+                    const runsData = await runsRes.json();
+                    const latestRun = runsData.workflow_runs && runsData.workflow_runs[0];
+                    if (!latestRun) return;
+
+                    if (latestRun.status === 'completed') {
+                        clearInterval(buildPollTimer);
+                        if (latestRun.conclusion === 'success') {
+                            const artRes = await fetch(latestRun.artifacts_url, {
+                                headers: {
+                                    'Accept': 'application/vnd.github+json',
+                                    'Authorization': `Bearer ${token}`
+                                }
+                            });
+                            const artData = await artRes.json();
+                            const artifact = artData.artifacts && artData.artifacts[0];
+                            if (artifact) {
+                                latestArtifactDownloadUrl = artifact.archive_download_url;
+                                latestArtifactName = `${artifact.name}.zip`;
+                                statusBox.innerHTML = `
+                                    <p class="font-bold text-emerald-700 mb-1">🎉 आपका APK & AAB तैयार है!</p>
+                                    <p>नीचे दिया गया गहरा हरा <b>"Click to download"</b> बटन दबाएं और फाइल सीधे अपने फ़ोन में सेव करें।</p>
+                                `;
+                                dlBtn.disabled = false;
+                                dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center text-xs sm:text-sm';
+                                dlText.textContent = 'Click to download';
+                                showToast('APK & AAB तैयार है! Click to download दबाएं।');
+                                return;
+                            }
+                        }
+                        statusBox.innerHTML = `<p class="font-bold text-rose-600">❌ बिल्ड में कोई समस्या आई। कृपया दुबारा प्रयास करें।</p>`;
+                        dlBtn.disabled = false;
+                        dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                        dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
+                    }
+                } catch (e) {}
+            }, 8000);
+        }
+
+        async function downloadLatestPlayStoreBundle() {
+            const repo = document.getElementById('ghRepo').value.trim();
+            const token = document.getElementById('ghToken').value.trim();
+            const btn = document.getElementById('buildBtn');
+            const dlText = document.getElementById('downloadBtnText');
+
+            if (!repo || !token) {
+                showToast('डाउनलोड करने के लिए ऊपर GitHub Repository और Token डालें!', true);
                 return;
             }
 
-            const btn = document.getElementById('buildBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> <span>पैक हो रहा है...</span>';
             btn.disabled = true;
+            btn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
+            dlText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Please Wait...';
 
             try {
-                const zip = new JSZip();
-                const packagePath = packageName.replace(/\./g, '/');
+                let downloadUrl = latestArtifactDownloadUrl;
+                let fileName = latestArtifactName;
 
-                if (optimizedIconBase64Raw) {
-                    zip.file("app/src/main/res/drawable/app_logo.png", optimizedIconBase64Raw, { base64: true });
+                if (!downloadUrl) {
+                    const artRes = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=1`, {
+                        headers: {
+                            'Accept': 'application/vnd.github+json',
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    if (!artRes.ok) throw new Error('Artifacts खोजने में त्रुटि आई।');
+                    const artData = await artRes.json();
+                    const latestArt = artData.artifacts && artData.artifacts[0];
+                    if (!latestArt) {
+                        throw new Error('अभी कोई तैयार APK & AAB नहीं मिला। पहले ऊपर से "APK & AAB बिल्ड करें" दबाएं।');
+                    }
+                    downloadUrl = latestArt.archive_download_url;
+                    fileName = `${latestArt.name}.zip`;
                 }
 
-                const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <application
-        android:allowBackup="true"
-        android:label="${appName}"
-        ${optimizedIconBase64Raw ? 'android:icon="@drawable/app_logo"' : ''}
-        android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        <activity android:name=".MainActivity" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-    </application>
-</manifest>`;
-                zip.file("app/src/main/AndroidManifest.xml", manifestXml);
+                const fileRes = await fetch(downloadUrl, {
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                if (!fileRes.ok) throw new Error('फाइल डाउनलोड नहीं हो सकी। कृपया Token चेक करें।');
 
-                const targetLoadLine = currentMode === 'url'
-                    ? `myWebView.loadUrl("${websiteUrl}")`
-                    : `myWebView.loadUrl("file:///android_asset/index.html")`;
+                const blob = await fileRes.blob();
+                const zip = await JSZip.loadAsync(blob);
+                const filesToDownload = ['app-release.aab', 'app-release.apk', 'release-key.jks'];
+                let downloadedCount = 0;
 
-                const mainActivityKt = `package ${packageName}
-
-import android.os.Bundle
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-
-class MainActivity : AppCompatActivity() {
-    private lateinit var myWebView: WebView
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        myWebView = WebView(this)
-        setContentView(myWebView)
-        ViewCompat.setOnApplyWindowInsetsListener(myWebView) { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
-            windowInsets
-        }
-        myWebView.webViewClient = WebViewClient()
-        myWebView.settings.javaScriptEnabled = true
-        myWebView.settings.domStorageEnabled = true
-        ${targetLoadLine}
-    }
-    override fun onBackPressed() {
-        if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
-    }
-}`;
-                zip.file(`app/src/main/java/${packagePath}/MainActivity.kt`, mainActivityKt);
-
-                if (currentMode === 'html') {
-                    zip.file("app/src/main/assets/index.html", htmlCode);
+                for (const targetName of filesToDownload) {
+                    const matchedKey = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(targetName));
+                    if (matchedKey) {
+                        const fileBlob = await zip.files[matchedKey].async('blob');
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(fileBlob);
+                        link.download = targetName;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        downloadedCount++;
+                        await new Promise(r => setTimeout(r, 600));
+                    }
                 }
 
-                const content = await zip.generateAsync({ type: "blob" });
-                const downloadLink = document.createElement("a");
-                const safeFileName = appName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-                downloadLink.href = URL.createObjectURL(content);
-                downloadLink.download = `${safeFileName}_android_project.zip`;
-                document.body.appendChild(downloadLink);
-                downloadLink.click();
-                document.body.removeChild(downloadLink);
+                if (downloadedCount > 0) {
+                    showToast('सफलता! app-release.aab, app-release.apk और release-key.jks तीनों फाइलें डाउनलोड हो रही हैं।');
+                } else {
+                    // बैकअप: यदि कोई फाइल न मिले तो पूरा बंडल डाउनलोड करें
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showToast('बंडल डाउनलोड हो गया है!');
+                }
 
-                showToast('सफलता! Android प्रोजेक्ट ZIP डाउनलोड हो गया है।');
-            } catch (error) {
-                showToast('प्रोजेक्ट बनाने में त्रुटि आई।', true);
-            } finally {
-                btn.innerHTML = originalText;
                 btn.disabled = false;
+                btn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center text-xs sm:text-sm';
+                dlText.textContent = 'Click to download';
+            } catch (err) {
+                showToast(`त्रुटि: ${err.message}`, true);
+                btn.disabled = false;
+                btn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
             }
+        }
+
+        async function buildApkProject() {
+            downloadLatestPlayStoreBundle();
         }
     </script>
 </body>
