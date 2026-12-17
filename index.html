@@ -720,10 +720,10 @@ jobs:
               repositories {
                   google()
                   mavenCentral()
+                  override fun onBackPressed() {
+                      if (myWebView.canGoBack()) myWebView.goBack() else super.onBackPressed()
+                  }
               }
-          }
-          rootProject.name = "Web2APKBuilder"
-          include ':app'
           EOF
 
           cat << 'EOF' > gradle.properties
@@ -1095,7 +1095,7 @@ jobs:
         }
 
         // ==================== बॉटम नेविगेशन स्विचर ====================
-        function switchBottomTab(tab) {
+        function switchBottomTab(tab, pushHistory = true) {
             activeBottomTab = tab;
             const pages = {
                 home: document.getElementById('pageHome'),
@@ -1123,6 +1123,45 @@ jobs:
                     btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition';
                     pills[key].className = 'px-3.5 py-0.5 rounded-full flex items-center justify-center transition';
                 }
+            });
+            if (pushHistory && window.history && window.history.pushState) {
+                const state = window.history.state;
+                if (!state || state.tab !== tab) {
+                    window.history.pushState({ tab: tab }, '', '#' + tab);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // मोबाइल नेविगेशन Back बटन को स्टेप-बाय-स्टेप हैंडल करने के लिए
+        window.addEventListener('popstate', function(event) {
+            const cropModal = document.getElementById('cropModal');
+            const privacyModal = document.getElementById('privacyModal');
+
+            if (cropModal && !cropModal.classList.contains('hidden')) {
+                closeCropModal();
+                return;
+            }
+            if (privacyModal && !privacyModal.classList.contains('hidden')) {
+                closePrivacyModal();
+                return;
+            }
+            if (isEditingProfile) {
+                toggleProfileEdit(false);
+                return;
+            }
+
+            if (event.state && event.state.tab) {
+                switchBottomTab(event.state.tab, false);
+            } else if (activeBottomTab !== 'home') {
+                switchBottomTab('home', false);
+            }
+        });
+
+        // शुरुआती होम स्टेट हिस्ट्री में सेट करें
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ tab: 'home' }, '', '#home');
+        }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
