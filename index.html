@@ -7,8 +7,6 @@
     <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- JSZip Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -24,7 +22,6 @@
             max-width: 100%;
             position: relative;
             margin: 0;
-            /* नीचे ऐप मेनू (54px) + पतली सफ़ेद लाइन (1px) + नेविगेशन बार के लिए सुरक्षित जगह */
             padding-bottom: calc(3.6rem + max(env(safe-area-inset-bottom, 0px), 44px)) !important;
         }
         * {
@@ -52,9 +49,9 @@
         .crop-circle-mask {
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.68);
         }
-        /* ऊपर की फ़ीकी हरी पट्टी (बैटरी/टावर/टाइम के नीचे) */
+        /* हेडर को और नीचे करने के लिए ऊपर की फ़ीकी हरी पट्टी बढ़ाकर 50px की गई है */
         .status-bar-strip {
-            height: max(env(safe-area-inset-top, 0px), 36px);
+            height: max(env(safe-area-inset-top, 0px), 50px);
             background-color: #34d399; /* फ़ीका हरा */
             border-bottom: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
@@ -68,14 +65,12 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- हेडर रैपर: ऊपर फ़ीकी हरी पट्टी + पतली सफ़ेद लाइन + नीचे गहरा हरा हेडर -->
+    <!-- हेडर रैपर: ऊपर फ़ीकी हरी पट्टी (50px) + पतली सफ़ेद लाइन + नीचे गहरा हरा हेडर -->
     <header class="sticky top-0 z-30 shadow-md">
-        <!-- बैटरी, टावर व टाइम के नीचे फ़ीका हरा हिस्सा -->
         <div class="status-bar-strip w-full"></div>
 
-        <!-- मुख्य गहरा हरा हेडर -->
         <div class="bg-emerald-600 text-white w-full">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 56px;">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 58px;">
                 <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
                     <option value="hi">हिंदी</option>
                     <option value="en">English</option>
@@ -198,9 +193,10 @@
                             <div>
                                 <label class="block text-[10px] sm:text-sm font-medium text-slate-700 mb-1">थीम कलर</label>
                                 <div class="flex items-center space-x-2">
-                                    <input type="color" id="themeColor" value="#059669" oninput="updatePreview()" 
-                                        class="h-8 sm:h-10 w-10 sm:w-14 rounded-lg border border-slate-300 cursor-pointer">
-                                    <span id="colorHexText" class="text-[10px] sm:text-sm font-mono text-slate-600 uppercase">#059669</span>
+                                    <!-- डिफ़ॉल्ट रंग हमेशा सफ़ेद (#FFFFFF) -->
+                                    <input type="color" id="themeColor" value="#FFFFFF" oninput="updatePreview()" 
+                                        class="h-8 sm:h-10 w-10 sm:w-14 rounded-lg border border-slate-300 cursor-pointer bg-white">
+                                    <span id="colorHexText" class="text-[10px] sm:text-sm font-mono text-slate-600 uppercase">#FFFFFF</span>
                                 </div>
                             </div>
                             <div>
@@ -214,7 +210,7 @@
                 </div>
 
                 <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू -->
-                <div class="col-span-5 w-full flex flex-col items-center sticky top-28 sm:top-32">
+                <div class="col-span-5 w-full flex flex-col items-center sticky top-32 sm:top-36">
                     <div class="mb-2 sm:mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                         <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
                             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
@@ -227,15 +223,15 @@
 
                     <div class="phone-frame w-full max-w-[165px] sm:max-w-[280px] lg:max-w-[300px] h-[340px] sm:h-[540px] lg:h-[580px] bg-white rounded-[24px] sm:rounded-[36px] overflow-hidden flex flex-col relative">
                         
-                        <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-emerald-600 text-white flex flex-col items-center justify-center p-3 sm:p-6 text-center transition-opacity duration-500">
-                            <div class="w-12 h-12 sm:w-22 sm:h-22 bg-white rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-2xl mb-2.5 sm:mb-4 flex items-center justify-center animate-bounce">
+                        <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-white text-slate-900 flex flex-col items-center justify-center p-3 sm:p-6 text-center transition-opacity duration-500">
+                            <div class="w-12 h-12 sm:w-22 sm:h-22 bg-white rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-2xl mb-2.5 sm:mb-4 flex items-center justify-center animate-bounce border border-slate-100">
                                 <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-xl sm:rounded-2xl object-cover">
                             </div>
                             <h3 id="splashPreviewName" class="text-xs sm:text-xl font-bold tracking-wide mb-1.5 sm:mb-2 truncate max-w-full">My Awesome App</h3>
-                            <div class="w-4 h-4 sm:w-6 sm:h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mt-1"></div>
+                            <div id="splashSpinner" class="w-4 h-4 sm:w-6 sm:h-6 border-2 border-slate-300 border-t-slate-800 rounded-full animate-spin mt-1"></div>
                         </div>
 
-                        <div id="previewStatusBar" class="h-5 sm:h-8 bg-emerald-600 text-white px-2.5 sm:px-5 flex items-center justify-between text-[8px] sm:text-[11px] font-medium transition-colors">
+                        <div id="previewStatusBar" class="h-5 sm:h-8 bg-white text-slate-800 px-2.5 sm:px-5 flex items-center justify-between text-[8px] sm:text-[11px] font-medium transition-colors border-b border-slate-100">
                             <span>12:30</span>
                             <div class="w-9 sm:w-20 h-2.5 sm:h-4 bg-slate-900 rounded-b-lg sm:rounded-b-xl"></div>
                             <div class="flex items-center space-x-1">
@@ -244,8 +240,8 @@
                             </div>
                         </div>
 
-                        <div id="previewAppBar" class="h-8 sm:h-12 bg-emerald-600 text-white px-2 sm:px-4 flex items-center space-x-1.5 sm:space-x-3 shadow-sm transition-colors">
-                            <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-4 h-4 sm:w-7 sm:h-7 rounded sm:rounded-lg object-cover bg-white shrink-0">
+                        <div id="previewAppBar" class="h-8 sm:h-12 bg-white text-slate-900 px-2 sm:px-4 flex items-center space-x-1.5 sm:space-x-3 shadow-sm transition-colors border-b border-slate-100">
+                            <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-4 h-4 sm:w-7 sm:h-7 rounded sm:rounded-lg object-cover bg-white shrink-0 border border-slate-200">
                             <span id="previewAppName" class="font-semibold text-[10px] sm:text-sm truncate">My Awesome App</span>
                         </div>
 
@@ -560,7 +556,6 @@
 
     <!-- बॉटम नेविगेशन फुटर: ऊपर गहरा हरा ऐप मेनू + पतली सफ़ेद लाइन + नीचे फ़ीकी हरी पट्टी -->
     <nav class="fixed bottom-0 inset-x-0 z-40 shadow-[0_-2px_10px_rgba(5,150,105,0.2)]">
-        <!-- मुख्य गहरा हरा ऐप मेनू -->
         <div class="bg-emerald-600 w-full">
             <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
                 <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
@@ -583,7 +578,6 @@
                 </button>
             </div>
         </div>
-        <!-- मोबाइल नेविगेशन बटन (III / O / <) के नीचे फ़ीका हरा हिस्सा -->
         <div class="nav-bar-strip w-full"></div>
     </nav>
 
@@ -631,6 +625,11 @@
         }
 
         window.onload = function() {
+            // डिफ़ॉल्ट थीम कलर हमेशा सफ़ेद रहे
+            const colorInput = document.getElementById('themeColor');
+            if (colorInput) {
+                colorInput.value = '#FFFFFF';
+            }
             updatePreview();
             loadSavedProfile();
             changeAppLanguage(currentLang);
@@ -738,6 +737,17 @@
             window.history.replaceState({ tab: 'home' }, '', '#home');
         }
 
+        // हल्के या गहरे रंग के अनुसार टेक्स्ट कलर चुनने के लिए हेल्पर
+        function isLightColor(hex) {
+            if (!hex) return true;
+            const c = hex.replace('#', '');
+            if (c.length !== 6) return true;
+            const r = parseInt(c.substr(0, 2), 16);
+            const g = parseInt(c.substr(2, 2), 16);
+            const b = parseInt(c.substr(4, 2), 16);
+            return ((r * 299) + (g * 587) + (b * 114)) / 1000 > 180;
+        }
+
         const guideTranslations = {
             hi: {
                 title: 'APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड',
@@ -748,7 +758,7 @@
                     '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और आइकन चुनें।',
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
                     '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिल्ड शुरू हो जाएगा।',
-                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> क्लिक करते ही नीचे एक बटन दिखेगा जिस पर <b>Please Wait</b> लिखा होगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके & Aab Download करे"</b> बन जाएगा—उस पर क्लिक करते ही तीनों फ़ाइलें यहीं से डाउनलोड हो जाएंगी।'
+                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> क्लिक करते ही नीचे एक बटन दिखेगा जिस पर <b>Please Wait</b> लिखा होगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके & Aab Download करे"</b> बन जाएगा—उस पर क्लिक करते ही <b>release-bundle.zip</b> फ़ोन के <b>Downloads</b> फ़ोल्डर में सेव हो जाएगी।'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -781,7 +791,7 @@
                     '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
                     '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b> to start building your app.',
-                    '<b>Step 5 (Direct Download):</b> A button showing <b>Please Wait</b> appears below once building starts. Once ready, it turns dark green and all three files (<b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) download directly from here.'
+                    '<b>Step 5 (Direct Download):</b> A button showing <b>Please Wait</b> appears below once building starts. Once ready, it turns dark green and tapping it downloads <b>release-bundle.zip</b> (containing <b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) directly to your Downloads folder.'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -791,7 +801,7 @@
                 ],
                 tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Direct Download:</b> No need to visit any external site—your APK, AAB, and Keystore download directly inside this app.',
+                    '<b>Direct Download:</b> No need to visit any external site—your APK, AAB, and Keystore download directly via the button.',
                     '<b>Easy to Use:</b> Just enter your app details and hit build.'
                 ],
                 storeTitle: 'Part 4: How to Publish on Google Play Store & Indus Appstore?',
@@ -814,7 +824,7 @@
                     '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
                     '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega।',
                     '<b>Step 4 (1-Click Build):</b> Ab bas <b>"APK & AAB Build Karein"</b> button dabayein—build shuru ho jayega।',
-                    '<b>Step 5 (Direct Download):</b> Build shuru hote hi niche ek button dikhega jispar <b>Please Wait</b> likha hoga। Tayar hote hi woh gehre hare rang mein badal kar teeno files (<b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b>) yahin se download kar dega।'
+                    '<b>Step 5 (Direct Download):</b> Build shuru hote hi niche ek button dikhega jispar <b>Please Wait</b> likha hoga। Tayar hote hi woh gehre hare rang mein badal jayega aur click karte hi <b>release-bundle.zip</b> (jisme <b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b> hain) seedhe <b>Downloads</b> folder mein save ho jayegi।'
                 ],
                 htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
                 htmlSteps: [
@@ -953,9 +963,12 @@
             document.getElementById('privacyModal').classList.add('hidden');
         }
 
+        // WhatsApp और अन्य सोशल मीडिया शेयर फ़ंक्शन (WebView + Browser दोनों के लिए)
         async function shareAppLink() {
             const appUrl = 'https://drexova.in/apk-maker/';
             const shareText = '🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं:';
+            const fullMessage = `${shareText} ${appUrl}`;
+
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -963,15 +976,28 @@
                         text: shareText,
                         url: appUrl
                     });
-                } catch (e) {}
-            } else {
-                try {
-                    await navigator.clipboard.writeText(`${shareText} ${appUrl}`);
-                    showToast('ऐप का लिंक कॉपी हो गया है!');
+                    return;
                 } catch (e) {
-                    showToast(appUrl);
+                    if (e && e.name === 'AbortError') return;
                 }
             }
+
+            // WhatsApp डायरेक्ट शेयर फॉलबैक (Android WebView में भी काम करता है)
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(fullMessage)}`;
+            const a = document.createElement('a');
+            a.href = waUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(fullMessage);
+                } catch (e) {}
+            }
+            showToast('शेयर लिंक खुल रहा है और कॉपी भी हो गया है!');
         }
 
         function toggleProfileEdit(forceState = null) {
@@ -1194,7 +1220,6 @@
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    // प्रीव्यू के लिए 512x512
                     const canvas = document.createElement('canvas');
                     canvas.width = 512;
                     canvas.height = 512;
@@ -1204,7 +1229,6 @@
                     document.getElementById('previewIcon').src = customIconBase64;
                     document.getElementById('splashPreviewIcon').src = customIconBase64;
 
-                    // GitHub Actions इनपुट लिमिट के लिए छोटा (192x192 JPEG)
                     const smallCanvas = document.createElement('canvas');
                     smallCanvas.width = 192;
                     smallCanvas.height = 192;
@@ -1223,7 +1247,7 @@
 
         function triggerSplashPreview() {
             const splash = document.getElementById('previewSplashOverlay');
-            const themeColor = document.getElementById('themeColor').value;
+            const themeColor = document.getElementById('themeColor').value || '#FFFFFF';
             const appName = document.getElementById('appName').value.trim() || 'My Awesome App';
 
             splash.style.backgroundColor = themeColor;
@@ -1240,16 +1264,35 @@
 
         function updatePreview() {
             const appName = document.getElementById('appName').value.trim() || 'My Awesome App';
-            const themeColor = document.getElementById('themeColor').value;
+            const themeColor = (document.getElementById('themeColor').value || '#FFFFFF').toUpperCase();
+            const isLight = isLightColor(themeColor);
             const iframe = document.getElementById('previewIframe');
             const notice = document.getElementById('iframeNotice');
 
             document.getElementById('previewAppName').textContent = appName;
             document.getElementById('splashPreviewName').textContent = appName;
             document.getElementById('colorHexText').textContent = themeColor;
-            document.getElementById('previewStatusBar').style.backgroundColor = themeColor;
-            document.getElementById('previewAppBar').style.backgroundColor = themeColor;
-            document.getElementById('previewSplashOverlay').style.backgroundColor = themeColor;
+
+            const statusBar = document.getElementById('previewStatusBar');
+            const appBar = document.getElementById('previewAppBar');
+            const splashOverlay = document.getElementById('previewSplashOverlay');
+            const splashSpinner = document.getElementById('splashSpinner');
+
+            statusBar.style.backgroundColor = themeColor;
+            appBar.style.backgroundColor = themeColor;
+            splashOverlay.style.backgroundColor = themeColor;
+
+            if (isLight) {
+                statusBar.style.color = '#1e293b';
+                appBar.style.color = '#0f172a';
+                splashOverlay.style.color = '#0f172a';
+                splashSpinner.className = 'w-4 h-4 sm:w-6 sm:h-6 border-2 border-slate-300 border-t-slate-800 rounded-full animate-spin mt-1';
+            } else {
+                statusBar.style.color = '#ffffff';
+                appBar.style.color = '#ffffff';
+                splashOverlay.style.color = '#ffffff';
+                splashSpinner.className = 'w-4 h-4 sm:w-6 sm:h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mt-1';
+            }
 
             if (currentMode === 'url') {
                 const url = document.getElementById('websiteUrl').value.trim();
@@ -1281,7 +1324,7 @@
         async function triggerGitHubApkBuild() {
             const appName = document.getElementById('appName').value.trim();
             const packageName = document.getElementById('packageName').value.trim() || `com.webapp.app${Date.now()}`;
-            const themeColor = document.getElementById('themeColor').value;
+            const themeColor = document.getElementById('themeColor').value || '#FFFFFF';
             const websiteUrl = document.getElementById('websiteUrl').value.trim();
             const statusBox = document.getElementById('cloudBuildStatus');
 
@@ -1381,6 +1424,7 @@
             }, 8000);
         }
 
+        // डायरेक्ट HTTPS डाउनलोड फ़ंक्शन (Android WebView / APK ऐप और Chrome दोनों के लिए)
         async function downloadLatestPlayStoreBundle() {
             const dlBtn = document.getElementById('buildBtn');
             const dlIcon = document.getElementById('downloadBtnIcon');
@@ -1404,48 +1448,18 @@
                 }
             }
 
-            dlBtn.disabled = true;
-            dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
-            dlText.textContent = 'फ़ाइलें डाउनलोड हो रही हैं...';
+            const directZipUrl = `${WORKER_URL}/download?id=${readyArtifactId}`;
 
-            try {
-                const zipRes = await fetch(`${WORKER_URL}/download?id=${readyArtifactId}`);
-                if (!zipRes.ok) throw new Error('फ़ाइल डाउनलोड करने में समस्या आई।');
+            const a = document.createElement('a');
+            a.href = directZipUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.download = 'release-bundle.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
 
-                const blob = await zipRes.blob();
-                const zip = await JSZip.loadAsync(blob);
-
-                const targetFiles = ['app-release.apk', 'app-release.aab', 'release-key.jks'];
-                let count = 0;
-
-                for (const fileName of targetFiles) {
-                    const matchKey = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(fileName));
-                    if (matchKey) {
-                        const fileBlob = await zip.files[matchKey].async('blob');
-                        const a = document.createElement('a');
-                        a.href = URL.createObjectURL(fileBlob);
-                        a.download = fileName;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        count++;
-                        await new Promise(r => setTimeout(r, 700));
-                    }
-                }
-
-                if (count > 0) {
-                    showToast('सफलता! app-release.apk, app-release.aab और release-key.jks डाउनलोड हो गई हैं।');
-                } else {
-                    throw new Error('बंडल में APK/AAB फ़ाइलें नहीं मिलीं।');
-                }
-            } catch (err) {
-                showToast(`त्रुटि: ${err.message}`, true);
-            } finally {
-                dlBtn.disabled = false;
-                dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-300 transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
-                dlIcon.className = 'fa-solid fa-download mr-2';
-                dlText.textContent = 'तैयार एपीके & Aab Download करे';
-            }
+            showToast('डाउनलोड शुरू हो गया है! ZIP फ़ाइल फ़ोन के Downloads फ़ोल्डर में सेव होगी।');
         }
     </script>
 </body>
