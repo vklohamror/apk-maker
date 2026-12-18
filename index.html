@@ -24,7 +24,8 @@
             max-width: 100%;
             position: relative;
             margin: 0;
-            padding-bottom: 3.75rem !important;
+            /* नीचे नेविगेशन बार के लिए सुरक्षित जगह */
+            padding-bottom: calc(3.75rem + max(env(safe-area-inset-bottom, 0px), 44px)) !important;
         }
         * {
             box-sizing: border-box;
@@ -51,11 +52,13 @@
         .crop-circle-mask {
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.68);
         }
+        /* हेडर को मोबाइल के टाइम/बैटरी आइकन के नीचे रखने के लिए */
         .header-safe {
-            padding-top: 0px !important;
+            padding-top: max(env(safe-area-inset-top, 0px), 36px) !important;
         }
+        /* फुटर को मोबाइल के नेविगेशन बटन के ऊपर रखने के लिए */
         .bottom-nav-safe {
-            padding-bottom: 0px !important;
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), 44px) !important;
         }
     </style>
 </head>
@@ -94,7 +97,7 @@
     <main class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3.5 sm:py-6">
         
         <!-- टोस्ट नोटिफिकेशन -->
-        <div id="toastBox" class="hidden fixed bottom-24 right-4 left-4 sm:left-auto sm:right-5 z-50 max-w-sm mx-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
+        <div id="toastBox" class="hidden fixed bottom-28 right-4 left-4 sm:left-auto sm:right-5 z-50 max-w-sm mx-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
             <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
             <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
         </div>
@@ -201,7 +204,7 @@
                 </div>
 
                 <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू -->
-                <div class="col-span-5 w-full flex flex-col items-center sticky top-20 sm:top-24">
+                <div class="col-span-5 w-full flex flex-col items-center sticky top-24 sm:top-28">
                     <div class="mb-2 sm:mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                         <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
                             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
