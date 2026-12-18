@@ -267,10 +267,10 @@
                     <div id="cloudBuildStatus" class="hidden text-xs p-3.5 rounded-xl bg-white text-emerald-900 border border-emerald-300 shadow-sm space-y-1"></div>
                 </div>
 
-                <!-- फ़ीका हरा बटन: तैयार होने पर गहरा हरा होकर सीधे APK, AAB और Keystore डाउनलोड करेगा -->
+                <!-- शुरुआत में hidden रहेगी; काले बटन पर क्लिक करने के बाद ही दिखेगी -->
                 <button type="button" id="buildBtn" onclick="downloadLatestPlayStoreBundle()" 
-                    class="w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer">
-                    <i id="downloadBtnIcon" class="fa-solid fa-clock mr-2"></i>
+                    class="hidden w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait">
+                    <i id="downloadBtnIcon" class="fa-solid fa-spinner fa-spin mr-2"></i>
                     <span id="downloadBtnText">Please Wait</span>
                 </button>
             </div>
@@ -470,12 +470,12 @@
                     <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
                 </button>
 
-                <a href="https://vklohamror.github.io/apk-maker/" target="_blank" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
+                <a href="https://drexova.in" target="_blank" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
                     <div class="flex items-center gap-3">
                         <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-globe"></i></span>
                         <div>
-                            <p class="text-xs sm:text-sm font-bold text-slate-900">Official Website (APK Maker v2.0)</p>
-                            <p class="text-[11px] text-slate-500">vklohamror.github.io/apk-maker</p>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900">Official Website (Drexova)</p>
+                            <p class="text-[11px] text-slate-500">drexova.in</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
@@ -527,7 +527,7 @@
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
                     <p><strong>App / Tool Name:</strong> APK Maker</p>
                     <p><strong>Developer:</strong> Vinod Kumar</p>
-                    <p><strong>Official Website:</strong> <a href="https://vklohamror.github.io/apk-maker/" target="_blank" class="text-emerald-600 underline">https://vklohamror.github.io/apk-maker/</a></p>
+                    <p><strong>Official Website:</strong> <a href="https://drexova.in/apk-maker/" target="_blank" class="text-emerald-600 underline">https://drexova.in/apk-maker/</a></p>
                     <p><strong>Contact Email:</strong> <a href="mailto:vklohamror@gmail.com" class="text-emerald-600 underline">vklohamror@gmail.com</a></p>
                 </div>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">1. Information Collection & Privacy-First Design</h4>
@@ -730,7 +730,7 @@
                     '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और आइकन चुनें।',
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
                     '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिल्ड शुरू हो जाएगा।',
-                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> नीचे दिया गया बटन फ़ाइल तैयार होने तक <b>Please Wait</b> दिखाएगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके और एएबी डाउनलोड करें"</b> बन जाएगा—उस पर क्लिक करते ही तीनों फ़ाइलें यहीं से डाउनलोड हो जाएंगी।'
+                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> क्लिक करते ही नीचे एक बटन दिखेगा जिस पर <b>Please Wait</b> लिखा होगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके & Aab Download करे"</b> बन जाएगा—उस पर क्लिक करते ही तीनों फ़ाइलें यहीं से डाउनलोड हो जाएंगी।'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -763,7 +763,7 @@
                     '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
                     '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b> to start building your app.',
-                    '<b>Step 5 (Direct Download):</b> While building, the button below displays <b>Please Wait</b>. Once ready, it turns dark green and all three files (<b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) download directly from here.'
+                    '<b>Step 5 (Direct Download):</b> A button showing <b>Please Wait</b> appears below once building starts. Once ready, it turns dark green and all three files (<b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) download directly from here.'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -796,7 +796,7 @@
                     '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
                     '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega।',
                     '<b>Step 4 (1-Click Build):</b> Ab bas <b>"APK & AAB Build Karein"</b> button dabayein—build shuru ho jayega।',
-                    '<b>Step 5 (Direct Download):</b> Niche wala button taiyar hone tak <b>Please Wait</b> dikhayega। Tayar hote hi woh gehre hare rang mein badal kar teeno files (<b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b>) yahin se download kar dega।'
+                    '<b>Step 5 (Direct Download):</b> Build shuru hote hi niche ek button dikhega jispar <b>Please Wait</b> likha hoga। Tayar hote hi woh gehre hare rang mein badal kar teeno files (<b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b>) yahin se download kar dega।'
                 ],
                 htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
                 htmlSteps: [
@@ -936,7 +936,7 @@
         }
 
         async function shareAppLink() {
-            const appUrl = 'https://vklohamror.github.io/apk-maker/';
+            const appUrl = 'https://drexova.in/apk-maker/';
             const shareText = '🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं:';
             if (navigator.share) {
                 try {
@@ -1313,6 +1313,8 @@
             const dlText = document.getElementById('downloadBtnText');
             const statusBox = document.getElementById('cloudBuildStatus');
 
+            // काले बटन पर क्लिक करते ही डाउनलोड बटन दिखने लगेगा (Please Wait)
+            dlBtn.classList.remove('hidden');
             dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
             dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
             dlText.textContent = 'Please Wait';
@@ -1335,7 +1337,7 @@
 
                         dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-300 transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
                         dlIcon.className = 'fa-solid fa-download mr-2';
-                        dlText.textContent = 'तैयार एपीके और एएबी डाउनलोड करें';
+                        dlText.textContent = 'तैयार एपीके & Aab Download करे';
 
                         statusBox.classList.remove('hidden');
                         statusBox.innerHTML = `<p class="font-bold text-emerald-700">🎉 आपकी app-release.apk, app-release.aab और release-key.jks तैयार हैं! नीचे गहरे हरे बटन पर क्लिक करके डाउनलोड करें।</p>`;
@@ -1414,7 +1416,7 @@
                 dlBtn.disabled = false;
                 dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-300 transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
                 dlIcon.className = 'fa-solid fa-download mr-2';
-                dlText.textContent = 'तैयार एपीके और एएबी डाउनलोड करें';
+                dlText.textContent = 'तैयार एपीके & Aab Download करे';
             }
         }
     </script>
