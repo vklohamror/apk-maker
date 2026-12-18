@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#047857">
+    <meta name="theme-color" content="#34d399">
     <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,8 +24,8 @@
             max-width: 100%;
             position: relative;
             margin: 0;
-            /* नीचे नेविगेशन बार के लिए सुरक्षित जगह */
-            padding-bottom: calc(3.75rem + max(env(safe-area-inset-bottom, 0px), 44px)) !important;
+            /* नीचे ऐप मेनू (54px) + पतली सफ़ेद लाइन (1px) + नेविगेशन बार के लिए सुरक्षित जगह */
+            padding-bottom: calc(3.6rem + max(env(safe-area-inset-bottom, 0px), 44px)) !important;
         }
         * {
             box-sizing: border-box;
@@ -52,44 +52,54 @@
         .crop-circle-mask {
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.68);
         }
-        /* हेडर को मोबाइल के टाइम/बैटरी आइकन के नीचे रखने के लिए */
-        .header-safe {
-            padding-top: max(env(safe-area-inset-top, 0px), 36px) !important;
+        /* ऊपर की फ़ीकी हरी पट्टी (बैटरी/टावर/टाइम के नीचे) */
+        .status-bar-strip {
+            height: max(env(safe-area-inset-top, 0px), 36px);
+            background-color: #34d399; /* फ़ीका हरा */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
-        /* फुटर को मोबाइल के नेविगेशन बटन के ऊपर रखने के लिए */
-        .bottom-nav-safe {
-            padding-bottom: max(env(safe-area-inset-bottom, 0px), 44px) !important;
+        /* नीचे की फ़ीकी हरी पट्टी (नेविगेशन बटन के नीचे) */
+        .nav-bar-strip {
+            height: max(env(safe-area-inset-bottom, 0px), 44px);
+            background-color: #34d399; /* फ़ीका हरा */
+            border-top: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर -->
-    <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-md header-safe">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 56px;">
-            <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
-                <option value="hi">हिंदी</option>
-                <option value="en">English</option>
-                <option value="hg">Hinglish</option>
-            </select>
-            <div class="flex items-center justify-center space-x-2 min-w-0">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
-                    <i class="fa-brands fa-android text-lg sm:text-xl"></i>
+    <!-- हेडर रैपर: ऊपर फ़ीकी हरी पट्टी + पतली सफ़ेद लाइन + नीचे गहरा हरा हेडर -->
+    <header class="sticky top-0 z-30 shadow-md">
+        <!-- बैटरी, टावर व टाइम के नीचे फ़ीका हरा हिस्सा -->
+        <div class="status-bar-strip w-full"></div>
+
+        <!-- मुख्य गहरा हरा हेडर -->
+        <div class="bg-emerald-600 text-white w-full">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 56px;">
+                <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
+                    <option value="hi">हिंदी</option>
+                    <option value="en">English</option>
+                    <option value="hg">Hinglish</option>
+                </select>
+                <div class="flex items-center justify-center space-x-2 min-w-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
+                        <i class="fa-brands fa-android text-lg sm:text-xl"></i>
+                    </div>
+                    <div class="text-left min-w-0">
+                        <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
+                        <p id="headerSubTitle" class="text-[10px] sm:text-xs text-emerald-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
+                    </div>
                 </div>
-                <div class="text-left min-w-0">
-                    <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
-                    <p id="headerSubTitle" class="text-[10px] sm:text-xs text-emerald-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
-                </div>
+                <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700/80 hover:bg-emerald-800 text-white border border-emerald-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                </button>
             </div>
-            <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700/80 hover:bg-emerald-800 text-white border border-emerald-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="18" cy="5" r="3"/>
-                    <circle cx="6" cy="12" r="3"/>
-                    <circle cx="18" cy="19" r="3"/>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                </svg>
-            </button>
         </div>
     </header>
 
@@ -204,7 +214,7 @@
                 </div>
 
                 <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू -->
-                <div class="col-span-5 w-full flex flex-col items-center sticky top-24 sm:top-28">
+                <div class="col-span-5 w-full flex flex-col items-center sticky top-28 sm:top-32">
                     <div class="mb-2 sm:mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                         <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
                             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
@@ -548,28 +558,33 @@
         </div>
     </div>
 
-    <!-- बॉटम नेविगेशन फुटर -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-emerald-600 border-t border-emerald-700 shadow-[0_-2px_10px_rgba(5,150,105,0.2)] bottom-nav-safe">
-        <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
-            <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
-                <span id="navPillHome" class="px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition">
-                    <i class="fa-solid fa-house text-xs sm:text-sm"></i>
-                </span>
-                <span id="navLabelHome" class="text-[11px] leading-none">होम</span>
-            </button>
-            <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
-                <span id="navPillGuide" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-book-open text-xs sm:text-sm"></i>
-                </span>
-                <span id="navLabelGuide" class="text-[11px] leading-none">गाइड</span>
-            </button>
-            <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
-                <span id="navPillProfile" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-circle-user text-xs sm:text-sm"></i>
-                </span>
-                <span id="navLabelProfile" class="text-[11px] leading-none">प्रोफ़ाइल</span>
-            </button>
+    <!-- बॉटम नेविगेशन फुटर: ऊपर गहरा हरा ऐप मेनू + पतली सफ़ेद लाइन + नीचे फ़ीकी हरी पट्टी -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 shadow-[0_-2px_10px_rgba(5,150,105,0.2)]">
+        <!-- मुख्य गहरा हरा ऐप मेनू -->
+        <div class="bg-emerald-600 w-full">
+            <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
+                <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
+                    <span id="navPillHome" class="px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition">
+                        <i class="fa-solid fa-house text-xs sm:text-sm"></i>
+                    </span>
+                    <span id="navLabelHome" class="text-[11px] leading-none">होम</span>
+                </button>
+                <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                    <span id="navPillGuide" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
+                        <i class="fa-solid fa-book-open text-xs sm:text-sm"></i>
+                    </span>
+                    <span id="navLabelGuide" class="text-[11px] leading-none">गाइड</span>
+                </button>
+                <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                    <span id="navPillProfile" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
+                        <i class="fa-solid fa-circle-user text-xs sm:text-sm"></i>
+                    </span>
+                    <span id="navLabelProfile" class="text-[11px] leading-none">प्रोफ़ाइल</span>
+                </button>
+            </div>
         </div>
+        <!-- मोबाइल नेविगेशन बटन (III / O / <) के नीचे फ़ीका हरा हिस्सा -->
+        <div class="nav-bar-strip w-full"></div>
     </nav>
 
     <script>
@@ -1327,7 +1342,6 @@
             const dlText = document.getElementById('downloadBtnText');
             const statusBox = document.getElementById('cloudBuildStatus');
 
-            // काले बटन पर क्लिक करते ही डाउनलोड बटन दिखने लगेगा (Please Wait)
             dlBtn.classList.remove('hidden');
             dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
             dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
