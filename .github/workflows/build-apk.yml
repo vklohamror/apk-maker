@@ -112,6 +112,12 @@ jobs:
         if: ${{ inputs.has_custom_icon == 'true' && inputs.icon_base64 != '' }}
         run: |
           echo "${{ inputs.icon_base64 }}" | tr -d '\n\r ' | base64 -d > custom_icon.jpg
+          if command -v convert >/dev/null 2>&1; then
+            convert custom_icon.jpg custom_icon.png
+          else
+            sudo apt-get update && sudo apt-get install -y imagemagick
+            convert custom_icon.jpg custom_icon.png
+          fi
           for dir in \
             android/app/src/main/res/mipmap-mdpi \
             android/app/src/main/res/mipmap-hdpi \
@@ -119,9 +125,9 @@ jobs:
             android/app/src/main/res/mipmap-xxhdpi \
             android/app/src/main/res/mipmap-xxxhdpi; do
             mkdir -p "$dir"
-            cp custom_icon.jpg "$dir/ic_launcher.png"
-            cp custom_icon.jpg "$dir/ic_launcher_round.png"
-            cp custom_icon.jpg "$dir/ic_launcher_foreground.png"
+            cp custom_icon.png "$dir/ic_launcher.png"
+            cp custom_icon.png "$dir/ic_launcher_round.png"
+            cp custom_icon.png "$dir/ic_launcher_foreground.png"
           done
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
 
