@@ -138,7 +138,7 @@ jobs:
 
       - name: Generate Release Keystore
         run: |
-          keytool -genkey -v -keystore android/app/release-key.jks \
+          keytool -genkey -v -keystore "${{ github.workspace }}/android/app/release-key.jks" \
             -alias release -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android123 -keypass android123 \
             -dname "CN=${{ inputs.app_name }}, OU=Mobile, O=Drexova, L=India, S=HR, C=IN"
@@ -148,7 +148,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease \
-            -Pandroid.injected.signing.store.file=release-key.jks \
+            -Pandroid.injected.signing.store.file="${{ github.workspace }}/android/app/release-key.jks" \
             -Pandroid.injected.signing.store.password=android123 \
             -Pandroid.injected.signing.key.alias=release \
             -Pandroid.injected.signing.key.password=android123
