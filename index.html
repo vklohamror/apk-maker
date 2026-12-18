@@ -1176,16 +1176,26 @@
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
+                    // प्रीव्यू के लिए 512x512
                     const canvas = document.createElement('canvas');
                     canvas.width = 512;
                     canvas.height = 512;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, 512, 512);
-
                     customIconBase64 = canvas.toDataURL('image/png');
-                    optimizedIconBase64Raw = customIconBase64.split(',')[1];
                     document.getElementById('previewIcon').src = customIconBase64;
                     document.getElementById('splashPreviewIcon').src = customIconBase64;
+
+                    // GitHub Actions इनपुट लिमिट के लिए छोटा (192x192 JPEG)
+                    const smallCanvas = document.createElement('canvas');
+                    smallCanvas.width = 192;
+                    smallCanvas.height = 192;
+                    const sCtx = smallCanvas.getContext('2d');
+                    sCtx.fillStyle = '#FFFFFF';
+                    sCtx.fillRect(0, 0, 192, 192);
+                    sCtx.drawImage(img, 0, 0, 192, 192);
+                    optimizedIconBase64Raw = smallCanvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+
                     showToast('ऐप आइकन प्रीव्यू में सेट हो गया है!');
                 };
                 img.src = e.target.result;
@@ -1278,7 +1288,8 @@
                         app_name: appName,
                         website_url: websiteUrl || 'https://drexova.in/apk-maker/',
                         package_name: packageName,
-                        theme_color: themeColor
+                        theme_color: themeColor,
+                        icon_base64: optimizedIconBase64Raw || ""
                     })
                 });
 
