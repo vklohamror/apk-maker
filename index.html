@@ -61,10 +61,9 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर (Status Bar के साथ एकसार) -->
+    <!-- स्लीक और प्रोफेशनल सॉलिड हरा हेडर -->
     <header class="bg-emerald-600 text-white border-b border-emerald-700 sticky top-0 z-30 shadow-md header-safe">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 56px;">
-            <!-- भाषा स्विचर (हिंदी / EN / Hinglish) -->
             <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
                 <option value="hi">हिंदी</option>
                 <option value="en">English</option>
@@ -79,7 +78,6 @@
                     <p id="headerSubTitle" class="text-[10px] sm:text-xs text-emerald-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
                 </div>
             </div>
-            <!-- हेडर Share आइकन बटन -->
             <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700/80 hover:bg-emerald-800 text-white border border-emerald-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
@@ -105,7 +103,7 @@
         <section id="pageHome" class="space-y-5 sm:space-y-6">
             <div class="grid grid-cols-12 gap-2.5 sm:gap-6 lg:gap-8 items-start">
                 
-                <!-- बायाँ कॉलम: फॉर्म (7 Columns हमेशा बाईं तरफ) -->
+                <!-- बायाँ कॉलम: फॉर्म -->
                 <div class="col-span-7 w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
                     
                     <!-- स्टेप 1 -->
@@ -162,7 +160,7 @@
                         </div>
                     </div>
 
-                    <!-- स्टेप 2: ऐप का नाम, पैकेज और लोगो -->
+                    <!-- स्टेप 2 -->
                     <div class="pt-3.5 sm:pt-5 border-t border-slate-100">
                         <h2 class="text-xs sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
                             <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-[11px] sm:text-sm flex items-center justify-center mr-1.5 sm:mr-2.5 font-bold shrink-0">2</span>
@@ -202,7 +200,7 @@
 
                 </div>
 
-                <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू (5 Columns हमेशा दाईं तरफ) -->
+                <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू -->
                 <div class="col-span-5 w-full flex flex-col items-center sticky top-20 sm:top-24">
                     <div class="mb-2 sm:mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                         <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
@@ -216,7 +214,6 @@
 
                     <div class="phone-frame w-full max-w-[165px] sm:max-w-[280px] lg:max-w-[300px] h-[340px] sm:h-[540px] lg:h-[580px] bg-white rounded-[24px] sm:rounded-[36px] overflow-hidden flex flex-col relative">
                         
-                        <!-- लाइव Splash Screen ओवरले -->
                         <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-emerald-600 text-white flex flex-col items-center justify-center p-3 sm:p-6 text-center transition-opacity duration-500">
                             <div class="w-12 h-12 sm:w-22 sm:h-22 bg-white rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-2xl mb-2.5 sm:mb-4 flex items-center justify-center animate-bounce">
                                 <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-xl sm:rounded-2xl object-cover">
@@ -256,22 +253,29 @@
 
             </div>
 
-            <!-- स्टेप 3: बिना टोकन वाला ऑटोमेटेड APK & AAB बिल्डर (Cloudflare Worker Connected) -->
+            <!-- स्टेप 3: Play Store .AAB व .APK 1-Click Build और डायरेक्ट डाउनलोड बटन -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-3.5">
                 <div class="bg-emerald-50/85 border border-emerald-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
                     <div class="flex items-center space-x-2">
                         <i class="fa-brands fa-google-play text-emerald-700 text-base sm:text-lg"></i>
                         <span class="text-sm sm:text-base font-bold text-slate-900">Play Store .AAB व .APK बनाएं (1-Click Build)</span>
                     </div>
-                    <p class="text-xs text-slate-600">किसी GitHub Token की ज़रूरत नहीं है! ऊपर अपनी जानकारी भरें और सीधे <b>APK & AAB</b> जनरेट करें।</p>
+                    <p class="text-xs text-slate-600">ऊपर अपनी जानकारी भरें और सीधे <b>APK & AAB</b> जनरेट करें।</p>
                     <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-3.5 sm:py-4 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center justify-center">
                         <i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> <span>APK & AAB बिल्ड करें</span>
                     </button>
-                    <div id="cloudBuildStatus" class="hidden text-xs p-3.5 rounded-xl bg-white text-emerald-900 border border-emerald-300 shadow-sm space-y-2"></div>
+                    <div id="cloudBuildStatus" class="hidden text-xs p-3.5 rounded-xl bg-white text-emerald-900 border border-emerald-300 shadow-sm space-y-1"></div>
                 </div>
+
+                <!-- फ़ीका हरा बटन: तैयार होने पर गहरा हरा होकर सीधे APK, AAB और Keystore डाउनलोड करेगा -->
+                <button type="button" id="buildBtn" onclick="downloadLatestPlayStoreBundle()" 
+                    class="w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer">
+                    <i id="downloadBtnIcon" class="fa-solid fa-clock mr-2"></i>
+                    <span id="downloadBtnText">Please Wait</span>
+                </button>
             </div>
 
-            <!-- होम पेज के नीचे फीचर कार्ड्स -->
+            <!-- फीचर कार्ड्स -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-1">
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs flex sm:block items-start gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 sm:mb-2.5">
@@ -303,7 +307,7 @@
             </div>
         </section>
 
-        <!-- ==================== पेज 2: गाइड (STEP-BY-STEP GUIDE) ==================== -->
+        <!-- ==================== पेज 2: गाइड ==================== -->
         <section id="pageGuide" class="hidden max-w-4xl mx-auto space-y-5">
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
@@ -324,7 +328,7 @@
             </div>
         </section>
 
-        <!-- ==================== पेज 3: प्रोफ़ाइल (PROFILE) ==================== -->
+        <!-- ==================== पेज 3: प्रोफ़ाइल ==================== -->
         <section id="pageProfile" class="hidden max-w-2xl mx-auto space-y-4">
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="h-28 sm:h-32 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
@@ -349,7 +353,6 @@
                         </div>
                     </div>
 
-                    <!-- व्यू मोड -->
                     <div id="profileViewMode" class="text-center space-y-4">
                         <div>
                             <h2 id="displayProfileName" class="text-xl sm:text-2xl font-bold text-slate-900">Your Name</h2>
@@ -373,7 +376,6 @@
                         </div>
                     </div>
 
-                    <!-- एडिट मोड -->
                     <form id="profileEditMode" onsubmit="saveProfileChanges(event)" class="hidden space-y-3.5 max-w-lg mx-auto mt-2">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -410,7 +412,6 @@
                 </div>
             </div>
 
-            <!-- डेवलपर डैशबोर्ड बैज कार्ड्स -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
                 <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
                     <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1.5">
@@ -435,7 +436,6 @@
                 </div>
             </div>
 
-            <!-- त्वरित विकल्प और ऐप जानकारी मेनू -->
             <div class="bg-white border border-slate-200 rounded-3xl divide-y divide-slate-100 overflow-hidden shadow-xs">
                 <button type="button" onclick="switchBottomTab('home')" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
                     <div class="flex items-center gap-3">
@@ -513,7 +513,7 @@
         </div>
     </div>
 
-    <!-- इन-बिल्ट Privacy Policy मोडल -->
+    <!-- Privacy Policy मोडल -->
     <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="px-5 py-4 bg-emerald-600 text-white flex items-center justify-between shrink-0">
@@ -531,9 +531,9 @@
                     <p><strong>Contact Email:</strong> <a href="mailto:vklohamror@gmail.com" class="text-emerald-600 underline">vklohamror@gmail.com</a></p>
                 </div>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">1. Information Collection & Privacy-First Design</h4>
-                <p><strong>Vinod Kumar</strong> built <strong>APK Maker</strong> as a client-side utility to convert websites and HTML files into Android packages (<code>.APK</code> & <code>.AAB</code>). We do not store your personal files, website URLs, HTML code, or tokens on any external database.</p>
+                <p><strong>Vinod Kumar</strong> built <strong>APK Maker</strong> as a client-side utility to convert websites and HTML files into Android packages (<code>.APK</code> & <code>.AAB</code>). We do not store your personal files, website URLs, or HTML code on any external database.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">2. Secure Automated Cloud Build</h4>
-                <p>Build requests are securely processed through our serverless middleware (Cloudflare Worker) to trigger automated Android builds without exposing sensitive developer tokens.</p>
+                <p>Build requests are securely processed through our serverless middleware (Cloudflare Worker) to trigger automated Android builds.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">3. Local Profile Storage</h4>
                 <p>Profile details (Name, Username, Gmail, Mobile Number, Bio, and Avatar) are saved locally in your own browser storage (<code>localStorage</code>) for your convenience.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">4. Contact Developer</h4>
@@ -545,7 +545,7 @@
         </div>
     </div>
 
-    <!-- स्लीक प्रोफेशनल बॉटम नेविगेशन फुटर (3 मेन्यू: होम, गाइड, प्रोफ़ाइल) -->
+    <!-- बॉटम नेविगेशन फुटर -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-emerald-600 border-t border-emerald-700 shadow-[0_-2px_10px_rgba(5,150,105,0.2)] bottom-nav-safe">
         <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
             <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
@@ -570,8 +570,9 @@
     </nav>
 
     <script>
-        // आपका लाइव Cloudflare Worker URL
         const WORKER_URL = "https://apkmaker-api.vklohamror.workers.dev";
+        let buildPollTimer = null;
+        let readyArtifactId = null;
 
         let currentMode = 'url';
         let currentLang = localStorage.getItem('apkMakerLang') || 'hi';
@@ -728,7 +729,8 @@
                     '<b>स्टेप 1 (सोर्स चुनें):</b> होम पेज पर <b>"URL"</b> टैब चुनें और अपनी लाइव वेबसाइट का पूरा लिंक डालें (जैसे: <code>https://yourwebsite.com</code>)।',
                     '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और आइकन चुनें।',
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
-                    '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिना किसी GitHub Token के आपका बिल्ड शुरू हो जाएगा।'
+                    '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिल्ड शुरू हो जाएगा।',
+                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> नीचे दिया गया बटन फ़ाइल तैयार होने तक <b>Please Wait</b> दिखाएगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके और एएबी डाउनलोड करें"</b> बन जाएगा—उस पर क्लिक करते ही तीनों फ़ाइलें यहीं से डाउनलोड हो जाएंगी।'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -736,10 +738,10 @@
                     '<b>स्टेप 2 (फाइल अपलोड या कोड पेस्ट करें):</b> अपनी <code>index.html</code> फाइल अपलोड करें या सीधे बॉक्स में अपना HTML, CSS और JavaScript कोड पेस्ट करें।',
                     '<b>स्टेप 3 (लाइव प्रीव्यू देखें):</b> दाईं तरफ बने मोबाइल फ्रेम में तुरंत चेक करें कि आपका HTML ऐप मोबाइल स्क्रीन पर सही काम कर रहा है या नहीं।'
                 ],
-                tokenTitle: 'भाग 3: कोई Token ज़रूरी नहीं',
+                tokenTitle: 'भाग 3: पूरी तरह ऑटोमेटेड प्रोसेस',
                 tokenSteps: [
-                    '<b>पूरी तरह ऑटोमेटेड:</b> हमारा सर्वर (Cloudflare Worker) आपके लिए अपने आप सुरक्षित बिल्ड शुरू कर देता है।',
-                    '<b>सीधे इस्तेमाल करें:</b> बस अपना App Name, URL और थीम चुनकर एक क्लिक में बिल्ड शुरू करें।'
+                    '<b>सीधा डाउनलोड:</b> किसी बाहरी वेबसाइट पर जाने की ज़रूरत नहीं है—आपकी तीनों फ़ाइलें यहीं से डाउनलोड हो जाती हैं।',
+                    '<b>आसान उपयोग:</b> बस अपना App Name, URL और थीम चुनकर एक क्लिक में बिल्ड शुरू करें।'
                 ],
                 storeTitle: 'भाग 4: Google Play Store और Indus Appstore पर पब्लिश कैसे करें?',
                 storeSteps: [
@@ -760,7 +762,8 @@
                     '<b>Step 1 (Select Source):</b> On the Home tab, select <b>"URL"</b> and enter your live website link (e.g., <code>https://yourwebsite.com</code>).',
                     '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
-                    '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b>—no GitHub Token required!'
+                    '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b> to start building your app.',
+                    '<b>Step 5 (Direct Download):</b> While building, the button below displays <b>Please Wait</b>. Once ready, it turns dark green and all three files (<b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) download directly from here.'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -768,9 +771,9 @@
                     '<b>Step 2 (Upload or Paste Code):</b> Upload your <code>.html</code> file or paste your complete HTML/CSS/JS code directly into the editor.',
                     '<b>Step 3 (Live Mobile Preview):</b> Check the interactive phone preview on the right to verify layout and button actions.'
                 ],
-                tokenTitle: 'Part 3: No Token Needed',
+                tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Fully Automated:</b> Our secure backend (Cloudflare Worker) handles the build trigger for you automatically.',
+                    '<b>Direct Download:</b> No need to visit any external site—your APK, AAB, and Keystore download directly inside this app.',
                     '<b>Easy to Use:</b> Just enter your app details and hit build.'
                 ],
                 storeTitle: 'Part 4: How to Publish on Google Play Store & Indus Appstore?',
@@ -792,7 +795,8 @@
                     '<b>Step 1 (Source Chunein):</b> Home page par <b>"URL"</b> tab chunein aur apni website ka link daalein (jaise <code>https://yourwebsite.com</code>).',
                     '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
                     '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega।',
-                    '<b>Step 4 (1-Click Build):</b> Ab bas <b>"APK & AAB Build Karein"</b> button dabayein—bina kisi GitHub Token ke build shuru ho jayega।'
+                    '<b>Step 4 (1-Click Build):</b> Ab bas <b>"APK & AAB Build Karein"</b> button dabayein—build shuru ho jayega।',
+                    '<b>Step 5 (Direct Download):</b> Niche wala button taiyar hone tak <b>Please Wait</b> dikhayega। Tayar hote hi woh gehre hare rang mein badal kar teeno files (<b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b>) yahin se download kar dega।'
                 ],
                 htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
                 htmlSteps: [
@@ -800,9 +804,9 @@
                     '<b>Step 2 (File Upload ya Code):</b> Apni <code>index.html</code> file upload karein ya box mein apna HTML/CSS/JS code paste karein.',
                     '<b>Step 3 (Live Preview):</b> Right side ke mobile frame mein check karein ki aapka HTML app sahi chal raha hai ya nahi.'
                 ],
-                tokenTitle: 'Part 3: Koi Token Zaroori Nahi',
+                tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Fully Automated:</b> Hamara Cloudflare Worker backend aapke liye bina token ke build trigger kar deta hai.',
+                    '<b>Seedha Download:</b> Kisi external website par jaane ki zaroorat nahi—sabhi files yahin se download hoti hain.',
                     '<b>1-Click Setup:</b> Bas App Name, URL aur Color select karein.'
                 ],
                 storeTitle: 'Part 4: Google Play Store aur Indus Appstore par Publish kaise karein?',
@@ -1245,7 +1249,7 @@
             }
         }
 
-        // Cloudflare Worker के ज़रिए बिना टोकन वाला APK & AAB बिल्ड ट्रिगर
+        // Cloudflare Worker के ज़रिए बिल्ड और डायरेक्ट डाउनलोड लॉजिक
         async function triggerGitHubApkBuild() {
             const appName = document.getElementById('appName').value.trim();
             const packageName = document.getElementById('packageName').value.trim() || `com.webapp.app${Date.now()}`;
@@ -1269,13 +1273,10 @@
             try {
                 const response = await fetch(WORKER_URL, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         app_name: appName,
                         website_url: websiteUrl || 'https://drexova.in/apk-maker/',
-                        logo_url: '',
                         package_name: packageName,
                         theme_color: themeColor
                     })
@@ -1284,17 +1285,16 @@
                 const result = await response.json();
 
                 if (response.ok && result.success) {
+                    readyArtifactId = null;
                     statusBox.classList.remove('hidden');
                     statusBox.innerHTML = `
-                        <p class="font-bold text-emerald-700">🎉 ${result.message || 'APK और AAB बिल्ड शुरू हो गया है!'}</p>
-                        <p class="text-slate-600">लगभग 2–3 मिनट में GitHub Actions पर आपकी <b>.APK</b> और <b>.AAB</b> फ़ाइलें तैयार हो जाएंगी।</p>
-                        <a href="https://github.com/vklohamror/apk-maker/actions" target="_blank" class="inline-flex items-center gap-1.5 mt-1 text-xs font-bold text-emerald-700 underline">
-                            <i class="fa-brands fa-github"></i> बिल्ड स्टेटस देखें (GitHub Actions)
-                        </a>
+                        <p class="font-bold text-emerald-700">🎉 Build shuru ho gaya hai!</p>
+                        <p class="text-slate-600">लगभग 2–3 मिनट में आपकी <b>.APK</b>, <b>.AAB</b> और <b>release-key.jks</b> फ़ाइलें तैयार होकर नीचे वाले हरे बटन से डाउनलोड हो जाएंगी।</p>
                     `;
-                    showToast('बिल्ड सफलतापूर्वक शुरू हो गया है!');
+                    showToast('बिल्ड शुरू हो गया है! कृपया प्रतीक्षा करें।');
+                    startPollingBuildStatus();
                 } else {
-                    throw new Error(result.error || result.details || 'बिल्ड शुरू नहीं हो सका।');
+                    throw new Error(`${result.error || 'Error'} - ${result.details || 'बिल्ड शुरू नहीं हो सका।'}`);
                 }
             } catch (err) {
                 statusBox.classList.remove('hidden');
@@ -1303,6 +1303,118 @@
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> <span>APK & AAB बिल्ड करें</span>';
+            }
+        }
+
+        function startPollingBuildStatus() {
+            if (buildPollTimer) clearInterval(buildPollTimer);
+            const dlBtn = document.getElementById('buildBtn');
+            const dlIcon = document.getElementById('downloadBtnIcon');
+            const dlText = document.getElementById('downloadBtnText');
+            const statusBox = document.getElementById('cloudBuildStatus');
+
+            dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
+            dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
+            dlText.textContent = 'Please Wait';
+
+            let attempts = 0;
+            buildPollTimer = setInterval(async () => {
+                attempts++;
+                if (attempts > 45) {
+                    clearInterval(buildPollTimer);
+                    return;
+                }
+                try {
+                    const res = await fetch(`${WORKER_URL}/status`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+
+                    if (data.status === 'completed' && data.conclusion === 'success' && data.artifact_id) {
+                        clearInterval(buildPollTimer);
+                        readyArtifactId = data.artifact_id;
+
+                        dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-300 transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                        dlIcon.className = 'fa-solid fa-download mr-2';
+                        dlText.textContent = 'तैयार एपीके और एएबी डाउनलोड करें';
+
+                        statusBox.classList.remove('hidden');
+                        statusBox.innerHTML = `<p class="font-bold text-emerald-700">🎉 आपकी app-release.apk, app-release.aab और release-key.jks तैयार हैं! नीचे गहरे हरे बटन पर क्लिक करके डाउनलोड करें।</p>`;
+                        showToast('आपकी फ़ाइलें तैयार हैं! अब डाउनलोड करें।');
+                    } else if (data.status === 'completed' && data.conclusion !== 'success') {
+                        clearInterval(buildPollTimer);
+                        statusBox.innerHTML = `<p class="font-bold text-rose-600">❌ बिल्ड में कोई समस्या आई। कृपया पुनः प्रयास करें।</p>`;
+                        dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                        dlIcon.className = 'fa-solid fa-clock mr-2';
+                        dlText.textContent = 'Please Wait';
+                    }
+                } catch (e) {}
+            }, 8000);
+        }
+
+        async function downloadLatestPlayStoreBundle() {
+            const dlBtn = document.getElementById('buildBtn');
+            const dlIcon = document.getElementById('downloadBtnIcon');
+            const dlText = document.getElementById('downloadBtnText');
+
+            if (!readyArtifactId) {
+                try {
+                    const checkRes = await fetch(`${WORKER_URL}/status`);
+                    const checkData = await checkRes.json();
+                    if (checkData.status === 'completed' && checkData.conclusion === 'success' && checkData.artifact_id) {
+                        readyArtifactId = checkData.artifact_id;
+                    } else {
+                        dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
+                        dlText.textContent = 'Please Wait';
+                        showToast('फ़ाइलें अभी बन रही हैं — Please Wait...', true);
+                        return;
+                    }
+                } catch (e) {
+                    showToast('Please Wait...', true);
+                    return;
+                }
+            }
+
+            dlBtn.disabled = true;
+            dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
+            dlText.textContent = 'फ़ाइलें डाउनलोड हो रही हैं...';
+
+            try {
+                const zipRes = await fetch(`${WORKER_URL}/download?id=${readyArtifactId}`);
+                if (!zipRes.ok) throw new Error('फ़ाइल डाउनलोड करने में समस्या आई।');
+
+                const blob = await zipRes.blob();
+                const zip = await JSZip.loadAsync(blob);
+
+                const targetFiles = ['app-release.apk', 'app-release.aab', 'release-key.jks'];
+                let count = 0;
+
+                for (const fileName of targetFiles) {
+                    const matchKey = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(fileName));
+                    if (matchKey) {
+                        const fileBlob = await zip.files[matchKey].async('blob');
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(fileBlob);
+                        a.download = fileName;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        count++;
+                        await new Promise(r => setTimeout(r, 700));
+                    }
+                }
+
+                if (count > 0) {
+                    showToast('सफलता! app-release.apk, app-release.aab और release-key.jks डाउनलोड हो गई हैं।');
+                } else {
+                    throw new Error('बंडल में APK/AAB फ़ाइलें नहीं मिलीं।');
+                }
+            } catch (err) {
+                showToast(`त्रुटि: ${err.message}`, true);
+            } finally {
+                dlBtn.disabled = false;
+                dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-300 transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                dlIcon.className = 'fa-solid fa-download mr-2';
+                dlText.textContent = 'तैयार एपीके और एएबी डाउनलोड करें';
             }
         }
     </script>
