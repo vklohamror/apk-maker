@@ -49,7 +49,7 @@
         .crop-circle-mask {
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.68);
         }
-        /* हेडर को और नीचे करने के लिए ऊपर की फ़ीकी हरी पट्टी बढ़ाकर 50px की गई है */
+        /* हेडर को और नीचे करने के लिए ऊपर की फ़ीकी हरी पट्टी 50px की रखी गई है */
         .status-bar-strip {
             height: max(env(safe-area-inset-top, 0px), 50px);
             background-color: #34d399; /* फ़ीका हरा */
@@ -625,7 +625,6 @@
         }
 
         window.onload = function() {
-            // डिफ़ॉल्ट थीम कलर हमेशा सफ़ेद रहे
             const colorInput = document.getElementById('themeColor');
             if (colorInput) {
                 colorInput.value = '#FFFFFF';
@@ -737,7 +736,6 @@
             window.history.replaceState({ tab: 'home' }, '', '#home');
         }
 
-        // हल्के या गहरे रंग के अनुसार टेक्स्ट कलर चुनने के लिए हेल्पर
         function isLightColor(hex) {
             if (!hex) return true;
             const c = hex.replace('#', '');
@@ -963,7 +961,7 @@
             document.getElementById('privacyModal').classList.add('hidden');
         }
 
-        // WhatsApp और अन्य सोशल मीडिया शेयर फ़ंक्शन (WebView + Browser दोनों के लिए)
+        // WhatsApp और अन्य सोशल मीडिया शेयर फ़ंक्शन
         async function shareAppLink() {
             const appUrl = 'https://drexova.in/apk-maker/';
             const shareText = '🚀 बिना कोडिंग के अपनी Website या HTML से Play Store-ready Android App (.APK & .AAB) बनाएं! अभी आज़माएं:';
@@ -982,7 +980,6 @@
                 }
             }
 
-            // WhatsApp डायरेक्ट शेयर फॉलबैक (Android WebView में भी काम करता है)
             const waUrl = `https://wa.me/?text=${encodeURIComponent(fullMessage)}`;
             const a = document.createElement('a');
             a.href = waUrl;
@@ -1320,12 +1317,13 @@
             }
         }
 
-        // Cloudflare Worker के ज़रिए बिल्ड और डायरेक्ट डाउनलोड लॉजिक
+        // Cloudflare Worker के ज़रिए URL + HTML दोनों मोड में बिल्ड भेजने का फिक्स
         async function triggerGitHubApkBuild() {
             const appName = document.getElementById('appName').value.trim();
             const packageName = document.getElementById('packageName').value.trim() || `com.webapp.app${Date.now()}`;
             const themeColor = document.getElementById('themeColor').value || '#FFFFFF';
             const websiteUrl = document.getElementById('websiteUrl').value.trim();
+            const htmlCode = document.getElementById('htmlCodeInput').value.trim();
             const statusBox = document.getElementById('cloudBuildStatus');
 
             if (!appName) {
@@ -1335,6 +1333,21 @@
             if (currentMode === 'url' && !websiteUrl.startsWith('http')) {
                 showToast('कृपया http:// या https:// के साथ सही वेबसाइट लिंक डालें!', true);
                 return;
+            }
+            if (currentMode === 'html' && !htmlCode) {
+                showToast('कृपया HTML फ़ाइल अपलोड करें या HTML कोड पेस्ट करें!', true);
+                return;
+            }
+
+            // हिंदी/यूनिकोड सुरक्षित Base64 एन्कोडिंग
+            let htmlBase64 = "";
+            if (currentMode === 'html') {
+                const bytes = new TextEncoder().encode(htmlCode);
+                let binary = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                htmlBase64 = btoa(binary);
             }
 
             const btn = document.getElementById('cloudBuildBtn');
@@ -1347,7 +1360,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         app_name: appName,
-                        website_url: websiteUrl || 'https://drexova.in/apk-maker/',
+                        mode: currentMode,
+                        website_url: currentMode === 'url' ? websiteUrl : "",
+                        html_base64: htmlBase64,
                         package_name: packageName,
                         theme_color: themeColor,
                         icon_base64: optimizedIconBase64Raw || ""
