@@ -3,6 +3,10 @@ name: Build Android APK & AAB
 on:
   workflow_dispatch:
     inputs:
+      build_id:
+        description: 'Staging folder id'
+        required: false
+        default: ''
       app_name:
         description: 'App Name'
         required: true
@@ -27,10 +31,6 @@ on:
         description: 'Target Website URL'
         required: false
         default: 'https://drexova.in'
-      html_base64:
-        description: 'Base64 HTML Content'
-        required: false
-        default: ''
       theme_color:
         description: 'Theme Color Hex'
         required: false
@@ -39,14 +39,23 @@ on:
         description: 'Has Custom Icon (true/false)'
         required: false
         default: 'false'
-      icon_base64:
-        description: 'Base64 App Icon (192x192 JPEG)'
-        required: false
-        default: ''
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BUILD_ID: ${{ inputs.build_id }}
+      APP_NAME: ${{ inputs.app_name }}
+      PKG: ${{ inputs.package_name }}
+      VCODE: ${{ inputs.version_code }}
+      VNAME: ${{ inputs.version_name }}
+      MODE: ${{ inputs.mode }}
+      TARGET_URL: ${{ inputs.target_url }}
+      THEME: ${{ inputs.theme_color }}
+      HAS_ICON: ${{ inputs.has_custom_icon }}
 
     steps:
       - name: Checkout repository
@@ -66,8 +75,8 @@ jobs:
       - name: Prepare Web App (www)
         run: |
           mkdir -p www
-          if [ "${{ inputs.mode }}" = "html" ] && [ -n "${{ inputs.html_base64 }}" ]; then
-            echo "${{ inputs.html_base64 }}" | base64 -d > www/index.html
+          if [ "$MODE" = "html" ] && [ -f "apk-staging/$BUILD_ID/index.html" ]; then
+            cp "apk-staging/$BUILD_ID/index.html" www/index.html
           else
             cat <<EOF > www/index.html
           <!DOCTYPE html>
@@ -75,12 +84,12 @@ jobs:
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="theme-color" content="${{ inputs.theme_color }}">
-            <title>${{ inputs.app_name }}</title>
-            <meta http-equiv="refresh" content="0;url=${{ inputs.target_url }}">
+            <meta name="theme-color" content="$THEME">
+            <title>$APP_NAME</title>
+            <meta http-equiv="refresh" content="0;url=$TARGET_URL">
           </head>
-          <body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:${{ inputs.theme_color }};color:#fff;font-family:sans-serif;">
-            <h3>Loading ${{ inputs.app_name }}...</h3>
+          <body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:$THEME;color:#fff;font-family:sans-serif;">
+            <h3>Loading $APP_NAME...</h3>
           </body>
           </html>
           EOF
@@ -92,16 +101,18 @@ jobs:
             npm init -y
           fi
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          if [ "$MODE" = "url" ]; then
+            SERVER_JSON="{ \"url\": \"$TARGET_URL\", \"cleartext\": true }"
+          else
+            SERVER_JSON="{ \"cleartext\": true }"
+          fi
           cat <<EOF > capacitor.config.json
           {
-            "appId": "${{ inputs.package_name }}",
-            "appName": "${{ inputs.app_name }}",
+            "appId": "$PKG",
+            "appName": "$APP_NAME",
             "webDir": "www",
             "bundledWebRuntime": false,
-            "server": {
-              "url": "${{ inputs.mode == 'url' && inputs.target_url || '' }}",
-              "cleartext": true
-            }
+            "server": $SERVER_JSON
           }
           EOF
           rm -rf android
@@ -109,39 +120,37 @@ jobs:
           npx cap sync android
 
       - name: Set Custom App Icon
-        if: ${{ inputs.has_custom_icon == 'true' && inputs.icon_base64 != '' }}
+        if: ${{ inputs.has_custom_icon == 'true' }}
         run: |
-          echo "${{ inputs.icon_base64 }}" | tr -d '\n\r ' | base64 -d > custom_icon.jpg
-          if command -v convert >/dev/null 2>&1; then
-            convert custom_icon.jpg custom_icon.png
-          else
+          if [ -f "apk-staging/$BUILD_ID/icon.jpg" ]; then
+            cp "apk-staging/$BUILD_ID/icon.jpg" custom_icon.jpg
             sudo apt-get update && sudo apt-get install -y imagemagick
             convert custom_icon.jpg custom_icon.png
+            for dir in \
+              android/app/src/main/res/mipmap-mdpi \
+              android/app/src/main/res/mipmap-hdpi \
+              android/app/src/main/res/mipmap-xhdpi \
+              android/app/src/main/res/mipmap-xxhdpi \
+              android/app/src/main/res/mipmap-xxxhdpi; do
+              mkdir -p "$dir"
+              cp custom_icon.png "$dir/ic_launcher.png"
+              cp custom_icon.png "$dir/ic_launcher_round.png"
+              cp custom_icon.png "$dir/ic_launcher_foreground.png"
+            done
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
           fi
-          for dir in \
-            android/app/src/main/res/mipmap-mdpi \
-            android/app/src/main/res/mipmap-hdpi \
-            android/app/src/main/res/mipmap-xhdpi \
-            android/app/src/main/res/mipmap-xxhdpi \
-            android/app/src/main/res/mipmap-xxxhdpi; do
-            mkdir -p "$dir"
-            cp custom_icon.png "$dir/ic_launcher.png"
-            cp custom_icon.png "$dir/ic_launcher_round.png"
-            cp custom_icon.png "$dir/ic_launcher_foreground.png"
-          done
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
 
-      - name: Update Version & Theme Color
+      - name: Update Version
         run: |
-          sed -i "s/versionCode .*/versionCode ${{ inputs.version_code }}/g" android/app/build.gradle
-          sed -i "s/versionName .*/versionName \"${{ inputs.version_name }}\"/g" android/app/build.gradle
+          sed -i "s/versionCode .*/versionCode $VCODE/g" android/app/build.gradle
+          sed -i "s/versionName .*/versionName \"$VNAME\"/g" android/app/build.gradle
 
       - name: Generate Release Keystore
         run: |
           keytool -genkey -v -keystore "${{ github.workspace }}/android/app/release-key.jks" \
             -alias release -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android123 -keypass android123 \
-            -dname "CN=${{ inputs.app_name }}, OU=Mobile, O=Drexova, L=India, S=HR, C=IN"
+            -dname "CN=Drexova App, OU=Mobile, O=Drexova, L=India, S=HR, C=IN"
 
       - name: Build Signed APK & AAB
         working-directory: android
@@ -165,3 +174,15 @@ jobs:
         with:
           name: release-bundle
           path: output/*
+
+      - name: Cleanup staged files
+        if: always()
+        run: |
+          if [[ "$BUILD_ID" =~ ^[0-9]+$ ]] && [ -d "apk-staging/$BUILD_ID" ]; then
+            git config user.name "apk-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git pull --rebase --autostash origin main || true
+            git rm -r -q "apk-staging/$BUILD_ID"
+            git commit -m "cleanup $BUILD_ID" || true
+            git push || true
+          fi
