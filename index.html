@@ -62,6 +62,66 @@
             border-top: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
     </style>
+    <!-- Google साइन इन -->
+    <script>
+        window.GOOGLE_CLIENT_ID = "674839248076-7pshj2rbnrk2o9t9rj1ur85j6eafgfqt.apps.googleusercontent.com";
+        window.googleIdToken = null;
+        try { window.googleIdToken = sessionStorage.getItem('gidt'); } catch (e) {}
+        function parseJwt(t) {
+            try {
+                var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+                return JSON.parse(decodeURIComponent(atob(p).split('').map(function (c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join('')));
+            } catch (e) { return null; }
+        }
+        function applyAuthUI() {
+            var btn = document.getElementById('googleSignInBtn');
+            var box = document.getElementById('authUser');
+            var txt = document.getElementById('authUserText');
+            if (!btn || !box || !txt) return;
+            var info = window.googleIdToken ? parseJwt(window.googleIdToken) : null;
+            var valid = !!(info && info.exp * 1000 > Date.now() + 60000);
+            if (!valid) {
+                window.googleIdToken = null;
+                try { sessionStorage.removeItem('gidt'); } catch (e) {}
+            }
+            btn.classList.toggle('hidden', valid);
+            box.classList.toggle('hidden', !valid);
+            if (valid) txt.textContent = '✅ ' + (info.name || '') + ' (' + info.email + ')';
+        }
+        function onGoogleCredential(resp) {
+            window.googleIdToken = resp.credential;
+            try { sessionStorage.setItem('gidt', resp.credential); } catch (e) {}
+            applyAuthUI();
+        }
+        function googleSignOut() {
+            window.googleIdToken = null;
+            try { sessionStorage.removeItem('gidt'); } catch (e) {}
+            try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+            applyAuthUI();
+        }
+        window.initGoogleSignIn = function () {
+            var start = function () {
+                if (!window.google || !google.accounts) return;
+                google.accounts.id.initialize({
+                    client_id: window.GOOGLE_CLIENT_ID,
+                    callback: onGoogleCredential,
+                    auto_select: false
+                });
+                google.accounts.id.renderButton(document.getElementById('googleSignInBtn'), {
+                    theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'hi', width: 280
+                });
+                applyAuthUI();
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', start);
+            } else {
+                start();
+            }
+        };
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
     <!-- Cloudflare Turnstile (इंसान की जाँच) -->
     <script>
         window.TURNSTILE_SITE_KEY = "0x4AAAAAAG7p2uTYqmVS8n3C";
@@ -292,6 +352,14 @@
                         <span class="text-sm sm:text-base font-bold text-slate-900">Play Store .AAB व .APK बनाएं (1-Click Build)</span>
                     </div>
                     <p class="text-xs text-slate-600">ऊपर अपनी जानकारी भरें और सीधे <b>APK & AAB</b> जनरेट करें।</p>
+                    <p class="text-[10px] sm:text-xs text-center text-slate-500">साइन इन करके आप <a href="https://drexova.in/apk-maker/privacy.html" class="underline text-emerald-700">गोपनीयता नीति</a> और <a href="https://drexova.in/apk-maker/terms.html" class="underline text-emerald-700">उपयोग की शर्तें</a> से सहमत होते हैं।</p>
+                    <div id="authBox" class="space-y-2">
+                        <div id="googleSignInBtn" class="flex justify-center min-h-[44px]"></div>
+                        <div id="authUser" class="hidden flex items-center justify-between text-xs bg-white border border-emerald-200 rounded-xl px-3 py-2">
+                            <span id="authUserText" class="font-semibold text-emerald-700 truncate"></span>
+                            <button type="button" onclick="googleSignOut()" class="text-slate-500 underline shrink-0 ml-2">साइन आउट</button>
+                        </div>
+                    </div>
                     <div id="turnstileBox" class="flex justify-center min-h-[65px]"></div>
                     <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-3.5 sm:py-4 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center justify-center">
                         <i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> <span>APK & AAB बिल्ड करें</span>
@@ -1362,6 +1430,13 @@
                 return;
             }
 
+            const gTok = window.googleIdToken;
+            const gInfo = gTok ? parseJwt(gTok) : null;
+            if (!gInfo || gInfo.exp * 1000 < Date.now() + 30000) {
+                showToast('पहले "Google से साइन इन" करें!', true);
+                applyAuthUI();
+                return;
+            }
             const tsToken = (window.turnstile && window.turnstileWidgetId !== null)
                 ? window.turnstile.getResponse(window.turnstileWidgetId) : "";
             if (!tsToken) {
@@ -1396,6 +1471,7 @@
                         package_name: packageName,
                         theme_color: themeColor,
                         icon_base64: optimizedIconBase64Raw || "",
+                        google_token: gTok,
                         turnstile_token: tsToken
                     })
                 });
