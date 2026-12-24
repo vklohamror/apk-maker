@@ -76,20 +76,29 @@
             } catch (e) { return null; }
         }
         function applyAuthUI() {
-            var btn = document.getElementById('googleSignInBtn');
+            var login = document.getElementById('loginScreen');
             var box = document.getElementById('authUser');
             var txt = document.getElementById('authUserText');
-            if (!btn || !box || !txt) return;
             var info = window.googleIdToken ? parseJwt(window.googleIdToken) : null;
             var valid = !!(info && info.exp * 1000 > Date.now() + 60000);
             if (!valid) {
                 window.googleIdToken = null;
                 try { sessionStorage.removeItem('gidt'); } catch (e) {}
             }
-            btn.classList.toggle('hidden', valid);
-            box.classList.toggle('hidden', !valid);
-            if (valid) txt.textContent = '✅ ' + (info.name || '') + ' (' + info.email + ')';
+            if (login) login.classList.toggle('hidden', valid);
+            document.body.style.overflow = valid ? '' : 'hidden';
+            if (box) box.classList.toggle('hidden', !valid);
+            if (valid && txt) txt.textContent = '✅ ' + (info.name || '') + ' (' + info.email + ')';
+            if (valid) {
+                var n = document.getElementById('displayProfileName');
+                var e = document.getElementById('displayProfileEmail');
+                var p = document.getElementById('profileAvatarImg');
+                if (n && info.name) n.textContent = info.name;
+                if (e) e.textContent = info.email;
+                if (p && info.picture) p.src = info.picture;
+            }
         }
+        document.addEventListener('DOMContentLoaded', applyAuthUI);
         function onGoogleCredential(resp) {
             window.googleIdToken = resp.credential;
             try { sessionStorage.setItem('gidt', resp.credential); } catch (e) {}
@@ -110,7 +119,7 @@
                     auto_select: false
                 });
                 google.accounts.id.renderButton(document.getElementById('googleSignInBtn'), {
-                    theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'hi', width: 280
+                    theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', locale: 'en', width: 250
                 });
                 applyAuthUI();
             };
@@ -146,6 +155,31 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=initTurnstile" async defer></script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <!-- लॉगिन स्क्रीन -->
+    <div id="loginScreen" class="fixed inset-0 z-[60] overflow-y-auto bg-gradient-to-b from-emerald-700 via-emerald-600 to-teal-500">
+        <div class="min-h-full flex flex-col items-center justify-center px-6 py-10 text-center text-white">
+            <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-emerald-600 shadow-xl mb-5">
+                <i class="fa-brands fa-android text-5xl"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight">APK <span class="text-emerald-100">Maker</span></h1>
+            <p class="mt-2 text-sm text-emerald-50/95 max-w-xs">वेबसाइट या HTML फ़ाइल से मिनटों में Play Store के लिए APK और AAB बनाएँ।</p>
+
+            <ul class="mt-6 space-y-2 text-sm text-emerald-50 text-left">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> एक क्लिक में APK और AAB</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> अपना आइकन, नाम और रंग</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> अपनी signing key के साथ</li>
+            </ul>
+
+            <div class="mt-8 w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl text-slate-800">
+                <p class="text-sm font-bold mb-3">शुरू करने के लिए साइन इन करें</p>
+                <div id="googleSignInBtn" class="flex justify-center min-h-[44px]"></div>
+                <p class="mt-3 text-[11px] leading-snug text-slate-500">साइन इन करके आप <a href="https://drexova.in/apk-maker/privacy.html" class="underline text-emerald-700">गोपनीयता नीति</a> और <a href="https://drexova.in/apk-maker/terms.html" class="underline text-emerald-700">उपयोग की शर्तें</a> से सहमत होते हैं।</p>
+            </div>
+
+            <p class="mt-6 text-[11px] text-emerald-100/85">मुफ़्त &middot; कार्ड की ज़रूरत नहीं</p>
+        </div>
+    </div>
+
 
     <!-- हेडर रैपर: ऊपर फ़ीकी हरी पट्टी (50px) + पतली सफ़ेद लाइन + नीचे गहरा हरा हेडर -->
     <header class="sticky top-0 z-30 shadow-md">
@@ -352,9 +386,7 @@
                         <span class="text-sm sm:text-base font-bold text-slate-900">Play Store .AAB व .APK बनाएं (1-Click Build)</span>
                     </div>
                     <p class="text-xs text-slate-600">ऊपर अपनी जानकारी भरें और सीधे <b>APK & AAB</b> जनरेट करें।</p>
-                    <p class="text-[10px] sm:text-xs text-center text-slate-500">साइन इन करके आप <a href="https://drexova.in/apk-maker/privacy.html" class="underline text-emerald-700">गोपनीयता नीति</a> और <a href="https://drexova.in/apk-maker/terms.html" class="underline text-emerald-700">उपयोग की शर्तें</a> से सहमत होते हैं।</p>
                     <div id="authBox" class="space-y-2">
-                        <div id="googleSignInBtn" class="flex justify-center min-h-[44px]"></div>
                         <div id="authUser" class="hidden flex items-center justify-between text-xs bg-white border border-emerald-200 rounded-xl px-3 py-2">
                             <span id="authUserText" class="font-semibold text-emerald-700 truncate"></span>
                             <button type="button" onclick="googleSignOut()" class="text-slate-500 underline shrink-0 ml-2">साइन आउट</button>
