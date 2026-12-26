@@ -116,12 +116,18 @@
                 google.accounts.id.initialize({
                     client_id: window.GOOGLE_CLIENT_ID,
                     callback: onGoogleCredential,
-                    auto_select: false
+                    auto_select: false,
+                    use_fedcm_for_prompt: true,
+                    use_fedcm_for_button: true,
+                    itp_support: true
                 });
                 google.accounts.id.renderButton(document.getElementById('googleSignInBtn'), {
                     theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', locale: 'en', width: 250
                 });
                 applyAuthUI();
+                if (!window.googleIdToken) {
+                    try { google.accounts.id.prompt(); } catch (e) {}
+                }
             };
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', start);
