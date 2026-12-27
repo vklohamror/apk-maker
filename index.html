@@ -62,81 +62,126 @@
             border-top: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
     </style>
-    <!-- Google साइन इन -->
+    <!-- Google साइन इन: GIS popup/button callback; token केवल sessionStorage में -->
     <script>
         window.GOOGLE_CLIENT_ID = "674839248076-7pshj2rbnrk2o9t9rj1ur85j6eafgfqt.apps.googleusercontent.com";
         window.googleIdToken = null;
-        try { window.googleIdToken = sessionStorage.getItem('gidt'); } catch (e) {}
-        function parseJwt(t) {
+
+        try {
+            window.googleIdToken = sessionStorage.getItem('gidt') || null;
+        } catch (e) {
+            window.googleIdToken = null;
+        }
+
+        function parseJwt(token) {
             try {
-                var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-                return JSON.parse(decodeURIComponent(atob(p).split('').map(function (c) {
+                if (typeof token !== 'string') return null;
+                var parts = token.split('.');
+                if (parts.length !== 3) return null;
+                var payload = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                payload += '='.repeat((4 - payload.length % 4) % 4);
+                return JSON.parse(decodeURIComponent(atob(payload).split('').map(function (c) {
                     return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
                 }).join('')));
-            } catch (e) { return null; }
+            } catch (e) {
+                return null;
+            }
         }
+
         function applyAuthUI() {
             var login = document.getElementById('loginScreen');
             var box = document.getElementById('authUser');
             var txt = document.getElementById('authUserText');
             var info = window.googleIdToken ? parseJwt(window.googleIdToken) : null;
-            var valid = !!(info && info.exp * 1000 > Date.now() + 60000);
+            var valid = !!(info && info.exp * 1000 > Date.now() + 60000 && info.email);
+
             if (!valid) {
                 window.googleIdToken = null;
                 try { sessionStorage.removeItem('gidt'); } catch (e) {}
             }
+
             if (login) login.classList.toggle('hidden', valid);
-            document.body.style.overflow = valid ? '' : 'hidden';
             if (box) box.classList.toggle('hidden', !valid);
-            if (valid && txt) txt.textContent = '✅ ' + (info.name || '') + ' (' + info.email + ')';
+            if (txt && valid) txt.textContent = '✅ ' + (info.name || 'Google User') + ' (' + info.email + ')';
             if (valid) {
                 var n = document.getElementById('displayProfileName');
-                var e = document.getElementById('displayProfileEmail');
-                var p = document.getElementById('profileAvatarImg');
+                var email = document.getElementById('displayProfileEmail');
+                var avatar = document.getElementById('profileAvatarImg');
                 if (n && info.name) n.textContent = info.name;
-                if (e) e.textContent = info.email;
-                if (p && info.picture) p.src = info.picture;
+                if (email) email.textContent = info.email;
+                if (avatar && info.picture) avatar.src = info.picture;
             }
+            if (document.body) document.body.style.overflow = valid ? '' : 'hidden';
+            return valid;
         }
+
         document.addEventListener('DOMContentLoaded', applyAuthUI);
-        function onGoogleCredential(resp) {
-            window.googleIdToken = resp.credential;
-            try { sessionStorage.setItem('gidt', resp.credential); } catch (e) {}
+
+        function onGoogleCredential(response) {
+            if (!response || !response.credential) {
+                showToast('Google साइन-इन पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।', true);
+                return;
+            }
+
+            var info = parseJwt(response.credential);
+            if (!info || !info.sub || !info.email || info.exp * 1000 <= Date.now() + 60000) {
+                showToast('Google से मिला लॉगिन टोकन मान्य नहीं है। दोबारा साइन-इन करें।', true);
+                return;
+            }
+
+            window.googleIdToken = response.credential;
+            try { sessionStorage.setItem('gidt', response.credential); } catch (e) {}
             applyAuthUI();
+            showToast('Google साइन-इन सफल हुआ। अब ऐप की जानकारी भर सकते हैं।');
         }
+
         function googleSignOut() {
             window.googleIdToken = null;
             try { sessionStorage.removeItem('gidt'); } catch (e) {}
-            try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+            try {
+                if (window.google && google.accounts && google.accounts.id) {
+                    google.accounts.id.disableAutoSelect();
+                }
+            } catch (e) {}
             applyAuthUI();
         }
+
         window.initGoogleSignIn = function () {
             var start = function () {
-                if (!window.google || !google.accounts) return;
-                google.accounts.id.initialize({
-                    client_id: window.GOOGLE_CLIENT_ID,
-                    callback: onGoogleCredential,
-                    auto_select: false,
-                    use_fedcm_for_prompt: true,
-                    use_fedcm_for_button: true,
-                    itp_support: true
-                });
-                google.accounts.id.renderButton(document.getElementById('googleSignInBtn'), {
-                    theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', locale: 'en', width: 250
-                });
-                applyAuthUI();
-                if (!window.googleIdToken) {
-                    try { google.accounts.id.prompt(); } catch (e) {}
+                var button = document.getElementById('googleSignInBtn');
+                if (!window.google || !google.accounts || !google.accounts.id || !button) return;
+
+                try {
+                    google.accounts.id.initialize({
+                        client_id: window.GOOGLE_CLIENT_ID,
+                        callback: onGoogleCredential,
+                        auto_select: false,
+                        itp_support: true
+                    });
+                    button.innerHTML = '';
+                    google.accounts.id.renderButton(button, {
+                        theme: 'outline',
+                        size: 'large',
+                        text: 'continue_with',
+                        shape: 'pill',
+                        locale: 'en',
+                        width: 250
+                    });
+                    applyAuthUI();
+                } catch (e) {
+                    showToast('Google Login लोड नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।', true);
                 }
             };
+
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', start);
+                document.addEventListener('DOMContentLoaded', start, { once: true });
             } else {
                 start();
             }
         };
     </script>
     <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
+
     <!-- Cloudflare Turnstile (इंसान की जाँच) -->
     <script>
         window.TURNSTILE_SITE_KEY = "0x4AAAAAAG7p2uTYqmVS8n3C";
@@ -669,9 +714,9 @@
                     <p><strong>Contact Email:</strong> <a href="mailto:drexovaofficial@gmail.com" class="text-emerald-600 underline">drexovaofficial@gmail.com</a></p>
                 </div>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">1. Information Collection & Privacy-First Design</h4>
-                <p><strong>Vinod Kumar</strong> built <strong>APK Maker</strong> as a client-side utility to convert websites and HTML files into Android packages (<code>.APK</code> & <code>.AAB</code>). Build के दौरान आपकी दी हुई HTML फ़ाइल/कोड या आइकन और वेबसाइट URL को अस्थायी रूप से private GitHub build repository में रखा जा सकता है, ताकि Android build तैयार हो सके। Workflow बिल्ड के बाद staging files हटाने का प्रयास करता है।</p>
+                <p><strong>Vinod Kumar</strong> built <strong>APK Maker</strong> as a client-side utility to convert websites and HTML files into Android packages (<code>.APK</code> & <code>.AAB</code>). We do not store your personal files, website URLs, or HTML code on any external database.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">2. Secure Automated Cloud Build</h4>
-                <p>Build requests Cloudflare Worker के माध्यम से सत्यापित किए जाते हैं। Google sign-in token और Cloudflare Turnstile response का उपयोग अनुरोध की जाँच के लिए होता है। Android build GitHub Actions पर चलता है। तैयार APK/AAB build artifact सीमित अवधि (वर्तमान workflow में 7 दिन) तक उपलब्ध रहता है।</p>
+                <p>Build requests are securely processed through our serverless middleware (Cloudflare Worker) to trigger automated Android builds.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">3. Local Profile Storage</h4>
                 <p>Profile details (Name, Username, Gmail, Mobile Number, Bio, and Avatar) are saved locally in your own browser storage (<code>localStorage</code>) for your convenience.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">4. Contact Developer</h4>
@@ -885,7 +930,7 @@
                     '<b>स्टेप 2 (ऐप की पहचान):</b> अपने ऐप का नाम (App Name), यूनिक पैकेज नाम (जैसे <code>com.yourname.app</code>), थीम कलर और आइकन चुनें।',
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
                     '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिल्ड शुरू हो जाएगा।',
-                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> क्लिक करते ही नीचे एक बटन दिखेगा जिस पर <b>Please Wait</b> लिखा होगा। जैसे ही <b>app-release.apk</b> और <b>app-release.aab</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके & Aab Download करे"</b> बन जाएगा—उस पर क्लिक करते ही <b>release-bundle.zip</b> फ़ोन के <b>Downloads</b> फ़ोल्डर में सेव हो जाएगी।'
+                    '<b>स्टेप 5 (सीधे ऐप से डाउनलोड):</b> क्लिक करते ही नीचे एक बटन दिखेगा जिस पर <b>Please Wait</b> लिखा होगा। जैसे ही <b>app-release.apk</b>, <b>app-release.aab</b> और <b>release-key.jks</b> तैयार होंगी, वह बटन गहरे हरे रंग का होकर <b>"तैयार एपीके & Aab Download करे"</b> बन जाएगा—उस पर क्लिक करते ही <b>release-bundle.zip</b> फ़ोन के <b>Downloads</b> फ़ोल्डर में सेव हो जाएगी।'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -895,7 +940,7 @@
                 ],
                 tokenTitle: 'भाग 3: पूरी तरह ऑटोमेटेड प्रोसेस',
                 tokenSteps: [
-                    '<b>सीधा डाउनलोड:</b> किसी बाहरी वेबसाइट पर जाने की ज़रूरत नहीं है—आपकी APK और AAB फ़ाइलें यहीं से डाउनलोड हो जाती हैं।',
+                    '<b>सीधा डाउनलोड:</b> किसी बाहरी वेबसाइट पर जाने की ज़रूरत नहीं है—आपकी तीनों फ़ाइलें यहीं से डाउनलोड हो जाती हैं।',
                     '<b>आसान उपयोग:</b> बस अपना App Name, URL और थीम चुनकर एक क्लिक में बिल्ड शुरू करें।'
                 ],
                 storeTitle: 'भाग 4: Google Play Store और Indus Appstore पर पब्लिश कैसे करें?',
@@ -906,7 +951,7 @@
                 faqTitle: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
                 faqs: [
                     { q: 'फ़ोन में APK इंस्टॉल करते समय "Play Protect" चेतावनी क्यों आती है?', a: 'क्योंकि यह ऐप अभी Play Store पर पब्लिश नहीं हुआ है। पॉप-अप में <b>More details > Install anyway</b> दबाकर आप इसे सुरक्षित रूप से इंस्टॉल कर सकते हैं।' },
-                    { q: 'मेरी ऐप की signing key कहाँ सुरक्षित रहती है?', a: 'आपकी signing key सर्वर पर एन्क्रिप्टेड रूप में सुरक्षित रखी जाती है। सुरक्षा के लिए keystore फ़ाइल डाउनलोड ZIP में शामिल नहीं होती।' }
+                    { q: 'release-key.jks फाइल क्या है?', a: 'यह आपके ऐप की डिजिटल साइनिंग चाबी है। इसे संभाल कर रखें—भविष्य में Play Store पर ऐप का नया अपडेट डालने के लिए इसकी आवश्यकता होगी।' }
                 ]
             },
             en: {
@@ -918,7 +963,7 @@
                     '<b>Step 2 (App Branding):</b> Enter your App Name, unique Package ID (e.g., <code>com.yourname.app</code>), Theme Color, and upload your App Icon.',
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
                     '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b> to start building your app.',
-                    '<b>Step 5 (Direct Download):</b> A button showing <b>Please Wait</b> appears below once building starts. Once ready, it turns dark green and tapping it downloads <b>release-bundle.zip</b> (containing <b>app-release.apk</b> and <b>app-release.aab</b>) directly to your Downloads folder.'
+                    '<b>Step 5 (Direct Download):</b> A button showing <b>Please Wait</b> appears below once building starts. Once ready, it turns dark green and tapping it downloads <b>release-bundle.zip</b> (containing <b>app-release.apk</b>, <b>app-release.aab</b>, and <b>release-key.jks</b>) directly to your Downloads folder.'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -928,7 +973,7 @@
                 ],
                 tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Direct Download:</b> No need to visit another site—your APK and AAB download directly. The signing key is stored encrypted on the build server and is not included in the ZIP.',
+                    '<b>Direct Download:</b> No need to visit any external site—your APK, AAB, and Keystore download directly via the button.',
                     '<b>Easy to Use:</b> Just enter your app details and hit build.'
                 ],
                 storeTitle: 'Part 4: How to Publish on Google Play Store & Indus Appstore?',
@@ -939,7 +984,7 @@
                 faqTitle: 'Frequently Asked Questions (FAQ)',
                 faqs: [
                     { q: 'Why does Google Play Protect show a warning when installing APK?', a: 'Self-signed APKs installed outside Play Store show this standard prompt. Tap <b>More details > Install anyway</b> to install safely.' },
-                    { q: 'Where is my app signing key stored?', a: 'Your signing key is stored encrypted in the private build repository. It is not included in the download ZIP.' }
+                    { q: 'What is the release-key.jks file?', a: 'It is your private signing keystore. Keep it safe so you can publish future app updates under the same package name.' }
                 ]
             },
             hg: {
@@ -951,7 +996,7 @@
                     '<b>Step 2 (App Name & Logo):</b> Apne app ka naam, unique Package ID (<code>com.yourname.app</code>), Theme Color aur App Icon upload karein.',
                     '<b>Step 3 (Splash Screen Check):</b> Mobile preview ke upar <b>"✨ Splash Test"</b> dabakar dekhein ki app khulte samay kaisa dikhega।',
                     '<b>Step 4 (1-Click Build):</b> Ab bas <b>"APK & AAB Build Karein"</b> button dabayein—build shuru ho jayega।',
-                    '<b>Step 5 (Direct Download):</b> Build shuru hote hi niche ek button dikhega jispar <b>Please Wait</b> likha hoga। Tayar hote hi woh gehre hare rang mein badal jayega aur click karte hi <b>release-bundle.zip</b> (jisme <b>app-release.apk</b> aur <b>app-release.aab</b> hain) seedhe <b>Downloads</b> folder mein save ho jayegi।'
+                    '<b>Step 5 (Direct Download):</b> Build shuru hote hi niche ek button dikhega jispar <b>Please Wait</b> likha hoga। Tayar hote hi woh gehre hare rang mein badal jayega aur click karte hi <b>release-bundle.zip</b> (jisme <b>app-release.apk</b>, <b>app-release.aab</b>, aur <b>release-key.jks</b> hain) seedhe <b>Downloads</b> folder mein save ho jayegi।'
                 ],
                 htmlTitle: 'Part 2: HTML File ya Code se Offline APK kaise banayein?',
                 htmlSteps: [
@@ -961,7 +1006,7 @@
                 ],
                 tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Seedha Download:</b> Kisi external website par jaane ki zaroorat nahi—APK aur AAB files yahin se download hoti hain.',
+                    '<b>Seedha Download:</b> Kisi external website par jaane ki zaroorat nahi—sabhi files yahin se download hoti hain.',
                     '<b>1-Click Setup:</b> Bas App Name, URL aur Color select karein.'
                 ],
                 storeTitle: 'Part 4: Google Play Store aur Indus Appstore par Publish kaise karein?',
@@ -972,7 +1017,7 @@
                 faqTitle: 'Aksar Puche Jane Wale Sawal (FAQ)',
                 faqs: [
                     { q: 'APK install karte samay Play Protect warning kyun aati hai?', a: 'Play Store ke bahar se self-signed APK install karne par yeh normal prompt aata hai. <b>More details > Install anyway</b> dabakar install karein.' },
-                    { q: 'App signing key kahan store hoti hai?', a: 'Aapki signing key private build repository mein encrypted rakhi jaati hai. Security ke liye yeh download ZIP mein nahi hoti.' }
+                    { q: 'release-key.jks file kya hoti hai?', a: 'Yeh aapke app ki digital signing key hai. Ise safe rakhein taaki future mein aap app ka update daal sakein.' }
                 ]
             }
         };
@@ -1446,26 +1491,7 @@
             }
         }
 
-        // Secure Cloudflare Worker build flow: Google ID token stays in Authorization header.
-        function getGoogleIdToken() {
-            const token = window.googleIdToken;
-            if (!token || typeof token !== 'string') return '';
-            const info = parseJwt(token);
-            if (!info || !info.exp || info.exp * 1000 < Date.now() + 30000) return '';
-            return token;
-        }
-
-        async function readWorkerJson(response) {
-            const text = await response.text();
-            let data;
-            try { data = text ? JSON.parse(text) : {}; }
-            catch (_) { throw new Error('सर्वर से सही जवाब नहीं मिला।'); }
-            if (!response.ok || data.ok === false) {
-                throw new Error(data.error || data.details || `Server error (${response.status})`);
-            }
-            return data;
-        }
-
+        // Cloudflare Worker के ज़रिए URL + HTML दोनों मोड में बिल्ड भेजने का फिक्स
         async function triggerGitHubApkBuild() {
             const appName = document.getElementById('appName').value.trim();
             const packageName = document.getElementById('packageName').value.trim();
@@ -1473,22 +1499,23 @@
             const websiteUrl = document.getElementById('websiteUrl').value.trim();
             const htmlCode = document.getElementById('htmlCodeInput').value.trim();
             const statusBox = document.getElementById('cloudBuildStatus');
-            const btn = document.getElementById('cloudBuildBtn');
 
-            if (!appName || appName.length > 60) {
-                showToast('ऐप का नाम डालें (अधिकतम 60 अक्षर)।', true);
+            if (!appName) {
+                showToast('कृपया अपने ऐप का नाम (App Name) डालें!', true);
                 return;
             }
-            if (!packageName || !/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/.test(packageName)) {
-                showToast('स्थायी और सही Package Name डालें, जैसे com.drexova.myapp', true);
+            if (!packageName) {
+                showToast('कृपया स्थायी Package Name डालें, जैसे com.drexova.myapp', true);
                 return;
             }
             if (currentMode === 'url') {
                 try {
                     const parsedUrl = new URL(websiteUrl);
-                    if (parsedUrl.protocol !== 'https:') throw new Error('https');
-                } catch (_) {
-                    showToast('कृपया https:// से शुरू होने वाला सही वेबसाइट लिंक डालें।', true);
+                    if (parsedUrl.protocol !== 'https:' || !parsedUrl.hostname || parsedUrl.username || parsedUrl.password) {
+                        throw new Error('invalid');
+                    }
+                } catch (e) {
+                    showToast('कृपया https:// से शुरू होने वाला सही वेबसाइट लिंक डालें!', true);
                     return;
                 }
             }
@@ -1497,19 +1524,18 @@
                 return;
             }
 
-            const gTok = getGoogleIdToken();
-            if (!gTok) {
-                showToast('पहले Google से साइन इन करें।', true);
-                window.googleIdToken = null;
-                try { sessionStorage.removeItem('gidt'); } catch (_) {}
-                applyAuthUI();
+            const gTok = window.googleIdToken;
+            const gInfo = gTok ? parseJwt(gTok) : null;
+            if (!gInfo || !gInfo.sub || !gInfo.exp || gInfo.exp * 1000 < Date.now() + 60000) {
+                showToast('Google साइन-इन की अवधि समाप्त हो गई है। कृपया फिर से साइन-इन करें।', true);
+                googleSignOut();
                 return;
             }
 
             const tsToken = (window.turnstile && window.turnstileWidgetId !== null)
                 ? window.turnstile.getResponse(window.turnstileWidgetId) : '';
             if (!tsToken) {
-                showToast('कृपया Cloudflare सुरक्षा जाँच पूरी करें।', true);
+                showToast('कृपया पहले Cloudflare सुरक्षा जाँच पूरी करें!', true);
                 return;
             }
 
@@ -1517,21 +1543,13 @@
             if (currentMode === 'html') {
                 const bytes = new TextEncoder().encode(htmlCode);
                 let binary = '';
-                const chunkSize = 0x8000;
-                for (let i = 0; i < bytes.length; i += chunkSize) {
-                    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-                }
+                for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
                 htmlBase64 = btoa(binary);
-                if (htmlBase64.length > 6000000) {
-                    showToast('HTML फ़ाइल बहुत बड़ी है। कृपया छोटी फ़ाइल चुनें।', true);
-                    return;
-                }
             }
 
+            const btn = document.getElementById('cloudBuildBtn');
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> <span>बिल्ड शुरू हो रहा है...</span>';
-            statusBox.classList.remove('hidden');
-            statusBox.textContent = 'आपका बिल्ड अनुरोध सुरक्षित रूप से भेजा जा रहा है...';
 
             try {
                 const response = await fetch(`${WORKER_URL}/build`, {
@@ -1542,35 +1560,34 @@
                     },
                     body: JSON.stringify({
                         app_name: appName,
-                        package_name: packageName,
                         mode: currentMode,
                         website_url: currentMode === 'url' ? websiteUrl : '',
-                        target_url: currentMode === 'url' ? websiteUrl : '',
                         html_base64: htmlBase64,
+                        package_name: packageName,
                         theme_color: themeColor,
                         icon_base64: optimizedIconBase64Raw || '',
                         turnstile_token: tsToken
                     })
                 });
 
-                const result = await readWorkerJson(response);
-                if (!result.ok || !result.build_id) {
-                    throw new Error(result.error || 'बिल्ड ID प्राप्त नहीं हुई।');
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.ok || !result.build_id) {
+                    throw new Error(result.error || `Build request failed (${response.status})`);
                 }
 
                 readyArtifactId = null;
                 window.currentBuildId = result.build_id;
-                try { sessionStorage.setItem('apkMakerBuildId', result.build_id); } catch (_) {}
+                statusBox.classList.remove('hidden');
                 statusBox.innerHTML = `
-                    <p class="font-bold text-emerald-700">🎉 Build शुरू हो गया है!</p>
-                    <p class="text-slate-600">आपकी APK और AAB फ़ाइलें तैयार होने पर सुरक्षित डाउनलोड उपलब्ध होगा।</p>
+                    <p class="font-bold text-emerald-700">🎉 Build request स्वीकार हो गई!</p>
+                    <p class="text-slate-600">APK और AAB तैयार होने तक इस पेज को खुला रखें। तैयार होने पर नीचे डाउनलोड बटन सक्रिय होगा।</p>
                 `;
                 showToast('बिल्ड शुरू हो गया है! कृपया प्रतीक्षा करें।');
                 startPollingBuildStatus();
             } catch (err) {
                 statusBox.classList.remove('hidden');
-                statusBox.innerHTML = `<p class="font-bold text-rose-600">❌ त्रुटि: ${String(err.message || err).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</p>`;
-                showToast(`त्रुटि: ${err.message || 'बिल्ड शुरू नहीं हो सका।'}`, true);
+                statusBox.innerHTML = `<p class="font-bold text-rose-600">❌ त्रुटि: ${String(err.message || 'Build failed')}</p>`;
+                showToast(`त्रुटि: ${err.message || 'Build failed'}`, true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> <span>APK & AAB बिल्ड करें</span>';
@@ -1578,20 +1595,8 @@
                     if (window.turnstile && window.turnstileWidgetId !== null) {
                         window.turnstile.reset(window.turnstileWidgetId);
                     }
-                } catch (_) {}
+                } catch (e) {}
             }
-        }
-
-        async function fetchBuildStatus() {
-            const token = getGoogleIdToken();
-            if (!token) throw new Error('Google साइन-इन समाप्त हो गया है। दोबारा साइन इन करें।');
-            if (!window.currentBuildId) throw new Error('कोई सक्रिय Build ID नहीं मिली।');
-
-            const res = await fetch(`${WORKER_URL}/status?build=${encodeURIComponent(window.currentBuildId)}`, {
-                method: 'GET',
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            return await readWorkerJson(res);
         }
 
         function startPollingBuildStatus() {
@@ -1601,96 +1606,100 @@
             const dlIcon = document.getElementById('downloadBtnIcon');
             const dlText = document.getElementById('downloadBtnText');
             const statusBox = document.getElementById('cloudBuildStatus');
+            const token = window.googleIdToken;
+
+            if (!window.currentBuildId || !token) {
+                showToast('Build status देखने के लिए दोबारा Google साइन-इन करें।', true);
+                return;
+            }
 
             dlBtn.classList.remove('hidden');
             dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
             dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
-            dlText.textContent = 'Please Wait';
+            dlText.textContent = 'बिल्ड हो रहा है...';
 
             let attempts = 0;
-            const pollOnce = async () => {
+            let pollFinished = false;
+            const poll = async () => {
                 attempts++;
-                if (attempts > 45) {
+                if (attempts > 90) {
+                    pollFinished = true;
                     clearInterval(buildPollTimer);
-                    statusBox.insertAdjacentHTML('beforeend', '<p class="text-amber-700">स्थिति जाँचने की समय-सीमा पूरी हुई। आप बाद में डाउनलोड बटन दबाकर फिर जाँच सकते हैं।</p>');
+                    statusBox.innerHTML += '<p class="text-amber-700">स्थिति जाँचने का समय पूरा हुआ। पेज रीफ्रेश करने के बाद फिर जाँचें।</p>';
                     return;
                 }
+
                 try {
-                    const data = await fetchBuildStatus();
+                    const res = await fetch(`${WORKER_URL}/status?build=${encodeURIComponent(window.currentBuildId)}`, {
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        cache: 'no-store'
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        if (res.status === 401 || res.status === 403) {
+                            clearInterval(buildPollTimer);
+                            showToast('Google साइन-इन दोबारा करना होगा।', true);
+                        }
+                        return;
+                    }
+
                     if (data.state === 'completed' && data.conclusion === 'success' && data.artifact_id) {
+                        pollFinished = true;
                         clearInterval(buildPollTimer);
-                        buildPollTimer = null;
                         readyArtifactId = data.artifact_id;
                         dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
                         dlIcon.className = 'fa-solid fa-download mr-2';
                         dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
+                        statusBox.classList.remove('hidden');
                         statusBox.innerHTML = '<p class="font-bold text-emerald-700">🎉 आपकी APK और AAB तैयार हैं। डाउनलोड बटन दबाएँ।</p>';
                         showToast('आपकी फ़ाइलें तैयार हैं! अब डाउनलोड करें।');
                     } else if (data.state === 'completed' && data.conclusion !== 'success') {
+                        pollFinished = true;
                         clearInterval(buildPollTimer);
-                        buildPollTimer = null;
-                        statusBox.innerHTML = '<p class="font-bold text-rose-600">❌ बिल्ड असफल हुआ। GitHub Actions में build logs जाँचें।</p>';
-                        dlBtn.className = 'w-full py-3.5 px-4 bg-rose-100 text-rose-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm';
                         dlIcon.className = 'fa-solid fa-circle-exclamation mr-2';
-                        dlText.textContent = 'Build असफल';
+                        dlText.textContent = 'बिल्ड असफल हुआ';
+                        statusBox.classList.remove('hidden');
+                        statusBox.innerHTML = '<p class="font-bold text-rose-600">❌ बिल्ड पूरा नहीं हो सका। Workflow logs जाँचने होंगे।</p>';
                     }
-                } catch (err) {
-                    if (attempts >= 45) {
-                        clearInterval(buildPollTimer);
-                        buildPollTimer = null;
-                    }
+                } catch (e) {
+                    // अस्थायी नेटवर्क त्रुटि पर अगली polling कोशिश जारी रहेगी।
                 }
             };
 
-            pollOnce();
-            buildPollTimer = setInterval(pollOnce, 8000);
+            poll().then(() => {
+                if (!pollFinished) buildPollTimer = setInterval(poll, 8000);
+            });
         }
 
-        // Authenticated ZIP download: browser fetches the protected endpoint with Bearer token.
+                // डायरेक्ट HTTPS डाउनलोड फ़ंक्शन (Android WebView / APK ऐप और Chrome दोनों के लिए)
         async function downloadLatestPlayStoreBundle() {
             const dlBtn = document.getElementById('buildBtn');
             const dlIcon = document.getElementById('downloadBtnIcon');
             const dlText = document.getElementById('downloadBtnText');
-            const token = getGoogleIdToken();
+            const token = window.googleIdToken;
 
-            if (!token) {
-                showToast('डाउनलोड के लिए Google से दोबारा साइन इन करें।', true);
-                return;
-            }
-            if (!window.currentBuildId) {
-                try { window.currentBuildId = sessionStorage.getItem('apkMakerBuildId'); } catch (_) {}
-            }
-            if (!window.currentBuildId) {
-                showToast('पहले नया बिल्ड शुरू करें।', true);
+            if (!window.currentBuildId || !token) {
+                showToast('डाउनलोड के लिए Google साइन-इन और Build ID आवश्यक है।', true);
                 return;
             }
 
             dlBtn.disabled = true;
             dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
-            dlText.textContent = 'डाउनलोड तैयार हो रहा है...';
+            dlText.textContent = 'डाउनलोड हो रहा है...';
 
             try {
-                const status = await fetchBuildStatus();
-                if (status.state !== 'completed' || status.conclusion !== 'success' || !status.artifact_id) {
-                    throw new Error('फ़ाइलें अभी तैयार नहीं हैं। कृपया थोड़ी देर बाद प्रयास करें।');
-                }
-                readyArtifactId = status.artifact_id;
-
                 const response = await fetch(`${WORKER_URL}/download?build=${encodeURIComponent(window.currentBuildId)}`, {
                     method: 'GET',
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    cache: 'no-store'
                 });
+
                 if (!response.ok) {
-                    let message = `डाउनलोड विफल (${response.status})`;
-                    try {
-                        const err = await response.json();
-                        message = err.error || err.details || message;
-                    } catch (_) {}
-                    throw new Error(message);
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || `Download failed (${response.status})`);
                 }
 
                 const blob = await response.blob();
-                if (!blob.size) throw new Error('डाउनलोड फ़ाइल खाली है।');
                 const objectUrl = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = objectUrl;
@@ -1699,28 +1708,17 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-                showToast('डाउनलोड शुरू हो गया है। ZIP में APK और AAB होंगे।');
+                showToast('डाउनलोड शुरू हो गया है! ZIP फ़ाइल Downloads में मिलेगी।');
             } catch (err) {
-                showToast(err.message || 'डाउनलोड नहीं हो सका।', true);
+                showToast(err.message || 'डाउनलोड नहीं हो पाया।', true);
             } finally {
                 dlBtn.disabled = false;
                 if (readyArtifactId) {
                     dlIcon.className = 'fa-solid fa-download mr-2';
                     dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
-                } else {
-                    dlIcon.className = 'fa-solid fa-clock mr-2';
-                    dlText.textContent = 'Please Wait';
                 }
             }
         }
-
-        // Restore the last build ID after a page refresh; status is still verified server-side.
-        try {
-            window.currentBuildId = sessionStorage.getItem('apkMakerBuildId') || null;
-        } catch (_) {
-            window.currentBuildId = null;
-        }
-
     </script>
 </body>
 </html>
