@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#34d399">
+    <meta name="theme-color" content="#FFF8E8">
     <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -55,7 +55,7 @@
             background-color: #34d399; /* फ़ीका हरा */
             border-bottom: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
-        /* नीचे की फ़ीकी हरी पट्टी (नेविगेशन बटन के नीचे) */
+        /* नीचे हल्की गुलाबी पट्टी (नेविगेशन बटन के नीचे) */
         .nav-bar-strip {
             height: max(env(safe-area-inset-bottom, 0px), 44px);
             background-color: #34d399; /* फ़ीका हरा */
@@ -204,55 +204,105 @@
         };
     </script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=initTurnstile" async defer></script>
+
+    <style id="drexova-light-theme">
+        :root {
+            color-scheme: light;
+            --drexova-white: #FFFFFF;
+            --drexova-cream: #FFF8E8;
+            --drexova-pink: #FCE7F3;
+            --drexova-pink-strong: #EC4899;
+            --drexova-pink-dark: #9D174D;
+            --drexova-ink: #334155;
+        }
+        html, body { background: var(--drexova-cream) !important; color: var(--drexova-ink); }
+        body { background-image: linear-gradient(180deg, #FFFFFF 0%, #FFF8E8 58%, #FFFFFF 100%) !important; }
+        .status-bar-strip { background: var(--drexova-cream) !important; border-bottom: 1px solid #FBCFE8 !important; }
+        .nav-bar-strip { background: var(--drexova-pink) !important; border-top: 1px solid #F9A8D4 !important; }
+        /* Login: clean white/cream surface with soft pink highlights. */
+        #loginScreen { background: linear-gradient(135deg, #FFFFFF 0%, #FFF8E8 52%, #FCE7F3 100%) !important; color: var(--drexova-ink) !important; }
+        #loginScreen > div { color: var(--drexova-ink) !important; }
+        #loginScreen h1 { color: #334155 !important; }
+        #loginScreen h1 span, #loginScreen p, #loginScreen ul { color: #475569 !important; }
+        #loginScreen ul i { color: #DB2777 !important; }
+        #loginScreen > div > div:first-child { background: #FCE7F3 !important; color: #BE185D !important; box-shadow: 0 8px 24px rgba(236,72,153,.12) !important; }
+        #loginScreen a { color: #BE185D !important; }
+        #loginScreen > div > div:nth-of-type(2) { background: #FFFFFF !important; border: 1px solid #FBCFE8 !important; box-shadow: 0 12px 32px rgba(157,23,77,.08) !important; }
+        /* Main header and bottom navigation use white surfaces, not dark green bars. */
+        header > div:nth-child(2), nav > div:first-child { background: #FFFFFF !important; color: #334155 !important; border-top: 1px solid #FCE7F3; border-bottom: 1px solid #FBCFE8; }
+        header h1, header p, header .text-white, nav .text-white { color: #334155 !important; }
+        header .text-pink-100, header .text-pink-100\/90 { color: #9D174D !important; }
+        header select, header button { background: #FCE7F3 !important; color: #9D174D !important; border-color: #F9A8D4 !important; }
+        nav button { color: #9D174D !important; }
+        nav #navPillHome { background: #FCE7F3 !important; }
+        nav .nav-bar-strip { background: #FCE7F3 !important; }
+        /* Consistent pink accents and cream surfaces throughout the app. */
+        [class~="bg-pink-600"], [class~="bg-pink-700"], [class~="bg-pink-800"], [class~="bg-pink-700/90"], [class~="bg-pink-700/80"] { background-color: #FCE7F3 !important; color: #9D174D !important; }
+        [class~="bg-pink-500"], [class~="bg-pink-400"] { background-color: #F9A8D4 !important; }
+        [class~="text-pink-100"], [class~="text-pink-200"], [class~="text-pink-50"], [class~="text-pink-100/80"], [class~="text-pink-100/85"], [class~="text-pink-100/90"], [class~="text-pink-50/95"] { color: #9D174D !important; }
+        [class~="text-pink-600"], [class~="text-pink-700"], [class~="text-pink-800"], [class~="text-pink-900"] { color: #BE185D !important; }
+        [class~="bg-pink-50"], [class~="bg-pink-100"], [class~="bg-pink-50/85"], [class~="bg-pink-50/60"], [class~="bg-pink-50/50"], [class~="bg-pink-100"] { background-color: #FCE7F3 !important; }
+        [class~="border-pink-200"], [class~="border-pink-300"], [class~="border-pink-400"], [class~="border-pink-500/30"], [class~="border-pink-500/40"] { border-color: #F9A8D4 !important; }
+        [class~="ring-pink-500"], [class~="ring-pink-300"] { --tw-ring-color: #F9A8D4 !important; }
+        input:not([type="color"]), select, textarea { border-color: #E5B8CC; }
+        input:focus, select:focus, textarea:focus { --tw-ring-color: #F9A8D4 !important; border-color: #EC4899 !important; }
+        input[type="color"] { border-color: #F9A8D4 !important; }
+        /* The HTML editor is also light-themed for consistency. */
+        textarea#htmlCode, #htmlCode { background: #FFFCF5 !important; color: #334155 !important; border-color: #E5B8CC !important; }
+        .phone-frame { box-shadow: 0 20px 40px -12px rgba(157,23,77,.12), 0 0 0 6px #FCE7F3, 0 0 0 8px #F9A8D4 !important; }
+        ::-webkit-scrollbar-track { background: #FFF8E8 !important; }
+        ::-webkit-scrollbar-thumb { background: #F9A8D4 !important; }
+    </style>
+
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
     <!-- लॉगिन स्क्रीन -->
-    <div id="loginScreen" class="fixed inset-0 z-[60] overflow-y-auto bg-gradient-to-b from-emerald-700 via-emerald-600 to-teal-500">
+    <div id="loginScreen" class="fixed inset-0 z-[60] overflow-y-auto bg-gradient-to-br from-white via-[#FFF8E8] to-[#FCE7F3]">
         <div class="min-h-full flex flex-col items-center justify-center px-6 py-10 text-center text-white">
-            <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-emerald-600 shadow-xl mb-5">
+            <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-pink-600 shadow-xl mb-5">
                 <i class="fa-brands fa-android text-5xl"></i>
             </div>
-            <h1 class="text-3xl font-extrabold tracking-tight">APK <span class="text-emerald-100">Maker</span></h1>
-            <p class="mt-2 text-sm text-emerald-50/95 max-w-xs">वेबसाइट या HTML फ़ाइल से मिनटों में Play Store के लिए APK और AAB बनाएँ।</p>
+            <h1 class="text-3xl font-extrabold tracking-tight">APK <span class="text-pink-100">Maker</span></h1>
+            <p class="mt-2 text-sm text-pink-50/95 max-w-xs">वेबसाइट या HTML फ़ाइल से मिनटों में Play Store के लिए APK और AAB बनाएँ।</p>
 
-            <ul class="mt-6 space-y-2 text-sm text-emerald-50 text-left">
-                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> एक क्लिक में APK और AAB</li>
-                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> अपना आइकन, नाम और रंग</li>
-                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-200"></i> अपनी signing key के साथ</li>
+            <ul class="mt-6 space-y-2 text-sm text-pink-50 text-left">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-pink-200"></i> एक क्लिक में APK और AAB</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-pink-200"></i> अपना आइकन, नाम और रंग</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-pink-200"></i> अपनी signing key के साथ</li>
             </ul>
 
             <div class="mt-8 w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl text-slate-800">
                 <p class="text-sm font-bold mb-3">शुरू करने के लिए साइन इन करें</p>
                 <div id="googleSignInBtn" class="flex justify-center min-h-[44px]"></div>
-                <p class="mt-3 text-[11px] leading-snug text-slate-500">साइन इन करके आप <a href="https://drexova.in/apk-maker/privacy.html" class="underline text-emerald-700">गोपनीयता नीति</a> और <a href="https://drexova.in/apk-maker/terms.html" class="underline text-emerald-700">उपयोग की शर्तें</a> से सहमत होते हैं।</p>
+                <p class="mt-3 text-[11px] leading-snug text-slate-500">साइन इन करके आप <a href="https://drexova.in/apk-maker/privacy.html" class="underline text-pink-700">गोपनीयता नीति</a> और <a href="https://drexova.in/apk-maker/terms.html" class="underline text-pink-700">उपयोग की शर्तें</a> से सहमत होते हैं।</p>
             </div>
 
-            <p class="mt-6 text-[11px] text-emerald-100/85">मुफ़्त &middot; कार्ड की ज़रूरत नहीं</p>
+            <p class="mt-6 text-[11px] text-pink-100/85">मुफ़्त &middot; कार्ड की ज़रूरत नहीं</p>
         </div>
     </div>
 
 
-    <!-- हेडर रैपर: ऊपर फ़ीकी हरी पट्टी (50px) + पतली सफ़ेद लाइन + नीचे गहरा हरा हेडर -->
+    <!-- हेडर रैपर: ऊपर क्रीम रंग की पट्टी (50px) + पतली सफ़ेद लाइन + नीचे हल्का गुलाबी हेडर -->
     <header class="sticky top-0 z-30 shadow-md">
         <div class="status-bar-strip w-full"></div>
 
-        <div class="bg-emerald-600 text-white w-full">
+        <div class="bg-pink-600 text-white w-full">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2" style="height: 58px;">
-                <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-emerald-700/90 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-emerald-500/40 outline-none cursor-pointer shrink-0">
+                <select id="globalLangSelect" onchange="changeAppLanguage(this.value)" aria-label="Language" class="bg-pink-700/90 hover:bg-pink-800 text-white text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-xl border border-pink-500/40 outline-none cursor-pointer shrink-0">
                     <option value="hi">हिंदी</option>
                     <option value="en">English</option>
                     <option value="hg">Hinglish</option>
                 </select>
                 <div class="flex items-center justify-center space-x-2 min-w-0">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-pink-600 shadow-sm shrink-0">
                         <i class="fa-brands fa-android text-lg sm:text-xl"></i>
                     </div>
                     <div class="text-left min-w-0">
-                        <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-emerald-100">Maker</span></h1>
-                        <p id="headerSubTitle" class="text-[10px] sm:text-xs text-emerald-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
+                        <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-pink-100">Maker</span></h1>
+                        <p id="headerSubTitle" class="text-[10px] sm:text-xs text-pink-100/90 font-medium truncate mt-0.5">Website & HTML से ऐप बनाएं</p>
                     </div>
                 </div>
-                <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700/80 hover:bg-emerald-800 text-white border border-emerald-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
+                <button type="button" onclick="shareAppLink()" title="Share APK Maker" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-pink-700/80 hover:bg-pink-800 text-white border border-pink-500/30 flex items-center justify-center shadow-xs transition active:scale-95 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="18" cy="5" r="3"/>
                         <circle cx="6" cy="12" r="3"/>
@@ -270,7 +320,7 @@
         
         <!-- टोस्ट नोटिफिकेशन -->
         <div id="toastBox" class="hidden fixed bottom-28 right-4 left-4 sm:left-auto sm:right-5 z-50 max-w-sm mx-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
-            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
+            <i id="toastIcon" class="fa-solid fa-circle-check text-pink-400 text-xl shrink-0"></i>
             <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
         </div>
 
@@ -284,13 +334,13 @@
                     <!-- स्टेप 1 -->
                     <div>
                         <h2 class="text-xs sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
-                            <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-[11px] sm:text-sm flex items-center justify-center mr-1.5 sm:mr-2.5 font-bold shrink-0">1</span>
+                            <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-pink-100 text-pink-700 text-[11px] sm:text-sm flex items-center justify-center mr-1.5 sm:mr-2.5 font-bold shrink-0">1</span>
                             <span>सोर्स चुनें</span>
                         </h2>
                         <p class="text-[10px] sm:text-sm text-slate-500 mb-2.5 sm:mb-3.5 sm:ml-9">वेबसाइट का लिंक डालें या HTML कोड चुनें।</p>
 
                         <div class="grid grid-cols-2 gap-1 sm:gap-2 p-1 bg-slate-100 rounded-xl mb-3 sm:mb-4">
-                            <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center">
+                            <button type="button" id="tabUrl" onclick="switchMode('url')" class="py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-pink-700 shadow-sm transition flex items-center justify-center">
                                 <i class="fa-solid fa-globe mr-1"></i> URL
                             </button>
                             <button type="button" id="tabHtml" onclick="switchMode('html')" class="py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center">
@@ -306,7 +356,7 @@
                                     <i class="fa-solid fa-link text-[10px] sm:text-xs"></i>
                                 </span>
                                 <input type="url" id="websiteUrl" oninput="updatePreview()" placeholder="https://yourwebsite.com" 
-                                    class="w-full pl-7 sm:pl-9 pr-2 py-2 sm:py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-xs sm:text-sm placeholder:text-slate-400">
+                                    class="w-full pl-7 sm:pl-9 pr-2 py-2 sm:py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-pink-500 outline-none transition text-xs sm:text-sm placeholder:text-slate-400">
                             </div>
                         </div>
 
@@ -314,10 +364,10 @@
                         <div id="htmlInputSection" class="hidden space-y-2.5 sm:space-y-3">
                             <div>
                                 <label class="block text-[10px] sm:text-sm font-medium text-slate-700 mb-1">HTML फाइल (.html)</label>
-                                <label class="flex flex-col items-center justify-center w-full h-20 sm:h-24 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-400 transition">
+                                <label class="flex flex-col items-center justify-center w-full h-20 sm:h-24 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-pink-50/50 hover:border-pink-400 transition">
                                     <div class="flex flex-col items-center justify-center p-1.5 text-center">
-                                        <i class="fa-solid fa-cloud-arrow-up text-base sm:text-xl text-emerald-600 mb-0.5"></i>
-                                        <p class="text-[10px] sm:text-xs text-slate-600 font-semibold text-emerald-600">फाइल चुनें</p>
+                                        <i class="fa-solid fa-cloud-arrow-up text-base sm:text-xl text-pink-600 mb-0.5"></i>
+                                        <p class="text-[10px] sm:text-xs text-slate-600 font-semibold text-pink-600">फाइल चुनें</p>
                                         <p id="uploadedFileName" class="text-[9px] sm:text-[11px] text-slate-400 truncate max-w-full">कोई फाइल नहीं</p>
                                     </div>
                                     <input type="file" id="htmlFileInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
@@ -327,10 +377,10 @@
                             <div>
                                 <div class="flex justify-between items-center mb-1">
                                     <label class="block text-[10px] sm:text-sm font-medium text-slate-700">HTML कोड:</label>
-                                    <button type="button" onclick="loadSampleHtml()" class="text-[10px] sm:text-xs text-emerald-600 hover:underline font-medium">सैंपल</button>
+                                    <button type="button" onclick="loadSampleHtml()" class="text-[10px] sm:text-xs text-pink-600 hover:underline font-medium">सैंपल</button>
                                 </div>
                                 <textarea id="htmlCodeInput" rows="4" oninput="updatePreview()" placeholder="<h1>नमस्ते दुनिया!</h1>" 
-                                    class="w-full p-2 sm:p-3 border border-slate-300 rounded-xl font-mono text-[10px] sm:text-xs bg-slate-900 text-emerald-400 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                                    class="w-full p-2 sm:p-3 border border-slate-300 rounded-xl font-mono text-[10px] sm:text-xs bg-slate-900 text-pink-400 focus:ring-2 focus:ring-pink-500 outline-none"></textarea>
                             </div>
                         </div>
                     </div>
@@ -338,7 +388,7 @@
                     <!-- स्टेप 2 -->
                     <div class="pt-3.5 sm:pt-5 border-t border-slate-100">
                         <h2 class="text-xs sm:text-lg font-bold text-slate-900 mb-1 flex items-center">
-                            <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-emerald-100 text-emerald-700 text-[11px] sm:text-sm flex items-center justify-center mr-1.5 sm:mr-2.5 font-bold shrink-0">2</span>
+                            <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-pink-100 text-pink-700 text-[11px] sm:text-sm flex items-center justify-center mr-1.5 sm:mr-2.5 font-bold shrink-0">2</span>
                             <span>नाम, पैकेज व आइकन</span>
                         </h2>
                         <p class="text-[10px] sm:text-sm text-slate-500 mb-2.5 sm:mb-3.5 sm:ml-9">Play Store और मोबाइल पर दिखने वाली जानकारी।</p>
@@ -347,12 +397,12 @@
                             <div>
                                 <label class="block text-[10px] sm:text-sm font-medium text-slate-700 mb-1">ऐप का नाम</label>
                                 <input type="text" id="appName" oninput="updatePreview()" placeholder="उदा. Chat With Me" 
-                                    class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm placeholder:text-slate-400">
+                                    class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-pink-500 outline-none text-xs sm:text-sm placeholder:text-slate-400">
                             </div>
                             <div>
                                 <label class="block text-[10px] sm:text-sm font-medium text-slate-700 mb-1">पैकेज नाम (ID)</label>
                                 <input type="text" id="packageName" placeholder="com.yourname.app" 
-                                    class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-xs sm:text-sm font-mono placeholder:text-slate-400">
+                                    class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-pink-500 outline-none text-xs sm:text-sm font-mono placeholder:text-slate-400">
                             </div>
                         </div>
 
@@ -369,7 +419,7 @@
                             <div>
                                 <label class="block text-[10px] sm:text-sm font-medium text-slate-700 mb-1">ऐप आइकन</label>
                                 <input type="file" id="appIconInput" accept="image/*" onchange="handleIconUpload(event)" 
-                                    class="w-full text-[10px] sm:text-xs text-slate-500 file:mr-1.5 sm:file:mr-2.5 file:py-1.5 sm:file:py-2 file:px-2 sm:file:px-3 file:rounded-lg file:border-0 file:text-[10px] sm:file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                                    class="w-full text-[10px] sm:text-xs text-slate-500 file:mr-1.5 sm:file:mr-2.5 file:py-1.5 sm:file:py-2 file:px-2 sm:file:px-3 file:rounded-lg file:border-0 file:text-[10px] sm:file:text-xs file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100">
                             </div>
                         </div>
                     </div>
@@ -379,8 +429,8 @@
                 <!-- दायाँ कॉलम: लाइव मोबाइल प्रीव्यू -->
                 <div class="col-span-5 w-full flex flex-col items-center sticky top-32 sm:top-36">
                     <div class="mb-2 sm:mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-                        <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800">
-                            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
+                        <span class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-pink-100 text-pink-800">
+                            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-pink-500 mr-1 animate-pulse"></span>
                             लाइव प्रीव्यू
                         </span>
                         <button type="button" onclick="triggerSplashPreview()" class="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
@@ -431,15 +481,15 @@
 
             <!-- स्टेप 3: Play Store .AAB व .APK 1-Click Build और डायरेक्ट डाउनलोड बटन -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-3.5">
-                <div class="bg-emerald-50/85 border border-emerald-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
+                <div class="bg-pink-50/85 border border-pink-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
                     <div class="flex items-center space-x-2">
-                        <i class="fa-brands fa-google-play text-emerald-700 text-base sm:text-lg"></i>
+                        <i class="fa-brands fa-google-play text-pink-700 text-base sm:text-lg"></i>
                         <span class="text-sm sm:text-base font-bold text-slate-900">Play Store .AAB व .APK बनाएं (1-Click Build)</span>
                     </div>
                     <p class="text-xs text-slate-600">ऊपर अपनी जानकारी भरें और सीधे <b>APK & AAB</b> जनरेट करें।</p>
                     <div id="authBox" class="space-y-2">
-                        <div id="authUser" class="hidden flex items-center justify-between text-xs bg-white border border-emerald-200 rounded-xl px-3 py-2">
-                            <span id="authUserText" class="font-semibold text-emerald-700 truncate"></span>
+                        <div id="authUser" class="hidden flex items-center justify-between text-xs bg-white border border-pink-200 rounded-xl px-3 py-2">
+                            <span id="authUserText" class="font-semibold text-pink-700 truncate"></span>
                             <button type="button" onclick="googleSignOut()" class="text-slate-500 underline shrink-0 ml-2">साइन आउट</button>
                         </div>
                     </div>
@@ -447,12 +497,12 @@
                     <button type="button" id="cloudBuildBtn" onclick="triggerGitHubApkBuild()" class="w-full py-3.5 sm:py-4 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center justify-center">
                         <i class="fa-solid fa-cloud-bolt mr-2 text-amber-400"></i> <span>APK & AAB बिल्ड करें</span>
                     </button>
-                    <div id="cloudBuildStatus" class="hidden text-xs p-3.5 rounded-xl bg-white text-emerald-900 border border-emerald-300 shadow-sm space-y-1"></div>
+                    <div id="cloudBuildStatus" class="hidden text-xs p-3.5 rounded-xl bg-white text-pink-900 border border-pink-300 shadow-sm space-y-1"></div>
                 </div>
 
                 <!-- शुरुआत में hidden रहेगी; काले बटन पर क्लिक करने के बाद ही दिखेगी -->
                 <button type="button" id="buildBtn" onclick="downloadLatestPlayStoreBundle()" 
-                    class="hidden w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait">
+                    class="hidden w-full py-3.5 px-4 bg-pink-200 text-pink-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait">
                     <i id="downloadBtnIcon" class="fa-solid fa-spinner fa-spin mr-2"></i>
                     <span id="downloadBtnText">Please Wait</span>
                 </button>
@@ -461,7 +511,7 @@
             <!-- फीचर कार्ड्स -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-1">
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs flex sm:block items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 sm:mb-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center shrink-0 sm:mb-2.5">
                         <i class="fa-brands fa-google-play text-base"></i>
                     </div>
                     <div>
@@ -496,13 +546,13 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
+                            <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></span>
                             <span id="guideMainTitle">APK बनाने की पूरी स्टेप-बाय-स्टेप गाइड</span>
                         </h2>
                         <p id="guideSubTitle" class="text-xs sm:text-sm text-slate-500 mt-1">अपनी भाषा चुनें और आसानी से Website या HTML से Android App बनाएं</p>
                     </div>
                     <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start sm:self-auto shrink-0">
-                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition">हिंदी</button>
+                        <button type="button" onclick="setGuideLang('hi')" id="langBtnHi" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-pink-700 shadow-xs transition">हिंदी</button>
                         <button type="button" onclick="setGuideLang('en')" id="langBtnEn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">English</button>
                         <button type="button" onclick="setGuideLang('hg')" id="langBtnHg" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Hinglish</button>
                     </div>
@@ -514,7 +564,7 @@
         <!-- ==================== पेज 3: प्रोफ़ाइल ==================== -->
         <section id="pageProfile" class="hidden max-w-2xl mx-auto space-y-4">
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="h-28 sm:h-32 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 relative">
+                <div class="h-28 sm:h-32 bg-gradient-to-r from-pink-600 via-teal-600 to-cyan-700 relative">
                     <button type="button" id="toggleEditProfileBtn" onclick="toggleProfileEdit()" class="absolute top-3 right-3 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
                         <i class="fa-solid fa-pen-to-square"></i> <span id="editBtnLabel">Edit Profile</span>
                     </button>
@@ -523,10 +573,10 @@
                 <div class="px-5 sm:px-8 pb-7">
                     <div class="relative -mt-14 sm:-mt-16 mb-4 flex flex-col items-center">
                         <div class="relative">
-                            <div id="profileAvatarContainer" onclick="if(isEditingProfile) triggerProfilePhotoPick()" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emerald-600 flex items-center justify-center">
+                            <div id="profileAvatarContainer" onclick="if(isEditingProfile) triggerProfilePhotoPick()" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-pink-600 flex items-center justify-center">
                                 <img id="profileAvatarImg" src="https://placehold.co/256x256/059669/ffffff?text=APP" alt="Profile Avatar" class="w-full h-full object-cover">
                             </div>
-                            <button type="button" id="profileCameraBtn" onclick="triggerProfilePhotoPick()" title="फोटो या लोगो बदलें" class="hidden absolute bottom-0 right-0 z-20 w-10 h-10 bg-slate-900 hover:bg-emerald-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
+                            <button type="button" id="profileCameraBtn" onclick="triggerProfilePhotoPick()" title="फोटो या लोगो बदलें" class="hidden absolute bottom-0 right-0 z-20 w-10 h-10 bg-slate-900 hover:bg-pink-600 text-white rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition active:scale-95">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
                                     <circle cx="12" cy="13" r="3"/>
@@ -541,7 +591,7 @@
                             <h2 id="displayProfileName" class="text-xl sm:text-2xl font-bold text-slate-900">Your Name</h2>
                             <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">@<span id="displayProfileUsername">username</span></p>
                             <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
-                                <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full font-medium">
+                                <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-pink-700 bg-pink-50 px-3 py-1 rounded-full font-medium">
                                     <i class="fa-solid fa-envelope"></i>
                                     <span id="displayProfileEmail">yourname@gmail.com</span>
                                 </p>
@@ -563,33 +613,33 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">आपका नाम / डेवलपर नाम</label>
-                                <input type="text" id="inputProfileName" required placeholder="उदा. Vinod Kumar" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-400">
+                                <input type="text" id="inputProfileName" required placeholder="उदा. Vinod Kumar" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 outline-none placeholder:text-slate-400">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-sm font-bold">@</span>
-                                    <input type="text" id="inputProfileUsername" required placeholder="उदा. vklohamror" class="w-full pl-8 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-400">
+                                    <input type="text" id="inputProfileUsername" required placeholder="उदा. vklohamror" class="w-full pl-8 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 outline-none placeholder:text-slate-400">
                                 </div>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Gmail पता</label>
-                                <input type="email" id="inputProfileEmail" required placeholder="उदा. drexovaofficial@gmail.com" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-400">
+                                <input type="email" id="inputProfileEmail" required placeholder="उदा. drexovaofficial@gmail.com" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 outline-none placeholder:text-slate-400">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">मोबाइल नंबर (Mobile Number)</label>
-                                <input type="tel" id="inputProfilePhone" placeholder="+91 1234567890" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-400">
+                                <input type="tel" id="inputProfilePhone" placeholder="+91 1234567890" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 outline-none placeholder:text-slate-400">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Bio (अपने या अपने ऐप्स के बारे में लिखें)</label>
-                            <textarea id="inputProfileBio" rows="3" placeholder="अपने बारे में या अपने ऐप्स के बारे में लिखें..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none placeholder:text-slate-400"></textarea>
+                            <textarea id="inputProfileBio" rows="3" placeholder="अपने बारे में या अपने ऐप्स के बारे में लिखें..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 outline-none placeholder:text-slate-400"></textarea>
                         </div>
                         <div class="flex gap-3 pt-2">
                             <button type="button" onclick="toggleProfileEdit(false)" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">रद्द करें</button>
-                            <button type="submit" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md shadow-emerald-200 transition">सेव करें (Save)</button>
+                            <button type="submit" class="flex-1 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl text-sm shadow-md shadow-pink-200 transition">सेव करें (Save)</button>
                         </div>
                     </form>
                 </div>
@@ -597,7 +647,7 @@
 
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
                 <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-xs">
-                    <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1.5">
+                    <div class="w-9 h-9 mx-auto rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center mb-1.5">
                         <i class="fa-brands fa-android text-lg"></i>
                     </div>
                     <p class="text-sm sm:text-base font-extrabold text-slate-900">SDK 35</p>
@@ -622,7 +672,7 @@
             <div class="bg-white border border-slate-200 rounded-3xl divide-y divide-slate-100 overflow-hidden shadow-xs">
                 <button type="button" onclick="switchBottomTab('home')" class="w-full px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition text-left">
                     <div class="flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-hammer"></i></span>
+                        <span class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-hammer"></i></span>
                         <div>
                             <p class="text-xs sm:text-sm font-bold text-slate-900">नया Android App बनाएं</p>
                             <p class="text-[11px] text-slate-500">Website URL या HTML से तुरंत APK & AAB जनरेट करें</p>
@@ -687,11 +737,11 @@
                     <span>ज़ूम (Zoom)</span>
                     <span><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-                <input type="range" id="cropZoomSlider" min="0.5" max="3" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-emerald-600 cursor-pointer">
+                <input type="range" id="cropZoomSlider" min="0.5" max="3" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-pink-600 cursor-pointer">
             </div>
             <div class="flex gap-3 pt-1">
                 <button type="button" onclick="closeCropModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">रद्द करें</button>
-                <button type="button" onclick="applyCroppedImage()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md">क्रॉप और सेव करें</button>
+                <button type="button" onclick="applyCroppedImage()" class="flex-1 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl text-sm shadow-md">क्रॉप और सेव करें</button>
             </div>
         </div>
     </div>
@@ -699,7 +749,7 @@
     <!-- Privacy Policy मोडल -->
     <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 bg-emerald-600 text-white flex items-center justify-between shrink-0">
+            <div class="px-5 py-4 bg-pink-600 text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-lg"></i>
                     <h3 class="text-base sm:text-lg font-bold">Privacy Policy - APK Maker</h3>
@@ -710,8 +760,8 @@
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
                     <p><strong>App / Tool Name:</strong> APK Maker</p>
                     <p><strong>Developer:</strong> Vinod Kumar</p>
-                    <p><strong>Official Website:</strong> <a href="https://drexova.in/apk-maker/" target="_blank" class="text-emerald-600 underline">https://drexova.in/apk-maker/</a></p>
-                    <p><strong>Contact Email:</strong> <a href="mailto:drexovaofficial@gmail.com" class="text-emerald-600 underline">drexovaofficial@gmail.com</a></p>
+                    <p><strong>Official Website:</strong> <a href="https://drexova.in/apk-maker/" target="_blank" class="text-pink-600 underline">https://drexova.in/apk-maker/</a></p>
+                    <p><strong>Contact Email:</strong> <a href="mailto:drexovaofficial@gmail.com" class="text-pink-600 underline">drexovaofficial@gmail.com</a></p>
                 </div>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">1. Information Collection & Privacy-First Design</h4>
                 <p><strong>Vinod Kumar</strong> built <strong>APK Maker</strong> as a client-side utility to convert websites and HTML files into Android packages (<code>.APK</code> & <code>.AAB</code>). We do not store your personal files, website URLs, or HTML code on any external database.</p>
@@ -720,17 +770,17 @@
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">3. Local Profile Storage</h4>
                 <p>Profile details (Name, Username, Gmail, Mobile Number, Bio, and Avatar) are saved locally in your own browser storage (<code>localStorage</code>) for your convenience.</p>
                 <h4 class="font-bold text-slate-900 text-sm sm:text-base">4. Contact Developer</h4>
-                <p>For any support, privacy questions, or inquiries, please email <a href="mailto:drexovaofficial@gmail.com" class="text-emerald-600 font-semibold underline">drexovaofficial@gmail.com</a>.</p>
+                <p>For any support, privacy questions, or inquiries, please email <a href="mailto:drexovaofficial@gmail.com" class="text-pink-600 font-semibold underline">drexovaofficial@gmail.com</a>.</p>
             </div>
             <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-right shrink-0">
-                <button type="button" onclick="closePrivacyModal()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-xs sm:text-sm">बंद करें (Close)</button>
+                <button type="button" onclick="closePrivacyModal()" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl text-xs sm:text-sm">बंद करें (Close)</button>
             </div>
         </div>
     </div>
 
-    <!-- बॉटम नेविगेशन फुटर: ऊपर गहरा हरा ऐप मेनू + पतली सफ़ेद लाइन + नीचे फ़ीकी हरी पट्टी -->
+    <!-- बॉटम नेविगेशन फुटर: ऊपर हल्का गुलाबी ऐप मेनू + पतली सफ़ेद लाइन + नीचे फ़ीकी हरी पट्टी -->
     <nav class="fixed bottom-0 inset-x-0 z-40 shadow-[0_-2px_10px_rgba(5,150,105,0.2)]">
-        <div class="bg-emerald-600 w-full">
+        <div class="bg-pink-600 w-full">
             <div class="max-w-lg mx-auto grid grid-cols-3 px-2" style="height: 54px;">
                 <button type="button" onclick="switchBottomTab('home')" id="navBtnHome" class="flex flex-col items-center justify-center gap-0.5 text-white font-bold transition">
                     <span id="navPillHome" class="px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition">
@@ -738,13 +788,13 @@
                     </span>
                     <span id="navLabelHome" class="text-[11px] leading-none">होम</span>
                 </button>
-                <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                <button type="button" onclick="switchBottomTab('guide')" id="navBtnGuide" class="flex flex-col items-center justify-center gap-0.5 text-pink-100/80 hover:text-white font-medium transition">
                     <span id="navPillGuide" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
                         <i class="fa-solid fa-book-open text-xs sm:text-sm"></i>
                     </span>
                     <span id="navLabelGuide" class="text-[11px] leading-none">गाइड</span>
                 </button>
-                <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition">
+                <button type="button" onclick="switchBottomTab('profile')" id="navBtnProfile" class="flex flex-col items-center justify-center gap-0.5 text-pink-100/80 hover:text-white font-medium transition">
                     <span id="navPillProfile" class="px-3.5 py-0.5 rounded-full flex items-center justify-center transition">
                         <i class="fa-solid fa-circle-user text-xs sm:text-sm"></i>
                     </span>
@@ -771,9 +821,9 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #f0fdf4; color: #064e3b; }
+        body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #FFF8E8; color: #334155; }
         .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        button { background: #059669; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; margin-top: 15px; cursor: pointer; }
+        button { background: #FCE7F3; color: #9D174D; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; margin-top: 15px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -793,7 +843,7 @@
             txt.textContent = msg;
             icon.className = isError
                 ? 'fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0'
-                : 'fa-solid fa-circle-check text-emerald-400 text-xl shrink-0';
+                : 'fa-solid fa-circle-check text-pink-400 text-xl shrink-0';
             box.classList.remove('hidden');
             setTimeout(() => box.classList.add('hidden'), 4000);
         }
@@ -869,7 +919,7 @@
                     pills[key].className = 'px-3.5 py-0.5 rounded-full bg-white/25 flex items-center justify-center transition';
                 } else {
                     pages[key].classList.add('hidden');
-                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-100/80 hover:text-white font-medium transition';
+                    btns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-pink-100/80 hover:text-white font-medium transition';
                     pills[key].className = 'px-3.5 py-0.5 rounded-full flex items-center justify-center transition';
                 }
             });
@@ -1036,7 +1086,7 @@
             ['hi', 'en', 'hg'].forEach(l => {
                 const btn = document.getElementById('langBtn' + l.charAt(0).toUpperCase() + l.slice(1));
                 btn.className = l === lang
-                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
+                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-pink-700 shadow-xs transition'
                     : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
             });
             renderGuideContent(lang);
@@ -1049,18 +1099,18 @@
 
             const area = document.getElementById('guideContentArea');
             area.innerHTML = `
-                <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 sm:p-6">
-                    <h3 class="text-sm sm:text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-globe text-emerald-600"></i> ${data.webTitle}
+                <div class="bg-pink-50/60 border border-pink-200 rounded-2xl p-4 sm:p-6">
+                    <h3 class="text-sm sm:text-lg font-bold text-pink-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-pink-600"></i> ${data.webTitle}
                     </h3>
                     <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                        ${data.webSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
+                        ${data.webSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-pink-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
                     </ol>
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
                     <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-file-code text-emerald-600"></i> ${data.htmlTitle}
+                        <i class="fa-solid fa-file-code text-pink-600"></i> ${data.htmlTitle}
                     </h3>
                     <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
                         ${data.htmlSteps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}
@@ -1089,7 +1139,7 @@
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
                     <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-question text-emerald-600"></i> ${data.faqTitle}
+                        <i class="fa-solid fa-circle-question text-pink-600"></i> ${data.faqTitle}
                     </h3>
                     <div class="space-y-2.5">
                         ${data.faqs.map(f => `
@@ -1190,13 +1240,13 @@
                 viewMode.classList.add('hidden');
                 editMode.classList.remove('hidden');
                 camBtn.classList.remove('hidden');
-                avatarBox.classList.add('cursor-pointer', 'ring-4', 'ring-emerald-300');
+                avatarBox.classList.add('cursor-pointer', 'ring-4', 'ring-pink-300');
                 btnLabel.textContent = 'View Profile';
             } else {
                 viewMode.classList.remove('hidden');
                 editMode.classList.add('hidden');
                 camBtn.classList.add('hidden');
-                avatarBox.classList.remove('cursor-pointer', 'ring-4', 'ring-emerald-300');
+                avatarBox.classList.remove('cursor-pointer', 'ring-4', 'ring-pink-300');
                 btnLabel.textContent = 'Edit Profile';
             }
         }
@@ -1350,12 +1400,12 @@
             const htmlSec = document.getElementById('htmlInputSection');
 
             if (mode === 'url') {
-                tabUrl.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabUrl.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-pink-700 shadow-sm transition flex items-center justify-center';
                 tabHtml.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
                 urlSec.classList.remove('hidden');
                 htmlSec.classList.add('hidden');
             } else {
-                tabHtml.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-emerald-700 shadow-sm transition flex items-center justify-center';
+                tabHtml.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold bg-white text-pink-700 shadow-sm transition flex items-center justify-center';
                 tabUrl.className = 'py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg text-[10px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center';
                 htmlSec.classList.remove('hidden');
                 urlSec.classList.add('hidden');
@@ -1579,7 +1629,7 @@
                 window.currentBuildId = result.build_id;
                 statusBox.classList.remove('hidden');
                 statusBox.innerHTML = `
-                    <p class="font-bold text-emerald-700">🎉 Build request स्वीकार हो गई!</p>
+                    <p class="font-bold text-pink-700">🎉 Build request स्वीकार हो गई!</p>
                     <p class="text-slate-600">APK और AAB तैयार होने तक इस पेज को खुला रखें। तैयार होने पर नीचे डाउनलोड बटन सक्रिय होगा।</p>
                 `;
                 showToast('बिल्ड शुरू हो गया है! कृपया प्रतीक्षा करें।');
@@ -1614,7 +1664,7 @@
             }
 
             dlBtn.classList.remove('hidden');
-            dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-200 text-emerald-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
+            dlBtn.className = 'w-full py-3.5 px-4 bg-pink-200 text-pink-800 font-bold rounded-xl transition flex items-center justify-center text-xs sm:text-sm cursor-wait';
             dlIcon.className = 'fa-solid fa-spinner fa-spin mr-2';
             dlText.textContent = 'बिल्ड हो रहा है...';
 
@@ -1647,11 +1697,11 @@
                         pollFinished = true;
                         clearInterval(buildPollTimer);
                         readyArtifactId = data.artifact_id;
-                        dlBtn.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
+                        dlBtn.className = 'w-full py-3.5 px-4 bg-pink-600 hover:bg-pink-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center text-xs sm:text-sm cursor-pointer';
                         dlIcon.className = 'fa-solid fa-download mr-2';
                         dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
                         statusBox.classList.remove('hidden');
-                        statusBox.innerHTML = '<p class="font-bold text-emerald-700">🎉 आपकी APK और AAB तैयार हैं। डाउनलोड बटन दबाएँ।</p>';
+                        statusBox.innerHTML = '<p class="font-bold text-pink-700">🎉 आपकी APK और AAB तैयार हैं। डाउनलोड बटन दबाएँ।</p>';
                         showToast('आपकी फ़ाइलें तैयार हैं! अब डाउनलोड करें।');
                     } else if (data.state === 'completed' && data.conclusion !== 'success') {
                         pollFinished = true;
