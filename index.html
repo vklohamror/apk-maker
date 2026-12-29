@@ -61,6 +61,47 @@
             background-color: #34d399; /* फ़ीका हरा */
             border-top: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
+    
+        /* DREXOVA native-app safe areas and polished system bars */
+        :root {
+            color-scheme: light;
+            --app-surface: #FFF8E8;
+            --app-ink: #334155;
+        }
+        html, body {
+            background: var(--app-surface) !important;
+            min-height: 100%;
+            padding-top: 0 !important;
+            padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        .status-bar-strip {
+            height: max(env(safe-area-inset-top, 0px), 30px) !important;
+            min-height: 30px;
+            background: var(--app-surface) !important;
+            border: 0 !important;
+        }
+        header {
+            background: var(--app-surface) !important;
+            padding-top: 0 !important;
+        }
+        header > div:nth-child(2) {
+            min-height: 62px !important;
+        }
+        .nav-bar-strip {
+            height: max(env(safe-area-inset-bottom, 0px), 18px) !important;
+            min-height: 18px;
+            background: var(--app-surface) !important;
+            border: 0 !important;
+        }
+        nav {
+            background: var(--app-surface) !important;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        /* Do not paint a dark block behind Android's gesture/navigation area. */
+        @supports (padding: max(0px)) {
+            body { padding-bottom: calc(54px + max(env(safe-area-inset-bottom, 0px), 0px)) !important; }
+        }
+
     </style>
     <!-- Google Login: Chrome browser bridge for Android WebView + normal GIS for desktop browser -->
     <script>
