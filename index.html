@@ -62,30 +62,22 @@
             border-top: 1px solid rgba(255, 255, 255, 0.9); /* पतली सफ़ेद लाइन */
         }
     </style>
-    <!-- Google साइन इन: GIS popup/button callback; token केवल sessionStorage में -->
+    <!-- Google Login: Chrome browser bridge for Android WebView + normal GIS for desktop browser -->
     <script>
         window.GOOGLE_CLIENT_ID = "674839248076-7pshj2rbnrk2o9t9rj1ur85j6eafgfqt.apps.googleusercontent.com";
         window.googleIdToken = null;
-
-        try {
-            window.googleIdToken = sessionStorage.getItem('gidt') || null;
-        } catch (e) {
-            window.googleIdToken = null;
-        }
+        try { window.googleIdToken = sessionStorage.getItem('gidt') || null; } catch (e) {}
 
         function parseJwt(token) {
             try {
                 if (typeof token !== 'string') return null;
-                var parts = token.split('.');
-                if (parts.length !== 3) return null;
+                var parts = token.split('.'); if (parts.length !== 3) return null;
                 var payload = parts[1].replace(/-/g, '+').replace(/_/g, '/');
                 payload += '='.repeat((4 - payload.length % 4) % 4);
-                return JSON.parse(decodeURIComponent(atob(payload).split('').map(function (c) {
+                return JSON.parse(decodeURIComponent(atob(payload).split('').map(function(c) {
                     return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
                 }).join('')));
-            } catch (e) {
-                return null;
-            }
+            } catch (e) { return null; }
         }
 
         function applyAuthUI() {
@@ -93,91 +85,76 @@
             var box = document.getElementById('authUser');
             var txt = document.getElementById('authUserText');
             var info = window.googleIdToken ? parseJwt(window.googleIdToken) : null;
-            var valid = !!(info && info.exp * 1000 > Date.now() + 60000 && info.email);
-
+            var valid = !!(info && info.exp * 1000 > Date.now() + 60000 && info.email && info.sub);
             if (!valid) {
                 window.googleIdToken = null;
                 try { sessionStorage.removeItem('gidt'); } catch (e) {}
             }
-
             if (login) login.classList.toggle('hidden', valid);
             if (box) box.classList.toggle('hidden', !valid);
             if (txt && valid) txt.textContent = '✅ ' + (info.name || 'Google User') + ' (' + info.email + ')';
             if (valid) {
-                var n = document.getElementById('displayProfileName');
-                var email = document.getElementById('displayProfileEmail');
-                var avatar = document.getElementById('profileAvatarImg');
-                if (n && info.name) n.textContent = info.name;
-                if (email) email.textContent = info.email;
-                if (avatar && info.picture) avatar.src = info.picture;
+                var n=document.getElementById('displayProfileName'), em=document.getElementById('displayProfileEmail'), av=document.getElementById('profileAvatarImg');
+                if (n && info.name) n.textContent=info.name;
+                if (em) em.textContent=info.email;
+                if (av && info.picture) av.src=info.picture;
             }
             if (document.body) document.body.style.overflow = valid ? '' : 'hidden';
             return valid;
         }
-
         document.addEventListener('DOMContentLoaded', applyAuthUI);
 
-        function onGoogleCredential(response) {
-            if (!response || !response.credential) {
-                showToast('Google साइन-इन पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।', true);
+        async function onGoogleCredential(response) {
+            if (!response || !response.credential) { showToast('Google साइन-इन पूरा नहीं हुआ। दोबारा कोशिश करें।', true); return; }
+            var info=parseJwt(response.credential);
+            if (!info || !info.sub || !info.email || info.exp*1000 <= Date.now()+60000) { showToast('Google Login token मान्य नहीं है।', true); return; }
+
+            // This page is opened in Chrome only for an Android app login hand-off.
+            var params = new URLSearchParams(location.search);
+            if (params.get('drexova_external_login') === '1') {
+                try {
+                    var r=await fetch('https://apkmaker-api.vklohamror.workers.dev/auth/bridge', {
+                        method:'POST', headers:{'Content-Type':'application/json'},
+                        body:JSON.stringify({id_token:response.credential})
+                    });
+                    var data=await r.json().catch(function(){return {};});
+                    if (!r.ok || !data.ok || !data.callback_url) throw new Error(data.error || 'Login hand-off failed');
+                    location.href=data.callback_url;
+                } catch(e) { var msg=document.getElementById('externalAuthError'); if(msg) msg.textContent='लॉगिन वापस ऐप में नहीं जा सका: '+(e.message||'त्रुटि'); }
                 return;
             }
-
-            var info = parseJwt(response.credential);
-            if (!info || !info.sub || !info.email || info.exp * 1000 <= Date.now() + 60000) {
-                showToast('Google से मिला लॉगिन टोकन मान्य नहीं है। दोबारा साइन-इन करें।', true);
-                return;
-            }
-
-            window.googleIdToken = response.credential;
-            try { sessionStorage.setItem('gidt', response.credential); } catch (e) {}
+            window.googleIdToken=response.credential;
+            try { sessionStorage.setItem('gidt', response.credential); } catch(e) {}
             applyAuthUI();
-            showToast('Google साइन-इन सफल हुआ। अब ऐप की जानकारी भर सकते हैं।');
+            showToast('Google साइन-इन सफल हुआ।');
         }
 
         function googleSignOut() {
-            window.googleIdToken = null;
-            try { sessionStorage.removeItem('gidt'); } catch (e) {}
-            try {
-                if (window.google && google.accounts && google.accounts.id) {
-                    google.accounts.id.disableAutoSelect();
-                }
-            } catch (e) {}
+            window.googleIdToken=null;
+            try { sessionStorage.removeItem('gidt'); } catch(e) {}
+            try { if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch(e) {}
             applyAuthUI();
         }
 
-        window.initGoogleSignIn = function () {
-            var start = function () {
-                var button = document.getElementById('googleSignInBtn');
-                if (!window.google || !google.accounts || !google.accounts.id || !button) return;
-
-                try {
-                    google.accounts.id.initialize({
-                        client_id: window.GOOGLE_CLIENT_ID,
-                        callback: onGoogleCredential,
-                        auto_select: false,
-                        itp_support: true
-                    });
-                    button.innerHTML = '';
-                    google.accounts.id.renderButton(button, {
-                        theme: 'outline',
-                        size: 'large',
-                        text: 'continue_with',
-                        shape: 'pill',
-                        locale: 'en',
-                        width: 250
-                    });
-                    applyAuthUI();
-                } catch (e) {
-                    showToast('Google Login लोड नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।', true);
+        window.initGoogleSignIn=function() {
+            var start=function() {
+                var button=document.getElementById('googleSignInBtn');
+                if(!button) return;
+                // Native Capacitor APK: use Chrome Custom Tab, never the embedded WebView popup.
+                if (window.DrexovaNativeAuth && window.DrexovaNativeAuth.isNative) {
+                    button.innerHTML='<button type="button" id="drexovaNativeGoogleBtn" style="background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:11px 20px;font-weight:700;color:#334155;width:100%;">Google से जारी रखें</button><p id="externalAuthError" style="font-size:11px;color:#be123c;margin-top:8px"></p>';
+                    document.getElementById('drexovaNativeGoogleBtn').onclick=function(){ window.DrexovaNativeAuth.startLogin(); };
+                    applyAuthUI(); return;
                 }
+                if(!window.google || !google.accounts || !google.accounts.id) return;
+                try {
+                    google.accounts.id.initialize({client_id:window.GOOGLE_CLIENT_ID,callback:onGoogleCredential,auto_select:false,itp_support:true});
+                    button.innerHTML='';
+                    google.accounts.id.renderButton(button,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'en',width:250});
+                    applyAuthUI();
+                } catch(e) { showToast('Google Login लोड नहीं हुआ। पेज रीफ्रेश करें।',true); }
             };
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', start, { once: true });
-            } else {
-                start();
-            }
+            if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
         };
     </script>
     <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
@@ -833,6 +810,8 @@
         <button onclick="document.getElementById('msg').innerText = 'बटन सफलतापूर्वक काम कर रहा है! 🎉'">क्लिक करें</button>
         <p id="msg" style="font-weight:bold; margin-top:15px;"></p>
     </div>
+
+
 </body>
 </html>`;
 
@@ -1784,6 +1763,37 @@
                 }
             }
         }
+    </script>
+
+
+    <script type="module">
+      // Capacitor native bridge: external Chrome login + app deep-link return.
+      try {
+        const [{ Browser }, { App }] = await Promise.all([
+          import('https://esm.sh/@capacitor/browser@6.0.0'),
+          import('https://esm.sh/@capacitor/app@6.0.0')
+        ]);
+        const cap=window.Capacitor;
+        const native=!!(cap && cap.isNativePlatform && cap.isNativePlatform());
+        window.DrexovaNativeAuth={isNative:native,startLogin:async function(){
+          const u=new URL(location.href);u.searchParams.set('drexova_external_login','1');
+          await Browser.open({url:u.toString(),presentationStyle:'popover'});
+        }};
+        if(native){
+          await App.addListener('appUrlOpen',async function(event){
+            try{
+              const u=new URL(event.url);
+              if(u.protocol!=='drexova-apkmaker:'||u.hostname!=='auth')return;
+              const ticket=u.searchParams.get('ticket');if(!ticket)throw new Error('Login ticket missing');
+              const r=await fetch('https://apkmaker-api.vklohamror.workers.dev/auth/consume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket})});
+              const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok||!d.id_token)throw new Error(d.error||'Login ticket expired');
+              window.googleIdToken=d.id_token;try{sessionStorage.setItem('gidt',d.id_token)}catch(e){}
+              try{await Browser.close()}catch(e){}applyAuthUI();showToast('Google साइन-इन सफल हुआ।');
+            }catch(e){showToast('लॉगिन पूरा नहीं हुआ: '+(e.message||'त्रुटि'),true)}
+          });
+        }
+        if(typeof window.initGoogleSignIn==='function')window.initGoogleSignIn();
+      }catch(e){window.DrexovaNativeAuth={isNative:false};if(typeof window.initGoogleSignIn==='function')window.initGoogleSignIn();}
     </script>
 </body>
 </html>
