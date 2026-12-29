@@ -1001,7 +1001,7 @@
                     '<b>स्टेप 3 (Splash Screen जांचें):</b> दाईं तरफ मोबाइल प्रीव्यू के ऊपर <b>"✨ Splash टेस्ट"</b> दबाकर देखें कि ऐप खुलते समय आपका लोगो और नाम कैसा दिखेगा।',
                     '<b>स्टेप 4 (1-Click बिल्ड):</b> अब बस <b>"APK & AAB बिल्ड करें"</b> बटन दबाएं—बिल्ड शुरू हो जाएगा।',
                     '<b>स्टेप 5 (बिल्ड का इंतज़ार):</b> स्क्रीन पर संदेश आएगा—<b>आपकी APK और AAB बन रही हैं। कृपया 2–3 मिनट प्रतीक्षा करें।</b> कभी-कभी GitHub बिल्ड में अधिक समय लग सकता है; इस पेज को खुला रखें।' ,
-                    '<b>स्टेप 6 (डाउनलोड):</b> बिल्ड सफल होने पर <b>तैयार APK & AAB डाउनलोड करें</b> बटन सक्रिय होगा। इसे दबाने पर <code>release-bundle.zip</code> आपके फ़ोन के <b>Downloads</b> फ़ोल्डर में मिलेगी। ZIP में <code>app-release.apk</code> और <code>app-release.aab</code> होंगे।'
+                    '<b>स्टेप 6 (डाउनलोड):</b> बिल्ड सफल होने पर <b>तैयार APK & AAB डाउनलोड करें</b> बटन सक्रिय होगा। इसे दबाने पर <code>release-bundle.zip</code> आपके फ़ोन के <b>Downloads</b> फ़ोल्डर में मिलेगी। ZIP में <code>app-release.apk</code>, <code>app-release.aab</code>, <code>release-key.jks</code> और <code>signing-info.txt</code> होंगे।'
                 ],
                 htmlTitle: 'भाग 2: HTML फाइल या कोड से बिना इंटरनेट चलने वाला APK कैसे बनाएं?',
                 htmlSteps: [
@@ -1011,21 +1011,21 @@
                 ],
                 tokenTitle: 'भाग 3: पूरी तरह ऑटोमेटेड प्रोसेस',
                 tokenSteps: [
-                    '<b>डाउनलोड:</b> सफल बिल्ड के बाद <code>release-bundle.zip</code> डाउनलोड करें। इसमें <code>app-release.apk</code> और <code>app-release.aab</code> होंगी।',
-                    '<b>साइनिंग की सुरक्षा:</b> इस सिस्टम में signing key एन्क्रिप्टेड रूप में निजी GitHub repository में रखी जाती है और उसी प्रोजेक्ट के अगले बिल्ड में दोबारा उपयोग होती है। सुरक्षा के लिए <code>release-key.jks</code> ZIP में डाउनलोड नहीं होती।',
+                    '<b>डाउनलोड:</b> सफल बिल्ड के बाद <code>release-bundle.zip</code> डाउनलोड करें। इसमें <code>app-release.apk</code>, <code>app-release.aab</code>, <code>release-key.jks</code> और <code>signing-info.txt</code> होंगी।',
+                    '<b>साइनिंग की सुरक्षा:</b> इस सिस्टम में signing key एन्क्रिप्टेड रूप में निजी GitHub repository में रखी जाती है और उसी प्रोजेक्ट के अगले बिल्ड में दोबारा उपयोग होती है। यूज़र को भविष्य के अपडेट के लिए <code>release-key.jks</code> और उसकी signing जानकारी ZIP में सुरक्षित रखनी चाहिए।',
                     '<b>समय:</b> आम तौर पर 2–3 मिनट लग सकते हैं; कभी-कभी बिल्ड में अधिक समय भी लग सकता है।'
                 ],
                 storeTitle: 'भाग 4: Google Play Store और Indus Appstore पर पब्लिश कैसे करें?',
                 storeSteps: [
                     '<b>Play Store के लिए:</b> Google Play Console में ऐप बनाएं। ऐप का नाम, विवरण, आइकन, स्क्रीनशॉट, Privacy Policy, Data safety और मांगी गई स्टोर जानकारी भरें। फिर Testing या Production release में <code>app-release.aab</code> अपलोड करें।',
                     '<b>फ़ाइल कहाँ मिलेगी?</b> डाउनलोड बटन दबाने पर <code>release-bundle.zip</code> आपके फ़ोन के Downloads फ़ोल्डर में मिलेगी। ZIP खोलें; <code>app-release.aab</code> Play Console पर अपलोड करें और <code>app-release.apk</code> फ़ोन पर टेस्ट/इंस्टॉल करने के लिए रखें।',
-                    '<b>Signing key:</b> इस बिल्ड सिस्टम में signing key एन्क्रिप्टेड रूप में निजी GitHub repository में रखी जाती है और उसी प्रोजेक्ट के अगले बिल्ड में स्वतः उपयोग होती है। यह ZIP में शामिल नहीं होती। GitHub repository और <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret सुरक्षित रखें।',
+                    '<b>Signing key:</b> इस बिल्ड सिस्टम में signing key एन्क्रिप्टेड रूप में निजी GitHub repository में रखी जाती है और उसी प्रोजेक्ट के अगले बिल्ड में स्वतः उपयोग होती है। ZIP में <code>release-key.jks</code> और <code>signing-info.txt</code> भी मिलेंगी। GitHub repository और <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret सुरक्षित रखें।',
                     '<b>Indus Appstore:</b> Indus Developer Console की मौजूदा आवश्यकताओं के अनुसार ऐप विवरण और मांगी गई फ़ाइल अपलोड करें।'
                 ],
                 faqTitle: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
                 faqs: [
                     { q: 'फ़ोन में APK इंस्टॉल करते समय "Play Protect" चेतावनी क्यों आती है?', a: 'क्योंकि यह ऐप अभी Play Store पर पब्लिश नहीं हुआ है। पॉप-अप में <b>More details > Install anyway</b> दबाकर आप इसे सुरक्षित रूप से इंस्टॉल कर सकते हैं।' },
-                    { q: 'क्या release-key.jks डाउनलोड में मिलेगी?', a: 'नहीं। इस APK Maker में signing key एन्क्रिप्टेड रूप में निजी GitHub repository में रखी जाती है और उसी प्रोजेक्ट के अगले बिल्ड में उपयोग होती है। ZIP में केवल app-release.apk और app-release.aab मिलती हैं। GITHUB repository और PROJECT_KEY_ENCRYPTION_KEY secret सुरक्षित रखें।' },
+                    { q: 'क्या release-key.jks डाउनलोड में मिलेगी?', a: 'हाँ। सफल नए बिल्ड की ZIP में release-key.jks और signing-info.txt मिलेंगी। इन्हें निजी रखें और सुरक्षित बैकअप बनाएँ। एन्क्रिप्टेड signing key निजी GitHub repository में भी भविष्य के बिल्ड के लिए सुरक्षित रहती है।' },
                     { q: 'Play Store पर कौन-सी फ़ाइल अपलोड करनी है?', a: 'Google Play Console के Testing या Production release में app-release.aab अपलोड करें। app-release.apk मुख्यतः डिवाइस पर इंस्टॉल करके टेस्ट करने के लिए है।' }
                 ]
             },
@@ -1039,7 +1039,7 @@
                     '<b>Step 3 (Test Splash Screen):</b> Tap <b>"✨ Splash Test"</b> above the live phone preview to see how your app launch screen looks.',
                     '<b>Step 4 (1-Click Build):</b> Simply tap <b>"Build APK & AAB"</b> to start building your app.',
                     '<b>Step 5 (Wait for the build):</b> You will see: <b>Your APK and AAB are being built. Please wait about 2–3 minutes.</b> Builds can take longer depending on server load; keep this page open.',
-                    '<b>Step 6 (Download):</b> When the build succeeds, tap <b>Download APK & AAB</b>. The <code>release-bundle.zip</code> file will be saved in your Downloads folder and contains <code>app-release.apk</code> and <code>app-release.aab</code>.'
+                    '<b>Step 6 (Download):</b> When the build succeeds, tap <b>Download APK & AAB</b>. The <code>release-bundle.zip</code> file will be saved in your Downloads folder and contains <code>app-release.apk</code>, <code>app-release.aab</code>, <code>release-key.jks</code> and <code>signing-info.txt</code>.'
                 ],
                 htmlTitle: 'Part 2: How to Convert an HTML File or Code into an Offline APK?',
                 htmlSteps: [
@@ -1049,21 +1049,21 @@
                 ],
                 tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Direct Download:</b> Download <code>release-bundle.zip</code> after a successful build. It contains <code>app-release.apk</code> and <code>app-release.aab</code>.',
-                    '<b>Signing key protection:</b> The signing key is stored encrypted in your private GitHub repository and reused for future builds of the same project. For security, <code>release-key.jks</code> is not included in the ZIP.',
+                    '<b>Direct Download:</b> Download <code>release-bundle.zip</code> after a successful build. It contains <code>app-release.apk</code>, <code>app-release.aab</code>, <code>release-key.jks</code> and <code>signing-info.txt</code>.',
+                    '<b>Signing key protection:</b> The signing key is stored encrypted in your private GitHub repository and reused for future builds of the same project. The ZIP also includes <code>release-key.jks</code> and <code>signing-info.txt</code>; keep both private and backed up.',
                     '<b>Build time:</b> It often takes around 2–3 minutes, but may take longer depending on server load.'
                 ],
                 storeTitle: 'Part 4: How to Publish on Google Play Store & Indus Appstore?',
                 storeSteps: [
                     '<b>Google Play:</b> Create your app in Play Console, complete the store listing, app icon, screenshots, Privacy Policy, Data safety and other required declarations. Upload <code>app-release.aab</code> under a Testing or Production release.',
                     '<b>Where are the files?</b> Tap the download button; <code>release-bundle.zip</code> is saved in your phone’s Downloads folder. Extract it: upload <code>app-release.aab</code> to Play Console; use <code>app-release.apk</code> for device testing.',
-                    '<b>Signing key:</b> This build system stores the signing key encrypted in your private GitHub repository and reuses it for future builds of the same project. It is not included in the ZIP. Protect your repository and the <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret.',
+                    '<b>Signing key:</b> This build system stores the signing key encrypted in your private GitHub repository and reuses it for future builds of the same project. The ZIP includes <code>release-key.jks</code> and <code>signing-info.txt</code>. Protect these files, your repository and the <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret.',
                     '<b>Indus Appstore:</b> Follow the current Indus Developer Console requirements and upload the requested app details and package.'
                 ],
                 faqTitle: 'Frequently Asked Questions (FAQ)',
                 faqs: [
                     { q: 'Why does Google Play Protect show a warning when installing APK?', a: 'Self-signed APKs installed outside Play Store show this standard prompt. Tap <b>More details > Install anyway</b> to install safely.' },
-                    { q: 'Will release-key.jks be in the download?', a: 'No. This APK Maker stores the signing key encrypted in your private GitHub repository and reuses it for future builds of the same project. The ZIP contains only app-release.apk and app-release.aab. Protect your repository and PROJECT_KEY_ENCRYPTION_KEY secret.' },
+                    { q: 'Will release-key.jks be in the download?', a: 'Yes. A successful new build ZIP includes release-key.jks and signing-info.txt. Keep them private and backed up. The encrypted signing key also remains in the private GitHub repository for future builds.' },
                     { q: 'Which file do I upload to Google Play?', a: 'Upload app-release.aab under a Testing or Production release in Google Play Console. Use app-release.apk mainly to install and test on a device.' }
                 ]
             },
@@ -1087,21 +1087,21 @@
                 ],
                 tokenTitle: 'Part 3: Fully Automated Process',
                 tokenSteps: [
-                    '<b>Seedha Download:</b> Successful build ke baad <code>release-bundle.zip</code> download karein. Ismein <code>app-release.apk</code> aur <code>app-release.aab</code> milengi.',
-                    '<b>Signing key safety:</b> Signing key private GitHub repository mein encrypted rehti hai aur same project ke future builds mein reuse hoti hai. Security ke liye <code>release-key.jks</code> ZIP mein nahi milti.',
+                    '<b>Seedha Download:</b> Successful build ke baad <code>release-bundle.zip</code> download karein. Ismein <code>app-release.apk</code>, <code>app-release.aab</code>, <code>release-key.jks</code> aur <code>signing-info.txt</code> milengi.',
+                    '<b>Signing key safety:</b> Signing key private GitHub repository mein encrypted rehti hai aur same project ke future builds mein reuse hoti hai. ZIP mein <code>release-key.jks</code> aur <code>signing-info.txt</code> bhi milti hain; dono ko private aur सुरक्षित रखें।',
                     '<b>Build time:</b> Aam taur par 2–3 minute lag sakte hain; kabhi-kabhi zyada samay bhi lagta hai.'
                 ],
                 storeTitle: 'Part 4: Google Play Store aur Indus Appstore par Publish kaise karein?',
                 storeSteps: [
                     '<b>Google Play:</b> Play Console mein app banayein, store listing, icon, screenshots, Privacy Policy, Data safety aur required details complete karein. Testing ya Production release mein <code>app-release.aab</code> upload karein.',
                     '<b>Files kahan milengi?</b> Download button dabane par <code>release-bundle.zip</code> phone ke Downloads folder mein milegi. ZIP extract karke <code>app-release.aab</code> Play Console par upload karein; <code>app-release.apk</code> device testing ke liye hai.',
-                    '<b>Signing key:</b> Signing key private GitHub repository mein encrypted form mein save rehti hai aur same project ke updates mein reuse hoti hai. ZIP mein nahi aati. Repository aur <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret ko safe rakhein.',
+                    '<b>Signing key:</b> Signing key private GitHub repository mein encrypted form mein save rehti hai aur same project ke updates mein reuse hoti hai. ZIP mein <code>release-key.jks</code> aur <code>signing-info.txt</code> bhi aati hain. Inka private backup rakhein aur repository तथा <code>PROJECT_KEY_ENCRYPTION_KEY</code> secret सुरक्षित रखें।',
                     '<b>Indus Appstore:</b> Indus Developer Console ki current requirements follow karke requested details aur package upload karein.'
                 ],
                 faqTitle: 'Aksar Puche Jane Wale Sawal (FAQ)',
                 faqs: [
                     { q: 'APK install karte samay Play Protect warning kyun aati hai?', a: 'Play Store ke bahar se self-signed APK install karne par yeh normal prompt aata hai. <b>More details > Install anyway</b> dabakar install karein.' },
-                    { q: 'Kya release-key.jks download mein milegi?', a: 'Nahi. Signing key private GitHub repository mein encrypted rehti hai aur same project ke future builds mein reuse hoti hai. ZIP mein sirf app-release.apk aur app-release.aab milti hain. Repository aur PROJECT_KEY_ENCRYPTION_KEY secret safe rakhein.' },
+                    { q: 'Kya release-key.jks download mein milegi?', a: 'Haan. Naye successful build ki ZIP mein release-key.jks aur signing-info.txt milti hain. Dono ko private rakhein aur backup banayein. Encrypted signing key future builds ke liye private GitHub repository mein bhi rehti hai.' },
                     { q: 'Play Store par kaunsi file upload karni hai?', a: 'Google Play Console ke Testing ya Production release mein app-release.aab upload karein. app-release.apk device par test karne ke liye hai.' }
                 ]
             }
@@ -1736,7 +1736,7 @@
                         dlIcon.className = 'fa-solid fa-download mr-2';
                         dlText.textContent = 'तैयार APK & AAB डाउनलोड करें';
                         statusBox.classList.remove('hidden');
-                        statusBox.innerHTML = '<p class="font-bold text-pink-700">🎉 आपकी APK और AAB तैयार हैं।</p><p class="text-slate-600">नीचे डाउनलोड बटन दबाएँ। ZIP फ़ाइल आपके फ़ोन के Downloads फ़ोल्डर में मिलेगी। इसमें app-release.aab (Play Store के लिए) और app-release.apk (टेस्ट/सीधे इंस्टॉल के लिए) हैं।</p>';
+                        statusBox.innerHTML = '<p class="font-bold text-pink-700">🎉 आपकी APK और AAB तैयार हैं।</p><p class="text-slate-600">नीचे डाउनलोड बटन दबाएँ। ZIP फ़ाइल Downloads में मिलेगी। इसमें app-release.aab (Play Store), app-release.apk (टेस्ट), release-key.jks और signing-info.txt (भविष्य के signing/updates के लिए) हैं।</p>';
                         showToast('आपकी फ़ाइलें तैयार हैं! अब डाउनलोड करें।');
                     } else if (data.state === 'completed' && data.conclusion !== 'success') {
                         pollFinished = true;
@@ -1793,7 +1793,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-                showToast('डाउनलोड शुरू हो गया है! ZIP फ़ाइल Downloads में मिलेगी।');
+                showToast('डाउनलोड शुरू हो गया है! ZIP में APK, AAB और signing files हैं। इन्हें निजी रखें।');
             } catch (err) {
                 showToast(err.message || 'डाउनलोड नहीं हो पाया।', true);
             } finally {
