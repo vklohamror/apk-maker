@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#FFF8E8">
     <title>APK Maker - Website & HTML से Play Store App बिल्डर</title>
+    <link rel="icon" type="image/png" href="https://drexova.in/apk-maker/drexova-apk-maker-logo.png">
+    <link rel="apple-touch-icon" href="https://drexova.in/apk-maker/drexova-apk-maker-logo.png">
+    <meta property="og:image" content="https://drexova.in/apk-maker/drexova-apk-maker-logo.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -277,8 +280,8 @@
     <!-- लॉगिन स्क्रीन -->
     <div id="loginScreen" class="fixed inset-0 z-[60] overflow-y-auto bg-gradient-to-br from-white via-[#FFF8E8] to-[#FCE7F3]">
         <div class="min-h-full flex flex-col items-center justify-center px-6 py-10 text-center text-white">
-            <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-pink-600 shadow-xl mb-5">
-                <i class="fa-brands fa-android text-5xl"></i>
+            <div class="w-28 h-28 rounded-3xl overflow-hidden shadow-xl mb-5 ring-2 ring-orange-400 bg-black">
+                <img src="https://drexova.in/apk-maker/drexova-apk-maker-logo.png" alt="DREXOVA APK Maker Logo" class="w-full h-full object-cover">
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight">APK <span class="text-pink-100">Maker</span></h1>
             <p class="mt-2 text-sm text-pink-50/95 max-w-xs">वेबसाइट या HTML फ़ाइल से मिनटों में Play Store के लिए APK और AAB बनाएँ।</p>
@@ -312,8 +315,8 @@
                     <option value="hg">Hinglish</option>
                 </select>
                 <div class="flex items-center justify-center space-x-2 min-w-0">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center text-pink-600 shadow-sm shrink-0">
-                        <i class="fa-brands fa-android text-lg sm:text-xl"></i>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-sm shrink-0 bg-black ring-1 ring-orange-400">
+                        <img src="https://drexova.in/apk-maker/drexova-apk-maker-logo.png" alt="DREXOVA Logo" class="w-full h-full object-cover">
                     </div>
                     <div class="text-left min-w-0">
                         <h1 class="text-base sm:text-xl font-extrabold text-white leading-none tracking-tight truncate">APK <span class="text-pink-100">Maker</span></h1>
@@ -460,7 +463,7 @@
                         
                         <div id="previewSplashOverlay" class="hidden absolute inset-0 z-30 bg-white text-slate-900 flex flex-col items-center justify-center p-3 sm:p-6 text-center transition-opacity duration-500">
                             <div class="w-12 h-12 sm:w-22 sm:h-22 bg-white rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-2xl mb-2.5 sm:mb-4 flex items-center justify-center animate-bounce border border-slate-100">
-                                <img id="splashPreviewIcon" src="https://placehold.co/128x128/ffffff/059669?text=App" alt="Splash Icon" class="w-full h-full rounded-xl sm:rounded-2xl object-cover">
+                                <img id="splashPreviewIcon" src="https://drexova.in/apk-maker/drexova-apk-maker-logo.png" alt="DREXOVA APK Maker Splash Icon" class="w-full h-full rounded-xl sm:rounded-2xl object-cover">
                             </div>
                             <h3 id="splashPreviewName" class="text-xs sm:text-xl font-bold tracking-wide mb-1.5 sm:mb-2 truncate max-w-full">My Awesome App</h3>
                             <div id="splashSpinner" class="w-4 h-4 sm:w-6 sm:h-6 border-2 border-slate-300 border-t-slate-800 rounded-full animate-spin mt-1"></div>
@@ -476,7 +479,7 @@
                         </div>
 
                         <div id="previewAppBar" class="h-8 sm:h-12 bg-white text-slate-900 px-2 sm:px-4 flex items-center space-x-1.5 sm:space-x-3 shadow-sm transition-colors border-b border-slate-100">
-                            <img id="previewIcon" src="https://placehold.co/64x64/ffffff/059669?text=App" alt="App Icon" class="w-4 h-4 sm:w-7 sm:h-7 rounded sm:rounded-lg object-cover bg-white shrink-0 border border-slate-200">
+                            <img id="previewIcon" src="https://drexova.in/apk-maker/drexova-apk-maker-logo.png" alt="DREXOVA APK Maker App Icon" class="w-4 h-4 sm:w-7 sm:h-7 rounded sm:rounded-lg object-cover bg-white shrink-0 border border-slate-200">
                             <span id="previewAppName" class="font-semibold text-[10px] sm:text-sm truncate">My Awesome App</span>
                         </div>
 
