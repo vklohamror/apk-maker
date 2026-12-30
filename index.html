@@ -1824,17 +1824,39 @@
           await Browser.open({url:u.toString(),presentationStyle:'popover'});
         }};
         if(native){
-          await App.addListener('appUrlOpen',async function(event){
+          // Handle both warm-start links (app already open) and cold-start links
+          // (Android launches the app from the Google-login callback).
+          let handlingLoginLink=false;
+          const handleLoginUrl=async function(rawUrl){
+            if(handlingLoginLink||!rawUrl)return;
+            let u;
+            try{u=new URL(rawUrl)}catch(e){return}
+            if(u.protocol!=='drexova-apkmaker:'||u.hostname!=='auth')return;
+            handlingLoginLink=true;
             try{
-              const u=new URL(event.url);
-              if(u.protocol!=='drexova-apkmaker:'||u.hostname!=='auth')return;
-              const ticket=u.searchParams.get('ticket');if(!ticket)throw new Error('Login ticket missing');
-              const r=await fetch('https://apkmaker-api.vklohamror.workers.dev/auth/consume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket})});
-              const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok||!d.id_token)throw new Error(d.error||'Login ticket expired');
-              window.googleIdToken=d.id_token;try{sessionStorage.setItem('gidt',d.id_token)}catch(e){}
-              try{await Browser.close()}catch(e){}applyAuthUI();showToast('Google साइन-इन सफल हुआ।');
-            }catch(e){showToast('लॉगिन पूरा नहीं हुआ: '+(e.message||'त्रुटि'),true)}
-          });
+              const ticket=u.searchParams.get('ticket');
+              if(!ticket||ticket.length>256)throw new Error('Login ticket missing or invalid');
+              const r=await fetch('https://apkmaker-api.vklohamror.workers.dev/auth/consume',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ticket})
+              });
+              const d=await r.json().catch(()=>({}));
+              if(!r.ok||!d.ok||!d.id_token)throw new Error(d.error||'Login ticket expired');
+              window.googleIdToken=d.id_token;
+              try{sessionStorage.setItem('gidt',d.id_token)}catch(e){}
+              try{await Browser.close()}catch(e){}
+              applyAuthUI();
+              showToast('Google साइन-इन सफल हुआ।');
+            }catch(e){
+              showToast('लॉगिन पूरा नहीं हुआ: '+(e.message||'त्रुटि'),true);
+            }finally{handlingLoginLink=false}
+          };
+          await App.addListener('appUrlOpen',event=>handleLoginUrl(event&&event.url));
+          try{
+            const launch=await App.getLaunchUrl();
+            if(launch&&launch.url)await handleLoginUrl(launch.url);
+          }catch(e){/* No launch URL is normal when app is opened directly. */}
         }
         if(typeof window.initGoogleSignIn==='function')window.initGoogleSignIn();
       }catch(e){window.DrexovaNativeAuth={isNative:false};if(typeof window.initGoogleSignIn==='function')window.initGoogleSignIn();}
