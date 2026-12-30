@@ -1,8 +1,9 @@
-
 package com.example.webapp
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.webkit.JavascriptInterface
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private val channelId = "drexova_notifications"
     private val notificationPermissionCode = 101
+    private var pendingLoginTicket: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -31,15 +33,95 @@ class MainActivity : ComponentActivity() {
         webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
-        webView.webViewClient = WebViewClient()
+        webView.settings.allowFileAccess = false
+        webView.settings.allowContentAccess = false
+
+        webView.addJavascriptInterface(
+            NativeAuth(),
+            "DrexovaNativeAuth"
+        )
 
         webView.addJavascriptInterface(
             NativeNotifications(),
             "DrexovaNative"
         )
 
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                deliverPendingTicket()
+            }
+        }
+
         setContentView(webView)
+        handleDeepLink(intent)
+
         webView.loadUrl("https://drexova.in/apk-maker/")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDeepLink(intent)
+    }
+
+    private fun handleDeepLink(intent: Intent?) {
+        val uri = intent?.data ?: return
+
+        if (
+            uri.scheme != "drexova-apkmaker" ||
+            uri.host != "auth"
+        ) return
+
+        val ticket = uri.getQueryParameter("ticket") ?: return
+
+        if (!ticket.matches(Regex("^[a-f0-9]{64}$"))) {
+            return
+        }
+
+        pendingLoginTicket = ticket
+        deliverPendingTicket()
+    }
+
+    private fun deliverPendingTicket() {
+        val ticket = pendingLoginTicket ?: return
+
+        if (!::webView.isInitialized) return
+
+        pendingLoginTicket = null
+
+        webView.post {
+            webView.evaluateJavascript(
+                "window.drexovaHandleLoginTicket && " +
+                "window.drexovaHandleLoginTicket('$ticket');",
+                null
+            )
+        }
+    }
+
+    inner class NativeAuth {
+
+        @JavascriptInterface
+        fun isNative(): Boolean = true
+
+        @JavascriptInterface
+        fun startLogin() {
+            runOnUiThread {
+                try {
+                    val loginUrl =
+                        "https://drexova.in/apk-maker/?drexova_external_login=1"
+
+                    startActivity(
+                        Intent(Intent.ACTION_VIEW, Uri.parse(loginUrl))
+                    )
+                } catch (_: Exception) {
+                    webView.evaluateJavascript(
+                        "if(window.showToast) showToast('Google Login नहीं खुला।', true);",
+                        null
+                    )
+                }
+            }
+        }
     }
 
     private fun createNotificationChannel() {
@@ -49,17 +131,20 @@ class MainActivity : ComponentActivity() {
                 "DREXOVA Notifications",
                 android.app.NotificationManager.IMPORTANCE_DEFAULT
             )
+
             channel.description = "APK Maker notifications"
 
             val manager = getSystemService(
                 android.app.NotificationManager::class.java
             )
+
             manager.createNotificationChannel(channel)
         }
     }
 
     private fun requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= 33 &&
+        if (
+            Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(
                 this,
                 Manifest.permission.POST_NOTIFICATIONS
@@ -78,7 +163,8 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun showNotification(title: String, message: String) {
             runOnUiThread {
-                if (Build.VERSION.SDK_INT >= 33 &&
+                if (
+                    Build.VERSION.SDK_INT >= 33 &&
                     ContextCompat.checkSelfPermission(
                         this@MainActivity,
                         Manifest.permission.POST_NOTIFICATIONS
